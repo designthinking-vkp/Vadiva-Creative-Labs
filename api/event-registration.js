@@ -151,12 +151,16 @@ module.exports = async (req, res) => {
       return res.status(400).json({ success: false, error: 'Invalid event specified.' });
     }
     if (eventInfo.id === 'shipwreck-island-2026') {
-      if (!location) {
-        return res.status(400).json({ success: false, error: 'Workshop Location is required. Slots are only available for Vadiva Creative Labs - Santhome, Chennai.' });
-      }
-      if (location.toLowerCase().includes('ponneri')) {
-        return res.status(400).json({ success: false, error: 'Registration for The Velammal International School - Ponneri is already full. Please select Vadiva Creative Labs - Santhome, Chennai.' });
-      }
+      return res.status(403).json({
+        success: false,
+        error: 'Registrations for Shipwreck Island are currently paused (Opening Soon). Please check back shortly or call +91 72009 81134.'
+      });
+    }
+    if (eventInfo.id === 'kids-maker-fair-2026') {
+      return res.status(403).json({
+        success: false,
+        error: 'Kids Maker Fair & Repair Mela has already concluded. Thank you for your interest!'
+      });
     }
 
     const participantUID = generateUID(eventInfo.prefix);

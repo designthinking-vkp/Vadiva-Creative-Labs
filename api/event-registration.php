@@ -201,11 +201,19 @@ if ($action === 'create-order') {
     if (!$eventInfo) {
         $errors[] = 'Invalid or unrecognized event.';
     } elseif ($eventInfo['id'] === 'shipwreck-island-2026') {
-        if (empty($location)) {
-            $errors[] = 'Workshop Location is required. Slots are only available for Vadiva Creative Labs - Santhome, Chennai.';
-        } elseif (stripos($location, 'ponneri') !== false) {
-            $errors[] = 'Registration for The Velammal International School - Ponneri is already full. Please select Vadiva Creative Labs - Santhome, Chennai.';
-        }
+        http_response_code(403);
+        echo json_encode(array(
+            'success' => false,
+            'error' => 'Registrations for Shipwreck Island are currently paused (Opening Soon). Please check back shortly or call +91 72009 81134.'
+        ));
+        exit;
+    } elseif ($eventInfo['id'] === 'kids-maker-fair-2026') {
+        http_response_code(403);
+        echo json_encode(array(
+            'success' => false,
+            'error' => 'Kids Maker Fair & Repair Mela has already concluded. Thank you for your interest!'
+        ));
+        exit;
     }
 
     if (!empty($errors)) {
