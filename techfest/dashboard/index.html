@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participant Dashboard &amp; My Schedule | Vadiva Tech Fest 3.0</title>
+  <meta name="description" content="View your participant profile, verified tier, pass status, and single source of truth 3-day schedule for Vadiva Tech Fest 3.0.">
+  <link rel="icon" type="image/png" href="../../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../assets/techfest-theme.css">
+  <style>
+    /* ── Dashboard Styles (prefix: dash-) ── */
+    .dash-page {
+      background: transparent !important;
+      min-height: 80vh;
+      padding: 3rem 1.25rem 6rem;
+    }
+    .dash-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Participant Identity Card */
+    .dash-participant-card {
+      background: rgba(12, 60, 76, 0.82) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      border: 1.5px solid rgba(12, 184, 192, 0.35) !important;
+      color: #ffffff !important;
+      border-radius: var(--glass-radius-lg, 20px) !important;
+      padding: 2rem 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      box-shadow: 0 16px 48px rgba(7, 25, 33, 0.18) !important;
+    }
+    .dash-profile-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .dash-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--tf-teal, #0cb8c0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #ffffff;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 14px rgba(12, 184, 192, 0.35);
+      flex-shrink: 0;
+    }
+    .dash-info h2 {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 0 0 0.3rem;
+      color: #ffffff;
+    }
+    .dash-id-line {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin: 0 0 0.5rem;
+      font-family: monospace;
+      letter-spacing: 0.05em;
+    }
+    .dash-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .dash-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .dash-badge-tier { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .dash-badge-band { background: rgba(6, 182, 212, 0.2); color: #67e8f9; border: 1px solid rgba(103, 232, 249, 0.4); }
+    .dash-badge-pass { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(252, 211, 77, 0.4); }
+
+    .dash-actions-top {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .dash-action-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .dash-action-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1.5px);
+    }
+    .dash-action-btn.primary {
+      background: var(--tf-teal, #0cb8c0);
+      border-color: var(--tf-teal, #0cb8c0);
+      box-shadow: 0 4px 14px rgba(12, 184, 192, 0.3);
+    }
+    .dash-action-btn.primary:hover {
+      background: #0aa5ad;
+    }
+
+    /* Unpaid Notice Banner */
+    .dash-locked-banner {
+      background: rgba(239, 68, 68, 0.08) !important;
+      border: 1.5px solid rgba(239, 68, 68, 0.3) !important;
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .dash-locked-text h3 {
+      font-size: 1.1rem;
+      color: #dc2626;
+      margin: 0 0 0.3rem;
+    }
+    .dash-locked-text p {
+      font-size: 0.88rem;
+      color: var(--tf-text, #1e293b);
+      margin: 0;
+    }
+
+    /* Tabs Bar */
+    .dash-tabs {
+      background: rgba(12, 60, 76, 0.06) !important;
+      border: 1px solid rgba(12, 184, 192, 0.15) !important;
+      border-radius: 12px;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .dash-tab {
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 0.6rem 1.3rem;
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--tf-muted, #64748b);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+    .dash-tab.active {
+      background: #ffffff;
+      color: var(--tf-deep, #0c3c4c);
+      box-shadow: 0 3px 12px rgba(7, 25, 33, 0.08);
+    }
+    .dash-tab-pane { display: none; }
+    .dash-tab-pane.active { display: block; }
+
+    /* Timeline Day Column */
+    .dash-schedule-day {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 6px 20px rgba(7, 25, 33, 0.05);
+    }
+    .dash-day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid rgba(12, 184, 192, 0.2);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .dash-day-title {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--tf-deep, #0c3c4c);
+      margin: 0;
+    }
+    .dash-day-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      background: rgba(12, 184, 192, 0.12);
+      color: var(--tf-teal, #0cb8c0);
+    }
+
+    /* Schedule Item Card */
+    .dash-item-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(12, 184, 192, 0.18);
+      border-left: 4px solid var(--tf-teal, #0cb8c0);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      transition: transform 0.2s ease;
+    }
+    .dash-item-card:hover {
+      transform: translateX(4px);
+    }
+    .dash-item-card.paid {
+      border-left-color: var(--tf-coral, #ef4444);
+    }
+    .dash-item-card.festival {
+      border-left-color: #059669;
+    }
+    .dash-item-left h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--tf-deep, #0c3c4c);
+      margin: 0 0 0.35rem;
+    }
+    .dash-item-meta {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--tf-muted, #64748b);
+      flex-wrap: wrap;
+    }
+    .dash-item-meta strong {
+      color: var(--tf-deep, #0c3c4c);
+    }
+    .dash-item-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+    .tag-paid { background: rgba(239, 68, 68, 0.12); color: #dc2626; }
+    .tag-free { background: rgba(12, 184, 192, 0.12); color: #0891b2; }
+    .tag-event { background: rgba(16, 185, 129, 0.12); color: #059669; }
+
+    /* Pass Modal Overlay */
+    .dash-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(7, 25, 33, 0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1.25rem;
+    }
+    .dash-modal-overlay.active { display: flex; }
+    .dash-pass-ticket {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 2.25rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+    .dash-pass-close {
+      position: absolute;
+      top: 15px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--tf-muted);
+      cursor: pointer;
+    }
+    .dash-qr-placeholder {
+      width: 180px;
+      height: 180px;
+      margin: 1.25rem auto;
+      background: #f8fafc;
+      border: 2px dashed rgba(12, 184, 192, 0.4);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--tf-deep);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="techfest-theme bg-dark-atmosphere">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="logo">
+        <a href="../../index.html">
+          <img src="../../assets/Vadiva-Tech-Fest-Logo.png" alt="Vadiva Tech &amp; Design Fest Logo" style="height: 38px; width: auto; display: block;" onerror="this.onerror=null; this.src='../assets/Vadiva-Tech-Fest-Logo.png';">
+        </a>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../workshops/index.html">Workshops</a></li>
+          <li><a href="../dashboard/index.html" class="active">Dashboard</a></li>
+          <li><a href="javascript:void(0)" onclick="logoutUser()">Logout</a></li>
+        </ul>
+      </nav>
+      <div class="header-action">
+        <a href="../workshops/index.html" class="btn btn-sm btn-primary header-cta">Explore Workshops</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Container -->
+  <main class="dash-page">
+    <div class="container dash-inner">
+
+      <!-- Unpaid Warning Banner (Visible if entry fee is not confirmed) -->
+      <div class="dash-locked-banner" id="dash-unpaid-banner" style="display:none;">
+        <div class="dash-locked-text">
+          <h3>Festival Pass Incomplete</h3>
+          <p>The mandatory &#8377;250 Festival Entry Fee is required to unlock your QR pass, masterclasses, and schedule.</p>
+        </div>
+        <a href="../register/index.html" class="dash-action-btn primary" style="background:#ef4444; border-color:#ef4444;">
+          <span>Pay &#8377;250 Entry Fee &rarr;</span>
+        </a>
+      </div>
+
+      <!-- Participant Identity Card -->
+      <div class="dash-participant-card">
+        <div class="dash-profile-left">
+          <div class="dash-avatar" id="dash-avatar">U</div>
+          <div class="dash-info">
+            <h2 id="dash-name">Participant Name</h2>
+            <div class="dash-id-line" id="dash-pid">ID: TF-2026-0001</div>
+            <div class="dash-badges">
+              <span class="dash-badge dash-badge-tier" id="dash-school" style="max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">SCHOOL NAME</span>
+              <span class="dash-badge dash-badge-band" id="dash-band">JUNIOR BAND</span>
+              <span class="dash-badge dash-badge-pass" id="dash-pass">GREEN PASS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-actions-top">
+          <button type="button" class="dash-action-btn" onclick="openPassModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h.01M17 7h.01M7 17h.01M17 17h.01"/></svg>
+            <span>View QR Pass</span>
+          </button>
+          <button type="button" class="dash-action-btn" onclick="window.print()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>Download Schedule</span>
+          </button>
+          <a href="../workshops/index.html" class="dash-action-btn primary">
+            <span>+ Book Workshop</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="dash-tabs">
+        <button class="dash-tab active" id="tab-schedule-btn" onclick="switchDashTab('schedule')">
+          My Schedule (3-Day Timeline)
+        </button>
+        <button class="dash-tab" id="tab-workshops-btn" onclick="switchDashTab('workshops')">
+          Confirmed Bookings
+        </button>
+      </div>
+
+      <!-- TAB 1: MY SCHEDULE (Single Source of Truth 3-Day Timeline) -->
+      <div class="dash-tab-pane active" id="pane-schedule">
+        
+        <!-- Day 1 Schedule -->
+        <div class="dash-schedule-day">
+          <div class="dash-day-header">
+            <h3 class="dash-day-title">Day 1 — Friday, 20 Nov 2026</h3>
+            <span class="dash-day-badge">Day 1 Timeline</span>
+          </div>
+          <div id="day-1-items">
+            <!-- Dynamic items rendered from DB -->
+          </div>
+        </div>
+
+        <!-- Day 2 Schedule -->
+        <div class="dash-schedule-day">
+          <div class="dash-day-header">
+            <h3 class="dash-day-title">Day 2 — Saturday, 21 Nov 2026</h3>
+            <span class="dash-day-badge">Day 2 Timeline</span>
+          </div>
+          <div id="day-2-items">
+            <!-- Dynamic items rendered from DB -->
+          </div>
+        </div>
+
+        <!-- Day 3 Schedule -->
+        <div class="dash-schedule-day">
+          <div class="dash-day-header">
+            <h3 class="dash-day-title">Day 3 — Sunday, 22 Nov 2026</h3>
+            <span class="dash-day-badge">Day 3 Grand Finale</span>
+          </div>
+          <div id="day-3-items">
+            <!-- Dynamic items rendered from DB -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 2: CONFIRMED BOOKINGS SUMMARY -->
+      <div class="dash-tab-pane" id="pane-workshops">
+        <div id="confirmed-bookings-list">
+          <!-- Dynamic bookings list from DB -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Pass Modal -->
+  <div class="dash-modal-overlay" id="passModal" onclick="if(event.target===this)closePassModal()">
+    <div class="dash-pass-ticket">
+      <button class="dash-pass-close" onclick="closePassModal()">&times;</button>
+      <img src="../../assets/Vadiva-Tech-Fest-Logo.png" alt="Vadiva Logo" style="height:38px; margin-bottom:0.75rem;">
+      <h3 style="margin:0 0 0.25rem; font-family:var(--font-heading); color:var(--tf-deep);">Official Festival Pass</h3>
+      <div id="modal-pass-pid" style="font-family:monospace; font-weight:700; color:var(--tf-teal);">TF-2026-0001</div>
+      <div id="modal-pass-badge" style="display:inline-block; font-size:0.75rem; font-weight:800; padding:2px 10px; border-radius:12px; margin:4px 0 10px; text-transform:uppercase;">EXPLORER PASS</div>
+
+      <div class="dash-qr-placeholder" style="background:#fff; padding:10px; border-radius:12px; border:1.5px solid #cbd5e1; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:140px;">
+        <div id="modal-qrcode"></div>
+        <span id="modal-qr-code-text" style="font-size:0.68rem; color:#64748b; margin-top:6px; font-family:monospace;">OPAQUE TOKEN ENCODED</span>
+      </div>
+
+      <div style="font-size:0.86rem; color:var(--tf-text); margin:1rem 0;">
+        <strong id="modal-pass-name">Student Name</strong><br>
+        <span id="modal-pass-school" style="color:#059669; font-weight:700;">SCHOOL</span> &middot; <span id="modal-pass-band">JUNIOR BAND</span>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="dash-action-btn primary" style="flex:1; justify-content:center;" onclick="openPassPDF()">
+          Download / Print PDF Pass
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vadiva Creative Labs. All rights reserved. &middot; Vadiva Tech Fest 3.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../../main.js"></script>
+  <script src="../../assets/techfest-core.js"></script>
+  <script>
+    const API = '../../techfest-api/dashboard.php';
+    let currentParticipantId = 1001;
+
+    function switchDashTab(tab) {
+      document.getElementById('tab-schedule-btn').classList.toggle('active', tab === 'schedule');
+      document.getElementById('tab-workshops-btn').classList.toggle('active', tab === 'workshops');
+      document.getElementById('pane-schedule').classList.toggle('active', tab === 'schedule');
+      document.getElementById('pane-workshops').classList.toggle('active', tab === 'workshops');
+    }
+
+    function openPassModal() {
+      document.getElementById('passModal').classList.add('active');
+    }
+    function closePassModal() {
+      document.getElementById('passModal').classList.remove('active');
+    }
+
+    function openPassPDF() {
+      const pid = currentParticipantId || localStorage.getItem('tf_participant_id') || localStorage.getItem('tf_user_id') || 1001;
+      window.open(`../../techfest-api/pass.php?action=get_pass_html&participant_id=${encodeURIComponent(pid)}`, '_blank');
+    }
+
+    function renderScheduleItems(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      if (!items || items.length === 0) {
+        container.innerHTML = '<p style="color:var(--tf-muted); font-size:0.88rem; margin:0.5rem 0;">No sessions scheduled for this day.</p>';
+        return;
+      }
+
+      container.innerHTML = items.map(it => {
+        let tagCls = 'tag-event';
+        let tagText = 'Festival Event';
+        let cardCls = 'festival';
+
+        if (it.type === 'PAID_WORKSHOP') {
+          tagCls = 'tag-paid';
+          tagText = 'Paid Masterclass (2-Day Batch)';
+          cardCls = 'paid';
+        } else if (it.type === 'FREE_WORKSHOP') {
+          tagCls = 'tag-free';
+          tagText = 'Free Workshop';
+          cardCls = 'free';
+        }
+
+        return `
+          <div class="dash-item-card ${cardCls}">
+            <div class="dash-item-left">
+              <h4>${it.title}</h4>
+              <div class="dash-item-meta">
+                <span>Time: <strong>${it.time}</strong></span>
+                <span>Venue: <strong>${it.venue}</strong></span>
+                <span>Bring: <strong>${it.what_to_bring || 'None'}</strong></span>
+              </div>
+            </div>
+            <span class="dash-item-tag ${tagCls}">${tagText}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadDashboardData() {
+      const pid = localStorage.getItem('tf_participant_id') || localStorage.getItem('tf_user_id') || 1001;
+      currentParticipantId = pid;
+
+      try {
+        const res = await fetch(`${API}?action=get_dashboard&participant_id=${encodeURIComponent(pid)}`);
+        const data = await res.json();
+
+        if (data.success && data.data) {
+          const p = data.data.profile;
+          const userSchool = p.school || localStorage.getItem('tf_school') || 'School';
+          document.getElementById('dash-name').textContent = p.name || 'Participant';
+          document.getElementById('dash-pid').textContent = 'ID: ' + p.participant_id;
+          document.getElementById('dash-school').textContent = userSchool;
+          document.getElementById('dash-band').textContent = p.band + ' BAND';
+          document.getElementById('dash-pass').textContent = (p.pass_colour_text || p.pass_colour || 'EXPLORER').toUpperCase() + ' PASS';
+
+          const initials = (p.name || 'U').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+          document.getElementById('dash-avatar').textContent = initials;
+
+          // Modal pass details
+          document.getElementById('modal-pass-name').textContent = p.name;
+          document.getElementById('modal-pass-pid').textContent = p.participant_id;
+          document.getElementById('modal-pass-school').textContent = userSchool;
+          document.getElementById('modal-pass-band').textContent = p.band + ' BAND';
+
+          const badgeEl = document.getElementById('modal-pass-badge');
+          badgeEl.textContent = (p.pass_colour_text || p.pass_colour || 'EXPLORER') + ' PASS';
+          badgeEl.style.background = p.pass_colour_hex || '#10b981';
+          badgeEl.style.color = '#ffffff';
+
+          // Generate QR code with OPAQUE TOKEN ONLY
+          const qrContainer = document.getElementById('modal-qrcode');
+          qrContainer.innerHTML = '';
+          const tokenToEncode = p.qr_token || ('QR-TF-' + p.participant_id);
+          new QRCode(qrContainer, {
+            text: tokenToEncode,
+            width: 100,
+            height: 100,
+            colorDark: "#071921",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          document.getElementById('modal-qr-code-text').textContent = tokenToEncode.slice(0, 16) + '... (Opaque)';
+
+          // Unpaid warning check
+          if (!p.is_entry_paid) {
+            document.getElementById('dash-unpaid-banner').style.display = 'flex';
+          } else {
+            document.getElementById('dash-unpaid-banner').style.display = 'none';
+          }
+
+          // Render 3-day schedule timeline (Single Source of Truth)
+          const sch = data.data.my_schedule;
+          renderScheduleItems('day-1-items', sch.day_1);
+          renderScheduleItems('day-2-items', sch.day_2);
+          renderScheduleItems('day-3-items', sch.day_3);
+
+          // Render confirmed bookings tab
+          const bkContainer = document.getElementById('confirmed-bookings-list');
+          const allPaid = data.data.bookings.paid_workshops || [];
+          const allFree = data.data.bookings.free_workshops || [];
+
+          if (allPaid.length === 0 && allFree.length === 0) {
+            bkContainer.innerHTML = `
+              <div style="text-align:center; padding:3rem; background:#fff; border-radius:16px; border:1px solid rgba(12,184,192,0.2);">
+                <p style="color:var(--tf-muted); margin-bottom:1rem;">You have not booked any workshops yet.</p>
+                <a href="../workshops/index.html" class="dash-action-btn primary" style="text-decoration:none;">Explore Workshop Catalogue &rarr;</a>
+              </div>
+            `;
+          } else {
+            let html = '';
+            allPaid.forEach(w => {
+              html += `
+                <div style="background:#fff; border-radius:14px; border:1.5px solid rgba(239,68,68,0.25); border-left:4px solid #ef4444; padding:1.25rem; margin-bottom:1rem;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                    <span style="font-size:0.75rem; font-weight:800; color:#dc2626; text-transform:uppercase;">CONFIRMED PAID BATCH</span>
+                    <span style="font-size:0.8rem; color:var(--tf-muted); font-family:monospace;">Ref: ${w.booking_reference}</span>
+                  </div>
+                  <h3 style="margin:0 0 0.35rem; color:var(--tf-deep); font-size:1.15rem;">${w.name}</h3>
+                  <p style="color:var(--tf-muted); font-size:0.85rem; margin:0;">${w.sessions} &middot; Both sessions linked atomically</p>
+                </div>
+              `;
+            });
+            allFree.forEach(w => {
+              html += `
+                <div style="background:#fff; border-radius:14px; border:1.5px solid rgba(12,184,192,0.25); border-left:4px solid #0cb8c0; padding:1.25rem; margin-bottom:1rem;">
+                  <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                    <span style="font-size:0.75rem; font-weight:800; color:#0891b2; text-transform:uppercase;">CONFIRMED FREE SESSION</span>
+                    <span style="font-size:0.8rem; color:var(--tf-muted); font-family:monospace;">Ref: ${w.booking_reference}</span>
+                  </div>
+                  <h3 style="margin:0 0 0.35rem; color:var(--tf-deep); font-size:1.15rem;">${w.name}</h3>
+                  <p style="color:var(--tf-muted); font-size:0.85rem; margin:0;">${w.session}</p>
+                </div>
+              `;
+            });
+            bkContainer.innerHTML = html;
+          }
+        }
+      } catch (e) {
+        console.warn('Dashboard load error:', e);
+      }
+    }
+
+    function logoutUser() {
+      if (window.TechFestAccess && typeof window.TechFestAccess.logout === 'function') {
+        window.TechFestAccess.logout('../login/index.html');
+      } else {
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = '../login/index.html';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadDashboardData);
+  </script>
+</body>
+</html>

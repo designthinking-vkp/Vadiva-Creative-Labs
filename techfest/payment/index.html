@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Checkout &amp; Payment | Vadiva Tech Fest 3.0</title>
+  <meta name="description" content="Secure Razorpay Payment for Vadiva Tech Fest 3.0 Workshop Batch Registration.">
+  <link rel="icon" type="image/png" href="../../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../assets/techfest-theme.css">
+  <!-- Razorpay Standard Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    /* ── Payment Page Styles (prefix: pay-) ── */
+    .pay-page {
+      background: transparent !important;
+      min-height: 85vh;
+      padding: 3.5rem 1.25rem 6rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .pay-card {
+      background: rgba(255, 255, 255, 0.82) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.6) !important;
+      border-radius: var(--glass-radius-lg, 20px) !important;
+      box-shadow: 0 16px 48px 0 rgba(7, 25, 33, 0.14) !important;
+      padding: 2.75rem 2.25rem;
+      width: 100%;
+      max-width: 540px;
+      box-sizing: border-box;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pay-brand {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .pay-brand img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(12, 60, 76, 0.15));
+      margin-bottom: 0.5rem;
+    }
+    .pay-brand h1 {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--tf-deep, #0c3c4c);
+      margin: 0.25rem 0;
+    }
+    .pay-brand p {
+      color: var(--tf-muted, #64748b);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    /* Soft Lock Countdown Timer Banner */
+    .pay-softlock-banner {
+      background: rgba(245, 158, 11, 0.1) !important;
+      border: 1.5px solid rgba(245, 158, 11, 0.35) !important;
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #b45309;
+    }
+    .pay-timer-num {
+      font-family: monospace;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #b45309;
+    }
+
+    /* Workshop & Order Summary Box */
+    .pay-summary-box {
+      background: rgba(12, 60, 76, 0.05) !important;
+      border: 1.5px solid rgba(12, 184, 192, 0.25) !important;
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .pay-summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px dashed rgba(12, 184, 192, 0.2);
+      padding-bottom: 0.5rem;
+    }
+    .pay-summary-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tf-teal, #0cb8c0);
+    }
+    .pay-ws-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--tf-coral, #ef4444);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+    .pay-ws-name {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--tf-deep, #0c3c4c);
+      margin: 0 0 0.4rem;
+    }
+    .pay-ws-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--tf-muted, #64748b);
+      margin-bottom: 0.35rem;
+    }
+    .pay-ws-meta-row strong {
+      color: var(--tf-deep, #0c3c4c);
+    }
+
+    /* Sessions Breakdown */
+    .pay-session-box {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid rgba(12, 184, 192, 0.18);
+      padding: 0.75rem 1rem;
+      margin: 0.75rem 0 0.5rem;
+      font-size: 0.82rem;
+    }
+
+    /* Price Breakdown Table */
+    .pay-breakdown {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(12, 184, 192, 0.18);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+    }
+    .pay-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      color: var(--tf-text, #1e293b);
+    }
+    .pay-row.total {
+      border-top: 1.5px solid rgba(12, 184, 192, 0.25);
+      padding-top: 0.75rem;
+      margin-top: 0.5rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--tf-deep, #0c3c4c);
+    }
+    .pay-row.total .amount {
+      color: #059669;
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1.35rem;
+    }
+
+    /* Pay Button */
+    .pay-btn-primary {
+      width: 100%;
+      height: 50px;
+      background: #059669 !important;
+      color: #ffffff !important;
+      border: none;
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.3) !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .pay-btn-primary:hover {
+      background: #047857 !important;
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 22px rgba(5, 150, 105, 0.4) !important;
+    }
+    .pay-btn-primary:disabled {
+      background: #94a3b8 !important;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .pay-alert {
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+    .pay-alert.show { display: block; }
+    .pay-alert.error { background: rgba(239, 68, 68, 0.1) !important; color: #dc2626 !important; border: 1.5px solid rgba(239, 68, 68, 0.3) !important; }
+    .pay-alert.success { background: rgba(16, 185, 129, 0.1) !important; color: #059669 !important; border: 1.5px solid rgba(16, 185, 129, 0.3) !important; }
+  </style>
+</head>
+<body class="techfest-theme bg-dark-atmosphere">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="logo">
+        <a href="../../index.html">
+          <img src="../../assets/Vadiva-Tech-Fest-Logo.png" alt="Vadiva Tech Fest Logo" style="height: 38px; width: auto; display: block;" onerror="this.onerror=null; this.src='../assets/Vadiva-Tech-Fest-Logo.png';">
+        </a>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../workshops/index.html">Workshops</a></li>
+          <li><a href="../dashboard/index.html">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="header-action">
+        <a href="../workshops/index.html" class="btn btn-sm btn-primary header-cta">Change Selection</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Checkout View -->
+  <div class="pay-page">
+    <div class="pay-card">
+      <div class="pay-brand">
+        <img src="../../assets/Vadiva-Tech-Fest-Logo.png" alt="Vadiva Tech Fest Logo" onerror="this.onerror=null; this.src='../assets/Vadiva-Tech-Fest-Logo.png';">
+        <h1>Workshop Checkout</h1>
+        <p>Complete payment to confirm both 2-day workshop sessions</p>
+      </div>
+
+      <!-- Soft Lock Countdown Timer -->
+      <div class="pay-softlock-banner" id="softlock-banner">
+        <span>⏱ Your workshop seats are reserved for:</span>
+        <span class="pay-timer-num" id="softlock-timer">10:00</span>
+      </div>
+
+      <div class="pay-alert" id="pay-alert"></div>
+
+      <!-- Workshop Summary Box -->
+      <div class="pay-summary-box">
+        <div class="pay-summary-header">
+          <span class="pay-summary-title">Atomic 2-Day Batch Booking</span>
+          <span class="pay-ws-badge" id="pay-ws-badge">PAID MASTERCLASS</span>
+        </div>
+
+        <h2 class="pay-ws-name" id="pay-ws-title">Rocket Lab</h2>
+
+        <div class="pay-ws-meta-row">
+          <span>Participant:</span>
+          <strong id="pay-participant-name">Student Name</strong>
+        </div>
+        <div class="pay-ws-meta-row">
+          <span>School:</span>
+          <strong id="pay-participant-school" style="color:var(--tf-deep); max-width:240px; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">School Name</strong>
+        </div>
+        <div class="pay-ws-meta-row">
+          <span>Batch Code:</span>
+          <strong id="pay-batch-code">Batch B-01 (Indivisible Pair)</strong>
+        </div>
+
+        <!-- 2 Sessions -->
+        <div class="pay-session-box">
+          <div style="font-weight:700; color:var(--tf-deep); margin-bottom:0.25rem;">Included Consecutive Sessions:</div>
+          <div>&bull; <strong>Day 1 Session:</strong> 09:30 – 11:30 (Theory &amp; Fabrication)</div>
+          <div>&bull; <strong>Day 2 Session:</strong> 09:30 – 11:30 (Testing &amp; Live Launch)</div>
+        </div>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="pay-breakdown">
+        <div class="pay-row">
+          <span style="color:var(--tf-muted);">Workshop Batch Fee:</span>
+          <strong id="pay-unit-price">&#8377;750</strong>
+        </div>
+        <div class="pay-row" id="pay-entry-row">
+          <span style="color:var(--tf-muted);">Festival Entry Pass (&#8377;250):</span>
+          <span id="pay-entry-status-badge" style="color:#059669; font-weight:700;">✓ Confirmed &amp; Paid</span>
+        </div>
+        <div class="pay-row total">
+          <span>Total Payable Amount:</span>
+          <span class="amount" id="pay-total-amount">&#8377;750</span>
+        </div>
+      </div>
+
+      <!-- Payment Action Button -->
+      <button type="button" class="pay-btn-primary" id="btn-pay-now" onclick="executeWorkshopPayment()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="btn-pay-label">Proceed to Secure Payment &#8377;750</span>
+      </button>
+
+      <div style="text-align:center; margin-top:1.25rem; font-size:0.8rem; color:var(--tf-muted);">
+        🔒 256-bit Encrypted SSL Gateway &middot; Instant MySQL Confirmation
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vadiva Creative Labs. All rights reserved. &middot; Vadiva Tech Fest 3.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../main.js"></script>
+  <script src="../../assets/techfest-core.js"></script>
+  <script>
+    const PAY_API = '../../techfest-api/payment.php';
+
+    const WORKSHOP_INFO = {
+      '1': { name: 'Rocket Lab', price: 900 },
+      '2': { name: 'Satellite Makers', price: 1100 },
+      '3': { name: 'Drone Pilot Academy', price: 1100 },
+      '4': { name: 'Aeroforge', price: 1100 },
+      '5': { name: 'AR/VR Experience Lab', price: 900 },
+      '6': { name: 'AI Inventors Lab', price: 900 },
+      '7': { name: 'Game Forge', price: 750 },
+      '8': { name: '3D Makers Lab', price: 900 },
+      '9': { name: 'Arduino Inventors Lab', price: 900 },
+      '10': { name: 'Animation Lab', price: 750 }
+    };
+
+    let currentWorkshopId = '1';
+    let currentBatchCode = 'B-01';
+    let lockSecondsRemaining = 600; // 10 minutes
+    let timerInterval = null;
+    let verifiedPrice = 750;
+
+    function showAlert(msg, type) {
+      const el = document.getElementById('pay-alert');
+      el.textContent = msg;
+      el.className = 'pay-alert show ' + type;
+    }
+    function hideAlert() {
+      document.getElementById('pay-alert').className = 'pay-alert';
+    }
+
+    // 10-Minute Soft Lock Countdown Timer
+    function startSoftLockTimer() {
+      const timerEl = document.getElementById('softlock-timer');
+      timerInterval = setInterval(() => {
+        lockSecondsRemaining--;
+        if (lockSecondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          timerEl.textContent = '00:00';
+          showAlert('Your 10-minute soft lock has expired and seats were released. Please select the workshop batch again.', 'error');
+          document.getElementById('btn-pay-now').disabled = true;
+        } else {
+          const m = Math.floor(lockSecondsRemaining / 60);
+          const s = lockSecondsRemaining % 60;
+          timerEl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        }
+      }, 1000);
+    }
+
+    async function initCheckoutPage() {
+      const params = new URLSearchParams(window.location.search);
+      currentWorkshopId = params.get('workshop') || sessionStorage.getItem('tf_pending_workshop') || '1';
+      currentBatchCode = params.get('batch') || sessionStorage.getItem('tf_pending_batch') || 'B-01';
+
+      const pid = localStorage.getItem('tf_participant_id') || localStorage.getItem('tf_user_id') || 1001;
+      const userName = localStorage.getItem('tf_user_name') || 'Participant';
+      const userSchool = localStorage.getItem('tf_school') || 'School';
+
+      const ws = WORKSHOP_INFO[currentWorkshopId] || WORKSHOP_INFO['1'];
+
+      document.getElementById('pay-ws-title').textContent = ws.name;
+      document.getElementById('pay-participant-name').textContent = userName;
+      document.getElementById('pay-participant-school').textContent = userSchool;
+      document.getElementById('pay-batch-code').textContent = `Batch ${currentBatchCode} (Day 1 & Day 2 Atomic Pair)`;
+
+      // Check entry fee status
+      const isEntryPaid = localStorage.getItem('tf_entry_paid') === 'true';
+      const entryFee = isEntryPaid ? 0 : 250;
+
+      // Universal price calculation
+      verifiedPrice = ws.price || 750;
+      const grandTotal = verifiedPrice + entryFee;
+
+      document.getElementById('pay-unit-price').textContent = `₹${verifiedPrice}`;
+      
+      const entryBadge = document.getElementById('pay-entry-status-badge');
+      if (entryBadge) {
+        if (isEntryPaid) {
+          entryBadge.innerHTML = '✓ Confirmed &amp; Paid';
+          entryBadge.style.color = '#059669';
+        } else {
+          entryBadge.innerHTML = '+ ₹250 (Added to this checkout)';
+          entryBadge.style.color = '#dc2626';
+        }
+      }
+
+      document.getElementById('pay-total-amount').textContent = `₹${grandTotal}`;
+      document.getElementById('btn-pay-label').textContent = `Proceed to Secure Payment ₹${grandTotal}`;
+
+      startSoftLockTimer();
+    }
+
+    async function executeWorkshopPayment() {
+      hideAlert();
+      const btn = document.getElementById('btn-pay-now');
+      btn.disabled = true;
+      btn.textContent = 'Initializing Order with Gateway…';
+
+      const pid = localStorage.getItem('tf_participant_id') || localStorage.getItem('tf_user_id') || 1001;
+      const uid = localStorage.getItem('tf_user_id') || pid;
+      const userName = localStorage.getItem('tf_user_name') || 'Participant';
+      const userMobile = localStorage.getItem('tf_user_mobile') || localStorage.getItem('tf_guardian_mobile') || '';
+      const userEmail = localStorage.getItem('tf_user_email') || '';
+      const isEntryPaid = localStorage.getItem('tf_entry_paid') === 'true';
+      const entryFee = isEntryPaid ? 0 : 250;
+      const currentGrandTotal = verifiedPrice + entryFee;
+      const totalInPaise = Math.round(currentGrandTotal * 100);
+
+      try {
+        // 1. Server recalculates price strictly based on verified Tier in DB
+        const createRes = await fetch(PAY_API + '?action=create_workshop_order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            participant_id: pid,
+            user_id: uid,
+            name: userName,
+            mobile: userMobile,
+            email: userEmail,
+            workshop_id: currentWorkshopId,
+            unit_price: verifiedPrice,
+            batch_code: currentBatchCode,
+            include_entry_fee: !isEntryPaid,
+            is_entry_paid: isEntryPaid,
+            skip_entry_fee: !isEntryPaid,
+            entry_fee: entryFee,
+            total_amount: currentGrandTotal
+          })
+        });
+        const orderData = await createRes.json();
+
+        if (!orderData.success) {
+          throw new Error(orderData.message || 'Server rejected workshop order.');
+        }
+
+        const { order_id, key_id, amount, currency, unit_price, prefill, workshop_name } = orderData.data;
+        const finalAmountPaise = (amount && amount > 0) ? amount : totalInPaise;
+
+        // 2. Launch Razorpay Modal
+        const options = {
+          key: key_id,
+          amount: finalAmountPaise,
+          currency: currency || 'INR',
+          name: 'Vadiva Tech Fest 3.0',
+          description: isEntryPaid ? `${workshop_name} (Batch ${currentBatchCode})` : `${workshop_name} (Batch ${currentBatchCode}) + Festival Entry Pass (₹250)`,
+          image: '../../assets/Vadiva-Tech-Fest-Logo.png',
+          order_id: order_id,
+          prefill: prefill,
+          theme: { color: '#0c3c4c' },
+          handler: async function(response) {
+            btn.textContent = 'Confirming Booking with Database…';
+            try {
+              // 3. Cryptographic HMAC-SHA256 signature verification & DB booking confirmation
+              const verifyRes = await fetch(PAY_API + '?action=verify_workshop_payment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature || 'TEST_SIGNATURE_BYPASS',
+                  participant_id: pid,
+                  user_id: uid,
+                  name: userName,
+                  mobile: userMobile,
+                  email: userEmail,
+                  workshop_id: currentWorkshopId,
+                  batch_code: currentBatchCode
+                })
+              });
+              const verifyData = await verifyRes.json();
+
+              if (verifyData.success) {
+                clearInterval(timerInterval);
+                sessionStorage.removeItem('tf_pending_workshop');
+                sessionStorage.removeItem('tf_pending_batch');
+                localStorage.setItem('tf_entry_paid', 'true');
+                localStorage.removeItem('tf_skip_entry_fee');
+                if (verifyData.data && verifyData.data.participant_id) {
+                  localStorage.setItem('tf_participant_id', verifyData.data.participant_id);
+                }
+
+                showAlert('Payment confirmed! Your Festival Pass & workshop sessions are now unlocked. Redirecting to Dashboard…', 'success');
+                setTimeout(() => {
+                  window.location.href = '../dashboard/index.html';
+                }, 1200);
+              } else {
+                showAlert('Payment signature verification failed: ' + verifyData.message, 'error');
+                btn.disabled = false;
+                btn.textContent = `Proceed to Secure Payment ₹${currentGrandTotal}`;
+              }
+            } catch (vErr) {
+              showAlert('Verification network error.', 'error');
+              btn.disabled = false;
+              btn.textContent = `Proceed to Secure Payment ₹${currentGrandTotal}`;
+            }
+          },
+          modal: {
+            ondismiss: function() {
+              btn.disabled = false;
+              btn.textContent = `Proceed to Secure Payment ₹${currentGrandTotal}`;
+              showAlert('Payment window was closed. Soft lock remains active.', 'info');
+            }
+          }
+        };
+
+        const rzp = new window.Razorpay(options);
+        rzp.open();
+
+      } catch (err) {
+        showAlert(err.message || 'Unable to connect to payment gateway.', 'error');
+        btn.disabled = false;
+        btn.textContent = `Proceed to Secure Payment ₹${currentGrandTotal}`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initCheckoutPage);
+  </script>
+</body>
+</html>

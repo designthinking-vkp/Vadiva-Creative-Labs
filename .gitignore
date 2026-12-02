@@ -1,0 +1,53 @@
+# System Files
+.DS_Store
+Thumbs.db
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local Environment / Temporary folders
+.gemini/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Private Visitor Pass Data & Credentials
+api/admin_auth.json
+api/visitor_registrations_backup.json
+api/event_registrations_backup.json
+api/rate_limits/
+
+# Prevent large binaries & archives from bloating Git/Hostinger disk quota
+*.pdf
+!assets/Protospark.pdf
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.psd
+*.ai
+scratch/
+
+Vadiva Assets/
+node_modules/
+fdp/node_modules/

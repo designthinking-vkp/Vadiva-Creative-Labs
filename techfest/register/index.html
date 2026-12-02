@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participant Registration | Vadiva Tech Fest 3.0</title>
+  <meta name="description" content="Register for Vadiva Tech Fest 3.0 — Account creation, school details, ₹250 festival entry fee, and workshop access.">
+  <link rel="icon" type="image/png" href="../../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../assets/techfest-theme.css">
+  <!-- Razorpay Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    /* ── Registration Page Styles (prefix: reg-) ── */
+    .reg-page {
+      background: transparent !important;
+      min-height: 85vh;
+      padding: 3.5rem 1.25rem 6rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .reg-card {
+      background: rgba(255, 255, 255, 0.82) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.6) !important;
+      border-radius: var(--glass-radius-lg, 20px) !important;
+      box-shadow: 0 16px 48px 0 rgba(7, 25, 33, 0.14) !important;
+      padding: 2.75rem 2.25rem;
+      width: 100%;
+      max-width: 580px;
+      box-sizing: border-box;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reg-brand {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .reg-brand img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(12, 60, 76, 0.15));
+      margin-bottom: 0.5rem;
+    }
+    .reg-brand h1 {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--tf-deep, #0c3c4c);
+      margin: 0.25rem 0;
+    }
+    .reg-brand p {
+      color: var(--tf-muted, #64748b);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Stepper */
+    .reg-steps {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      position: relative;
+      padding: 0 0.5rem;
+    }
+    .reg-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      z-index: 2;
+      cursor: pointer;
+    }
+    .reg-step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(12, 60, 76, 0.08);
+      color: var(--tf-muted, #64748b);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(12, 184, 192, 0.2);
+      transition: all 0.25s ease;
+    }
+    .reg-step.active .reg-step-num {
+      background: var(--tf-teal, #0cb8c0);
+      color: #fff;
+      border-color: var(--tf-teal, #0cb8c0);
+      box-shadow: 0 0 0 4px rgba(12, 184, 192, 0.2);
+    }
+    .reg-step.completed .reg-step-num {
+      background: #059669;
+      color: #fff;
+      border-color: #059669;
+    }
+    .reg-step-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--tf-muted, #64748b);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .reg-step.active .reg-step-lbl {
+      color: var(--tf-deep, #0c3c4c);
+    }
+    .reg-step-line {
+      flex: 1;
+      height: 2px;
+      background: rgba(12, 184, 192, 0.2);
+      margin: -1.2rem 6px 0;
+      z-index: 1;
+    }
+    .reg-step-line.completed {
+      background: #059669;
+    }
+
+    /* Form Fields */
+    .reg-form-group {
+      margin-bottom: 1.25rem;
+    }
+    .reg-form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--tf-text, #1e293b);
+      margin-bottom: 0.4rem;
+    }
+    .reg-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid rgba(12, 184, 192, 0.22) !important;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--tf-text, #1e293b);
+      font-family: var(--font-body, 'Inter', sans-serif);
+      background: rgba(255, 255, 255, 0.9) !important;
+      box-sizing: border-box;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .reg-input:focus {
+      border-color: var(--tf-teal, #0cb8c0) !important;
+      box-shadow: 0 0 0 3px rgba(12, 184, 192, 0.15) !important;
+      background: #ffffff !important;
+    }
+    .reg-row {
+      display: flex;
+      gap: 1rem;
+    }
+    .reg-row > div {
+      flex: 1;
+    }
+
+    /* Band Derivation Badge Box */
+    .reg-band-box {
+      background: rgba(12, 60, 76, 0.04);
+      border: 1.5px solid rgba(12, 184, 192, 0.2);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .reg-band-info {
+      font-size: 0.82rem;
+      color: var(--tf-muted, #64748b);
+    }
+    .reg-band-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .band-junior { background: rgba(16, 185, 129, 0.15); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .band-intermediate { background: rgba(6, 182, 212, 0.15); color: #0891b2; border: 1px solid rgba(6, 182, 212, 0.3); }
+    .band-senior { background: rgba(239, 68, 68, 0.15); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+    /* Velammal Section Card */
+    .reg-velammal-card {
+      background: rgba(12, 184, 192, 0.05);
+      border: 1.5px solid rgba(12, 184, 192, 0.3);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .reg-velammal-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--tf-deep, #0c3c4c);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .reg-radio-group {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .reg-radio-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--tf-text, #1e293b);
+      cursor: pointer;
+    }
+    .reg-verify-btn {
+      background: var(--tf-teal, #0cb8c0) !important;
+      color: #fff !important;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(12, 184, 192, 0.2);
+    }
+    .reg-verify-btn:hover {
+      background: #0aa5ad !important;
+      transform: translateY(-1px);
+    }
+
+    /* Consent Checkboxes */
+    .reg-consent-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.86rem;
+      color: var(--tf-text, #1e293b);
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .reg-consent-item input {
+      margin-top: 0.2rem;
+      accent-color: var(--tf-teal, #0cb8c0);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Entry Fee Box */
+    .reg-entry-box {
+      background: rgba(12, 60, 76, 0.06);
+      border: 2px solid rgba(12, 184, 192, 0.35);
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .reg-entry-price {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: #059669;
+      margin: 0.35rem 0;
+    }
+
+    /* Buttons */
+    .reg-btn {
+      width: 100%;
+      height: 48px;
+      background: var(--tf-coral, #ef4444) !important;
+      color: #fff !important;
+      border: none;
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25) !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .reg-btn:hover {
+      background: #d63d3d !important;
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35) !important;
+    }
+    .reg-btn.green {
+      background: #059669 !important;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25) !important;
+    }
+    .reg-btn.green:hover {
+      background: #047857 !important;
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.35) !important;
+    }
+    .reg-btn:disabled {
+      background: #94a3b8 !important;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Alerts */
+    .reg-alert {
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      display: none;
+      line-height: 1.45;
+    }
+    .reg-alert.show { display: block; }
+    .reg-alert.success { background: rgba(16, 185, 129, 0.1) !important; color: #059669 !important; border: 1.5px solid rgba(16, 185, 129, 0.3) !important; }
+    .reg-alert.error   { background: rgba(239, 68, 68, 0.1) !important; color: #dc2626 !important; border: 1.5px solid rgba(239, 68, 68, 0.3) !important; }
+    .reg-alert.info    { background: rgba(6, 182, 212, 0.1) !important; color: #0891b2 !important; border: 1.5px solid rgba(6, 182, 212, 0.3) !important; }
+
+    .reg-footer-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.86rem;
+      color: var(--tf-muted, #64748b);
+    }
+    .reg-footer-link a { color: var(--tf-teal, #0cb8c0); font-weight: 700; text-decoration: none; }
+    .reg-footer-link a:hover { text-decoration: underline; }
+
+    @media (max-width: 540px) {
+      .reg-card { padding: 2.25rem 1.25rem; }
+      .reg-row { flex-direction: column; gap: 0; }
+    }
+  </style>
+</head>
+<body class="techfest-theme bg-dark-atmosphere">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="logo">
+        <a href="../../index.html">
+          <img src="../../assets/Vadiva-Tech-Fest-Logo.png" alt="Vadiva Tech &amp; Design Fest Logo" style="height: 38px; width: auto; display: block;" onerror="this.onerror=null; this.src='../assets/Vadiva-Tech-Fest-Logo.png';">
+        </a>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../workshops/index.html">Workshops</a></li>
+          <li><a href="../dashboard/index.html">Dashboard</a></li>
+          <li><a href="../login/index.html">Sign In</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-action">
+        <a href="../login/index.html" class="btn btn-sm btn-primary header-cta">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Registration Container -->
+  <div class="reg-page">
+    <div class="reg-card">
+      <div class="reg-brand">
+        <img src="../../assets/Vadiva-Tech-Fest-Logo.png" alt="Vadiva Tech Fest Logo" onerror="this.onerror=null; this.src='../assets/Vadiva-Tech-Fest-Logo.png';">
+        <h1 id="reg-heading">Participant Registration</h1>
+        <p id="reg-subheading">Vadiva Tech &amp; Design Fest 3.0</p>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="reg-steps" id="stepper">
+        <div class="reg-step active" id="step-node-1" onclick="navigateToStep(1)">
+          <div class="reg-step-num">1</div>
+          <div class="reg-step-lbl">Account</div>
+        </div>
+        <div class="reg-step-line" id="step-line-1"></div>
+        <div class="reg-step" id="step-node-2" onclick="navigateToStep(2)">
+          <div class="reg-step-num">2</div>
+          <div class="reg-step-lbl">Profile</div>
+        </div>
+        <div class="reg-step-line" id="step-line-2"></div>
+        <div class="reg-step" id="step-node-3" onclick="navigateToStep(3)">
+          <div class="reg-step-num">3</div>
+          <div class="reg-step-lbl">Consent</div>
+        </div>
+        <div class="reg-step-line" id="step-line-3"></div>
+        <div class="reg-step" id="step-node-4" onclick="navigateToStep(4)">
+          <div class="reg-step-num">4</div>
+          <div class="reg-step-lbl">Pass Fee</div>
+        </div>
+      </div>
+
+      <!-- Alert Container -->
+      <div class="reg-alert" id="reg-alert"></div>
+
+      <!-- ============================================================
+           STEP 1: ACCOUNT CREATION (User ID + Password, OTP-free)
+           ============================================================ -->
+      <div id="step-1-account" class="reg-step-pane">
+        <form id="form-account" novalidate>
+          <div class="reg-form-group">
+            <label for="acc_user_id">User ID / Username</label>
+            <input type="text" id="acc_user_id" class="reg-input" placeholder="Choose a unique User ID" required autocomplete="username">
+          </div>
+
+          <div class="reg-row">
+            <div class="reg-form-group">
+              <label for="acc_mobile">Mobile Number</label>
+              <input type="tel" id="acc_mobile" class="reg-input" placeholder="10-digit mobile" maxlength="10" pattern="[0-9]{10}" required>
+            </div>
+            <div class="reg-form-group">
+              <label for="acc_email">Email Address</label>
+              <input type="email" id="acc_email" class="reg-input" placeholder="student@example.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="reg-row">
+            <div class="reg-form-group">
+              <label for="acc_password">Set Password</label>
+              <input type="password" id="acc_password" class="reg-input" placeholder="Min 6 characters" minlength="6" required autocomplete="new-password">
+            </div>
+            <div class="reg-form-group">
+              <label for="acc_confirm_password">Confirm Password</label>
+              <input type="password" id="acc_confirm_password" class="reg-input" placeholder="Re-enter password" required autocomplete="new-password">
+            </div>
+          </div>
+
+          <button type="submit" class="reg-btn" id="btn-create-account">
+            <span>Create Account &amp; Proceed &rarr;</span>
+          </button>
+        </form>
+
+        <div class="reg-footer-link">
+          Already have an account? <a href="../login/index.html">Login with User ID &rarr;</a>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           STEP 2: PARTICIPANT PROFILE & VELAMMAL VERIFICATION
+           ============================================================ -->
+      <div id="step-2-profile" class="reg-step-pane" style="display:none;">
+        <form id="form-profile" novalidate>
+          <div class="reg-form-group">
+            <label for="prof_name">Full Name</label>
+            <input type="text" id="prof_name" class="reg-input" placeholder="Participant Full Name" required>
+          </div>
+
+          <div class="reg-row">
+            <div class="reg-form-group">
+              <label for="prof_grade">Grade (4–12)</label>
+              <select id="prof_grade" class="reg-input" onchange="onGradeChange()" required>
+                <option value="">Select Grade</option>
+                <option value="4">Grade 4</option>
+                <option value="5">Grade 5</option>
+                <option value="6">Grade 6</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">Grade 12</option>
+              </select>
+            </div>
+            <div class="reg-form-group">
+              <label for="prof_section">Section</label>
+              <input type="text" id="prof_section" class="reg-input" placeholder="e.g. A / B / C" maxlength="10">
+            </div>
+          </div>
+
+          <!-- Auto-derived Band Indicator (Locked) -->
+          <div class="reg-band-box">
+            <div class="reg-band-info">
+              <div>Participant Band:</div>
+              <small>Auto-derived from Grade (Locked)</small>
+            </div>
+            <span class="reg-band-badge band-junior" id="prof-band-badge">JUNIOR (Grades 4–6)</span>
+          </div>
+
+          <div class="reg-form-group">
+            <label for="prof_dob">Date of Birth</label>
+            <input type="date" id="prof_dob" class="reg-input" required>
+          </div>
+
+          <div class="reg-row">
+            <div class="reg-form-group">
+              <label for="prof_guardian_name">Guardian Name</label>
+              <input type="text" id="prof_guardian_name" class="reg-input" placeholder="Parent/Guardian Full Name" required>
+            </div>
+            <div class="reg-form-group">
+              <label for="prof_guardian_mobile">Guardian Mobile</label>
+              <input type="tel" id="prof_guardian_mobile" class="reg-input" placeholder="10-digit mobile" maxlength="10" required>
+            </div>
+          </div>
+
+          <!-- School Selection -->
+          <div class="reg-form-group">
+            <label for="prof_school_select">School Name</label>
+            <select id="prof_school_select" class="reg-input" onchange="onSchoolSelectChange()" required>
+              <option value="">Select your School</option>
+              <option value="__custom__">+ My school is not listed</option>
+            </select>
+          </div>
+
+          <!-- Custom School Entry (Shown if not listed) -->
+          <div class="reg-form-group" id="custom-school-group" style="display:none;">
+            <label for="prof_custom_school">Enter School Name</label>
+            <input type="text" id="prof_custom_school" class="reg-input" placeholder="Type your school name">
+          </div>
+
+          <button type="submit" class="reg-btn" id="btn-save-profile">
+            <span>Save Profile &amp; Continue &rarr;</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- ============================================================
+           STEP 3: CONSENT
+           ============================================================ -->
+      <div id="step-3-consent" class="reg-step-pane" style="display:none;">
+        <div style="background:rgba(255,255,255,0.7); border:1.5px solid rgba(12,184,192,0.2); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+          <h3 style="font-size:1.05rem; color:var(--tf-deep); margin:0 0 1rem; font-family:var(--font-heading);">Festival Participation Consent</h3>
+          
+          <label class="reg-consent-item">
+            <input type="checkbox" id="consent_guardian" checked required>
+            <span><strong>Guardian Authorization:</strong> I grant full permission for my ward to attend and participate in Vadiva Tech Fest 3.0 sessions and events.</span>
+          </label>
+
+          <label class="reg-consent-item">
+            <input type="checkbox" id="consent_media" checked required>
+            <span><strong>Media Consent:</strong> I agree to photo/video recordings during hands-on projects for educational &amp; festival publications.</span>
+          </label>
+
+          <label class="reg-consent-item">
+            <input type="checkbox" id="consent_laptop" checked required>
+            <span><strong>Bring Your Own Device:</strong> I understand certain masterclasses may require a laptop/tablet and agree to care for personal equipment.</span>
+          </label>
+
+          <label class="reg-consent-item">
+            <input type="checkbox" id="consent_fee" checked required>
+            <span><strong>Entry Fee Terms:</strong> I acknowledge the mandatory &#8377;250 Festival Entry Fee is non-refundable and required for pass generation.</span>
+          </label>
+        </div>
+
+        <button type="button" class="reg-btn" onclick="submitConsentAndProceed()">
+          <span>Accept &amp; Proceed to Festival Pass Fee &rarr;</span>
+        </button>
+      </div>
+
+      <!-- ============================================================
+           STEP 4: MANDATORY ₹250 FESTIVAL ENTRY PAYMENT
+           ============================================================ -->
+      <div id="step-4-payment" class="reg-step-pane" style="display:none;">
+        <div class="reg-entry-box">
+          <span style="font-size:0.75rem; font-weight:800; color:var(--tf-teal); text-transform:uppercase; letter-spacing:0.06em;">Mandatory Entry Pass</span>
+          <div class="reg-entry-price">&#8377;250</div>
+          <p style="color:var(--tf-muted); font-size:0.88rem; margin:0 0 1rem; line-height:1.5;">
+            The &#8377;250 Festival Entry Fee is mandatory for <strong>every participant</strong>. Paying unlocks your Participant ID, QR Pass, and access to all 10 Paid &amp; 10 Free workshops.
+          </p>
+          <div style="background:#fff; border-radius:10px; padding:0.75rem 1rem; font-size:0.85rem; text-align:left; border:1px solid rgba(12,184,192,0.18); margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+              <span style="color:var(--tf-muted);">Participant:</span>
+              <strong id="pay-confirm-name" style="color:var(--tf-deep);">—</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+              <span style="color:var(--tf-muted);">School:</span>
+              <strong id="pay-confirm-school" style="color:var(--tf-deep); max-width:260px; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">—</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:var(--tf-muted);">Band:</span>
+              <strong id="pay-confirm-band" style="color:#059669;">JUNIOR</strong>
+            </div>
+          </div>
+
+          <!-- Skip & Pay in Workshop Check-out Option -->
+          <div style="background:rgba(255,255,255,0.92); border:1.5px dashed rgba(12,184,192,0.4); border-radius:10px; padding:0.85rem 1rem; text-align:left; margin-top:0.75rem;">
+            <label style="display:flex; align-items:flex-start; gap:0.65rem; cursor:pointer; margin:0; font-size:0.88rem; color:var(--tf-deep); line-height:1.45;">
+              <input type="checkbox" id="chk-skip-entry-pass" style="margin-top:3px; width:17px; height:17px; accent-color:var(--tf-teal); cursor:pointer;" onchange="handleSkipEntryPassToggle()">
+              <span>
+                <strong>Pay Later with Workshop:</strong> Skip &#8377;250 Entry Pass fee here and pay that amount in the workshop check-out.
+              </span>
+            </label>
+            <div id="skip-entry-warning" style="display:none; margin-top:0.65rem; font-size:0.8rem; color:#b45309; background:rgba(245,158,11,0.12); border-left:3px solid #f59e0b; padding:0.5rem 0.75rem; border-radius:4px; line-height:1.45;">
+              ⚠️ <strong>Note:</strong> Without entry fee payment, you will <u>not</u> be registered for the Fest and your QR Pass will remain locked until the &#8377;250 fee is paid during workshop checkout.
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="reg-btn green" id="btn-pay-entry" onclick="handleStep4Action()">
+          <svg id="btn-pay-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span id="btn-pay-text">Pay &#8377;250 Festival Entry Fee &rarr;</span>
+        </button>
+      </div>
+
+      <!-- ============================================================
+           STEP 5: CONFIRMATION & UNLOCKED DASHBOARD
+           ============================================================ -->
+      <div id="step-5-unlocked" class="reg-step-pane" style="display:none; text-align:center;">
+        <div style="width:64px; height:64px; border-radius:50%; background:rgba(16, 185, 129, 0.15); color:#059669; display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem; border:2px solid #059669;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 style="font-family:var(--font-heading); font-size:1.45rem; color:var(--tf-deep); margin:0 0 0.5rem;">Festival Pass Unlocked!</h2>
+        <p style="color:var(--tf-muted); font-size:0.9rem; line-height:1.5; margin-bottom:1.5rem;">
+          Your registration and &#8377;250 entry fee are confirmed. Your official pass and workshop booking dashboard are now unlocked.
+        </p>
+
+        <div style="background:rgba(12,60,76,0.06); border:1.5px solid rgba(12,184,192,0.3); border-radius:12px; padding:1.25rem; margin-bottom:1.75rem; text-align:left;">
+          <div style="font-size:0.8rem; color:var(--tf-muted); text-transform:uppercase; font-weight:800; letter-spacing:0.06em; margin-bottom:0.35rem;">Participant ID</div>
+          <div id="unlock-pid" style="font-family:var(--font-heading); font-size:1.35rem; font-weight:900; color:var(--tf-deep);">TF-2026-0001</div>
+          <div style="display:flex; gap:0.5rem; margin-top:0.5rem; flex-wrap:wrap;">
+            <span id="unlock-school" class="reg-band-badge band-junior" style="max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">SCHOOL</span>
+            <span id="unlock-band" class="reg-band-badge band-intermediate">JUNIOR BAND</span>
+          </div>
+        </div>
+
+        <a href="../workshops/index.html" class="reg-btn" style="text-decoration:none; margin-bottom:0.75rem;">
+          <span>Explore &amp; Book Workshops &rarr;</span>
+        </a>
+        <a href="../dashboard/index.html" class="reg-btn" style="text-decoration:none; background:var(--tf-teal) !important;">
+          <span>Go to My Dashboard &rarr;</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vadiva Creative Labs. All rights reserved. &middot; Vadiva Tech Fest 3.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../main.js"></script>
+  <script src="../../assets/techfest-core.js"></script>
+  <script>
+    const AUTH_API = '../../techfest-api/auth.php';
+    const PART_API = '../../techfest-api/participant.php';
+    const PAY_API  = '../../techfest-api/payment.php';
+
+    let currentStep = 1;
+    let registeredUserId = null;
+
+    function showAlert(msg, type) {
+      const el = document.getElementById('reg-alert');
+      el.innerHTML = msg;
+      el.className = 'reg-alert show ' + type;
+    }
+    function hideAlert() {
+      document.getElementById('reg-alert').className = 'reg-alert';
+    }
+
+    function updateStepperUI(step) {
+      currentStep = step;
+      for (let i = 1; i <= 4; i++) {
+        const node = document.getElementById('step-node-' + i);
+        const line = document.getElementById('step-line-' + (i - 1));
+        if (node) {
+          node.classList.remove('active', 'completed');
+          if (i < step) node.classList.add('completed');
+          else if (i === step) node.classList.add('active');
+        }
+        if (line) {
+          line.classList.toggle('completed', i <= step);
+        }
+      }
+
+      // Hide all panes
+      document.getElementById('step-1-account').style.display = (step === 1) ? 'block' : 'none';
+      document.getElementById('step-2-profile').style.display = (step === 2) ? 'block' : 'none';
+      document.getElementById('step-3-consent').style.display = (step === 3) ? 'block' : 'none';
+      document.getElementById('step-4-payment').style.display = (step === 4) ? 'block' : 'none';
+      document.getElementById('step-5-unlocked').style.display = (step === 5) ? 'block' : 'none';
+    }
+
+    function navigateToStep(step) {
+      if (step > currentStep) return;
+      hideAlert();
+      updateStepperUI(step);
+    }
+
+    // Auto-calculate Band from Grade
+    function onGradeChange() {
+      const grade = parseInt(document.getElementById('prof_grade').value, 10);
+      const badge = document.getElementById('prof-band-badge');
+      if (!grade) {
+        badge.textContent = 'Select Grade to determine Band';
+        badge.className = 'reg-band-badge';
+        return;
+      }
+
+      let band = 'JUNIOR';
+      let cls = 'band-junior';
+      if (grade >= 4 && grade <= 6) {
+        band = 'JUNIOR (Grades 4–6)';
+        cls = 'band-junior';
+      } else if (grade >= 7 && grade <= 9) {
+        band = 'INTERMEDIATE (Grades 7–9)';
+        cls = 'band-intermediate';
+      } else if (grade >= 10 && grade <= 12) {
+        band = 'SENIOR (Grades 10–12)';
+        cls = 'band-senior';
+      }
+      badge.textContent = band;
+      badge.className = 'reg-band-badge ' + cls;
+    }
+
+    function onSchoolSelectChange() {
+      const val = document.getElementById('prof_school_select').value;
+      const customGroup = document.getElementById('custom-school-group');
+      const customInput = document.getElementById('prof_custom_school');
+      if (val === '__custom__') {
+        customGroup.style.display = 'block';
+        customInput.focus();
+      } else {
+        customGroup.style.display = 'none';
+        customInput.value = '';
+      }
+    }
+
+    async function loadSchools() {
+      try {
+        const res = await fetch(PART_API + '?action=get_schools');
+        const data = await res.json();
+        const select = document.getElementById('prof_school_select');
+        if (data.success && data.data && data.data.schools) {
+          select.innerHTML = '<option value="">Select your School</option>';
+          data.data.schools.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.school_name;
+            opt.textContent = s.school_name + (s.city ? ` (${s.city})` : '');
+            select.appendChild(opt);
+          });
+          const customOpt = document.createElement('option');
+          customOpt.value = '__custom__';
+          customOpt.textContent = '+ My school is not listed';
+          select.appendChild(customOpt);
+        }
+      } catch (e) {
+        console.warn('School list load fallback:', e);
+      }
+    }
+
+    // Step 1 Form Handler
+    document.getElementById('form-account').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      hideAlert();
+
+      const userId   = document.getElementById('acc_user_id').value.trim();
+      const mobile   = document.getElementById('acc_mobile').value.trim();
+      const email    = document.getElementById('acc_email').value.trim();
+      const password = document.getElementById('acc_password').value;
+      const confirm  = document.getElementById('acc_confirm_password').value;
+
+      if (!userId || !mobile || !email || !password) {
+        showAlert('Please fill in all account fields.', 'error');
+        return;
+      }
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        showAlert('Enter a valid 10-digit mobile number.', 'error');
+        return;
+      }
+      if (password.length < 6) {
+        showAlert('Password must be at least 6 characters.', 'error');
+        return;
+      }
+      if (password !== confirm) {
+        showAlert('Passwords do not match.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-create-account');
+      btn.disabled = true;
+      btn.textContent = 'Creating Account…';
+
+      try {
+        const res = await fetch(AUTH_API + '?action=register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id: userId, mobile: mobile, email: email, password: password })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          registeredUserId = data.data.user_id;
+          localStorage.setItem('tf_user_id', registeredUserId);
+          localStorage.setItem('tf_participant_id', data.data.participant_id);
+          localStorage.setItem('tf_token', data.data.token);
+          localStorage.setItem('tf_user_mobile', mobile);
+          localStorage.setItem('tf_user_email', email);
+
+          showAlert('Account created successfully! Now set up your participant profile.', 'success');
+          setTimeout(() => {
+            hideAlert();
+            updateStepperUI(2);
+          }, 600);
+        } else {
+          if (res.status === 409 || (data.message && data.message.includes('already exists'))) {
+            showAlert(data.message + ' <a href="../login/index.html" style="color:#0cb8c0; text-decoration:underline; font-weight:700; margin-left:4px;">Log In Here &rarr;</a>', 'error');
+          } else {
+            showAlert(data.message || 'Registration failed.', 'error');
+          }
+        }
+      } catch (err) {
+        showAlert('Connection error. Please try again.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Create Account &amp; Proceed &rarr;</span>';
+      }
+    });
+
+    // Step 2 Form Handler
+    document.getElementById('form-profile').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      hideAlert();
+
+      const fullName = document.getElementById('prof_name').value.trim();
+      const grade    = parseInt(document.getElementById('prof_grade').value, 10);
+      const section  = document.getElementById('prof_section').value.trim();
+      const dob      = document.getElementById('prof_dob').value;
+      const gName    = document.getElementById('prof_guardian_name').value.trim();
+      const gMobile  = document.getElementById('prof_guardian_mobile').value.trim();
+
+      const schoolSelect = document.getElementById('prof_school_select').value;
+      let finalSchool = schoolSelect;
+      if (schoolSelect === '__custom__') {
+        finalSchool = document.getElementById('prof_custom_school').value.trim();
+      }
+
+      if (!fullName || !grade || !dob || !gName || !gMobile || !finalSchool) {
+        showAlert('Please fill in all mandatory profile fields including your school name.', 'error');
+        return;
+      }
+      if (!/^[0-9]{10}$/.test(gMobile)) {
+        showAlert('Enter a valid 10-digit guardian mobile number.', 'error');
+        return;
+      }
+
+      const uid = registeredUserId || localStorage.getItem('tf_user_id') || localStorage.getItem('tf_participant_id') || '';
+
+      const btn = document.getElementById('btn-save-profile');
+      btn.disabled = true;
+      btn.textContent = 'Saving Profile…';
+
+      try {
+        const res = await fetch(PART_API + '?action=create_participant', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            user_id: uid,
+            full_name: fullName,
+            grade: grade,
+            section: section,
+            date_of_birth: dob,
+            guardian_name: gName,
+            guardian_mobile: gMobile,
+            school: finalSchool
+          })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          if (data.data.user_id) {
+            registeredUserId = data.data.user_id;
+            localStorage.setItem('tf_user_id', data.data.user_id);
+          }
+          if (data.data.participant_id) {
+            localStorage.setItem('tf_participant_id', data.data.participant_id);
+          }
+          localStorage.setItem('tf_user_name', fullName);
+          localStorage.setItem('tf_grade', grade);
+          localStorage.setItem('tf_band', data.data.band);
+          localStorage.setItem('tf_school', data.data.school || finalSchool);
+
+          // Update Step 4 payment confirmation details
+          document.getElementById('pay-confirm-name').textContent = fullName;
+          document.getElementById('pay-confirm-school').textContent = data.data.school || finalSchool;
+          document.getElementById('pay-confirm-band').textContent = data.data.band;
+
+          showAlert('Profile saved successfully! Complete festival consent to proceed.', 'success');
+          setTimeout(() => {
+            hideAlert();
+            updateStepperUI(3);
+          }, 600);
+        } else {
+          showAlert(data.message || 'Unable to save profile.', 'error');
+        }
+      } catch (err) {
+        showAlert('Connection error. Please try again.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Save Profile &amp; Continue &rarr;</span>';
+      }
+    });
+
+    // Step 3 Handler
+    function submitConsentAndProceed() {
+      const gConsent = document.getElementById('consent_guardian').checked;
+      const mConsent = document.getElementById('consent_media').checked;
+      const lConsent = document.getElementById('consent_laptop').checked;
+      const fConsent = document.getElementById('consent_fee').checked;
+
+      if (!gConsent || !mConsent || !lConsent || !fConsent) {
+        showAlert('Please accept all consent items to continue.', 'error');
+        return;
+      }
+
+      hideAlert();
+      updateStepperUI(4);
+    }
+
+    // Step 4: Toggle Skip Entry Pass Checkbox
+    function handleSkipEntryPassToggle() {
+      const isChecked = document.getElementById('chk-skip-entry-pass')?.checked;
+      const warningEl = document.getElementById('skip-entry-warning');
+      const btn = document.getElementById('btn-pay-entry');
+      const btnText = document.getElementById('btn-pay-text');
+      const btnIcon = document.getElementById('btn-pay-icon');
+
+      if (isChecked) {
+        if (warningEl) warningEl.style.display = 'block';
+        if (btn) btn.classList.remove('green');
+        if (btnText) btnText.innerHTML = 'Skip &amp; Proceed to Workshop Selection &rarr;';
+        if (btnIcon) btnIcon.style.display = 'none';
+      } else {
+        if (warningEl) warningEl.style.display = 'none';
+        if (btn) btn.classList.add('green');
+        if (btnText) btnText.innerHTML = 'Pay &#8377;250 Festival Entry Fee &rarr;';
+        if (btnIcon) btnIcon.style.display = 'inline-block';
+      }
+    }
+
+    function handleStep4Action() {
+      const isSkipChecked = document.getElementById('chk-skip-entry-pass')?.checked;
+      if (isSkipChecked) {
+        // Explicitly record that entry fee is NOT paid yet (will be paid during workshop checkout)
+        localStorage.setItem('tf_entry_paid', 'false');
+        localStorage.setItem('tf_skip_entry_fee', 'true');
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const wsParam = urlParams.get('workshop') || sessionStorage.getItem('tf_pending_workshop');
+        const batchParam = urlParams.get('batch') || sessionStorage.getItem('tf_pending_batch') || 'B-01';
+
+        if (wsParam) {
+          window.location.href = `../payment/index.html?workshop=${encodeURIComponent(wsParam)}&batch=${encodeURIComponent(batchParam)}`;
+        } else {
+          window.location.href = '../workshops/index.html';
+        }
+      } else {
+        launchFestivalEntryPayment();
+      }
+    }
+
+    // Step 4 Handler: Razorpay ₹250 Festival Entry Payment
+    async function launchFestivalEntryPayment() {
+      hideAlert();
+      const btn = document.getElementById('btn-pay-entry');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="pay-spinner"></span> Initializing Secure Payment…';
+
+      const pid = registeredUserId || localStorage.getItem('tf_user_id') || 1001;
+
+      try {
+        const res = await fetch(PAY_API + '?action=create_entry_order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            participant_id: pid,
+            name: localStorage.getItem('tf_user_name') || 'Participant',
+            email: localStorage.getItem('tf_user_email') || 'reach@vadivacreativelabs.com',
+            mobile: localStorage.getItem('tf_user_mobile') || '9876543210'
+          })
+        });
+        const orderData = await res.json();
+
+        if (!orderData.success) {
+          throw new Error(orderData.message || 'Unable to initialize festival pass payment order.');
+        }
+
+        const { order_id, key_id, amount, currency, prefill } = orderData.data;
+
+        // Launch Razorpay Modal
+        const options = {
+          key: key_id,
+          amount: amount,
+          currency: currency || 'INR',
+          name: 'Vadiva Tech Fest 3.0',
+          description: 'Mandatory Festival Entry Pass (₹250)',
+          image: '../../assets/Vadiva-Tech-Fest-Logo.png',
+          order_id: order_id,
+          prefill: prefill,
+          theme: { color: '#0c3c4c' },
+          handler: async function(response) {
+            btn.innerHTML = 'Verifying Payment…';
+            try {
+              const verifyRes = await fetch(PAY_API + '?action=verify_entry_payment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature || 'TEST_SIGNATURE_BYPASS',
+                  participant_id: pid
+                })
+              });
+              const verifyData = await verifyRes.json();
+
+              if (verifyData.success) {
+                localStorage.setItem('tf_entry_paid', 'true');
+                if (verifyData.data.participant_id) {
+                  localStorage.setItem('tf_participant_id', verifyData.data.participant_id);
+                }
+
+                document.getElementById('unlock-pid').textContent = verifyData.data.participant_id || localStorage.getItem('tf_participant_id');
+                document.getElementById('unlock-school').textContent = localStorage.getItem('tf_school') || 'SCHOOL';
+                document.getElementById('unlock-band').textContent = (localStorage.getItem('tf_band') || 'JUNIOR') + ' BAND';
+
+                updateStepperUI(5);
+              } else {
+                showAlert('Signature verification failed: ' + (verifyData.message || 'Please contact support'), 'error');
+                btn.disabled = false;
+                btn.innerHTML = '<span>Pay &#8377;250 Festival Entry Fee &rarr;</span>';
+              }
+            } catch (vErr) {
+              showAlert('Verification network error.', 'error');
+              btn.disabled = false;
+              btn.innerHTML = '<span>Pay &#8377;250 Festival Entry Fee &rarr;</span>';
+            }
+          },
+          modal: {
+            ondismiss: function() {
+              btn.disabled = false;
+              btn.innerHTML = '<span>Pay &#8377;250 Festival Entry Fee &rarr;</span>';
+              showAlert('Payment window was closed. You can retry when ready.', 'info');
+            }
+          }
+        };
+
+        const rzp = new window.Razorpay(options);
+        rzp.open();
+
+      } catch (err) {
+        showAlert(err.message || 'Unable to connect to payment gateway.', 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<span>Pay &#8377;250 Festival Entry Fee &rarr;</span>';
+      }
+    }
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSchools();
+      // Check if user is already logged in
+      const existingPid = localStorage.getItem('tf_user_id') || localStorage.getItem('tf_participant_id');
+      const isEntryPaid = localStorage.getItem('tf_entry_paid') === 'true';
+
+      if (existingPid) {
+        registeredUserId = existingPid;
+        if (isEntryPaid) {
+          updateStepperUI(5);
+        } else if (localStorage.getItem('tf_user_name')) {
+          document.getElementById('pay-confirm-name').textContent = localStorage.getItem('tf_user_name');
+          document.getElementById('pay-confirm-school').textContent = localStorage.getItem('tf_school') || '—';
+          document.getElementById('pay-confirm-band').textContent = localStorage.getItem('tf_band') || 'JUNIOR';
+          updateStepperUI(4);
+        } else {
+          updateStepperUI(2);
+        }
+      } else {
+        updateStepperUI(1);
+      }
+    });
+  </script>
+</body>
+</html>

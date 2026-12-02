@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshops &amp; Masterclasses | Vadiva Tech Fest 3.0</title>
+  <meta name="description" content="Explore 10 Paid Masterclasses and 10 Free Hands-on Workshops with live seat tracking and interactive details for Vadiva Tech Fest 3.0.">
+  <link rel="icon" type="image/png" href="../../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../assets/techfest-theme.css">
+  <style>
+    /* ── Workshops Catalogue Page Styles ── */
+    .ws-page {
+      background: transparent;
+      min-height: 75vh;
+      padding: clamp(2rem, 4vw, 3.5rem) 0 6rem;
+    }
+    
+    .ws-page-header {
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+    .ws-breadcrumbs {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--tf-teal, #0cb8c0);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .ws-breadcrumbs a {
+      color: var(--tf-muted, #64748b);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .ws-breadcrumbs a:hover { color: var(--tf-teal, #0cb8c0); }
+    
+    .ws-page-header h1 {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 900;
+      color: var(--tf-deep, #0c3c4c);
+      margin: 0 0 0.5rem;
+      line-height: 1.15;
+    }
+    .ws-page-header p { 
+      color: var(--tf-muted, #64748b); 
+      font-size: 1.05rem; 
+      max-width: 720px;
+      margin: 0;
+      line-height: 1.6;
+    }
+    
+    /* Tabs & Filters Bar */
+    .ws-tabs-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .ws-tabs {
+      background: rgba(12, 60, 76, 0.06) !important;
+      border: 1px solid rgba(12, 184, 192, 0.15) !important;
+      border-radius: 12px !important;
+      padding: 4px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+    }
+    .ws-tab {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 9px !important;
+      padding: 0.65rem 1.4rem !important;
+      font-family: var(--font-heading, 'Outfit', sans-serif) !important;
+      font-weight: 700 !important;
+      font-size: 0.9rem !important;
+      color: var(--tf-muted, #64748b) !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease !important;
+      outline: none !important;
+      margin-bottom: 0 !important;
+    }
+    .ws-tab.active { 
+      background: rgba(255, 255, 255, 0.98) !important;
+      color: var(--tf-deep, #0c3c4c) !important;
+      box-shadow: 0 3px 12px rgba(7, 25, 33, 0.08) !important;
+    }
+    
+    .ws-filters {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex: 1;
+      min-width: 260px;
+    }
+    .ws-filter-select {
+      width: auto !important;
+      min-width: 150px !important;
+      padding: 0.55rem 1.25rem !important;
+      border-radius: 10px !important;
+      border: 1.5px solid rgba(12, 184, 192, 0.22) !important;
+      background-color: rgba(255, 255, 255, 0.85) !important;
+      backdrop-filter: blur(8px) !important;
+      font-family: var(--font-heading, 'Outfit', sans-serif) !important;
+      font-size: 0.85rem !important;
+      font-weight: 700 !important;
+      color: var(--tf-deep, #0c3c4c) !important;
+      cursor: pointer !important;
+      outline: none !important;
+      transition: all 0.2s ease !important;
+    }
+    .ws-filter-select:focus {
+      border-color: var(--tf-teal, #0cb8c0) !important;
+      box-shadow: 0 0 0 3px rgba(12, 184, 192, 0.15) !important;
+    }
+
+    /* Workshop Card Grid */
+    .ws-tab-content { display: none; }
+    .ws-tab-content.active { 
+      display: grid; 
+      grid-template-columns: repeat(3, minmax(0, 1fr)); 
+      gap: 24px; 
+    }
+    @media (max-width: 1024px) {
+      .ws-tab-content.active { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .ws-tab-content.active { grid-template-columns: 1fr; }
+    }
+
+    /* ── Streamlined Workshop Card ── */
+    .ws-card {
+      background: rgba(255, 255, 255, 0.9) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border: 1px solid rgba(226, 232, 240, 0.9) !important;
+      border-radius: 18px !important;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 20px rgba(12, 60, 76, 0.06) !important;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      cursor: pointer;
+    }
+    .ws-card:hover { 
+      transform: translateY(-6px) !important;
+      border-color: rgba(12, 184, 192, 0.4) !important;
+      box-shadow: 0 16px 36px rgba(12, 60, 76, 0.12) !important;
+      background: #ffffff !important;
+    }
+    
+    .ws-card-image-wrap {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .ws-card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+    .ws-card:hover .ws-card-image {
+      transform: scale(1.06);
+    }
+    
+    .ws-card-badge-row {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+    .ws-badge-type {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .ws-badge-type.paid {
+      background: rgba(239, 68, 68, 0.92);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+    }
+    .ws-badge-type.free {
+      background: rgba(16, 185, 129, 0.92);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+    .ws-grade-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .ws-card-content {
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.75rem;
+    }
+    .ws-card-content h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--tf-deep, #0c3c4c);
+      margin: 0;
+      line-height: 1.3;
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+    }
+    .ws-card-desc {
+      font-size: 0.86rem;
+      color: #64748b;
+      line-height: 1.5;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    /* Clean Card Info Bar */
+    .ws-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(12, 60, 76, 0.035);
+      border: 1px solid rgba(12, 184, 192, 0.12);
+      border-radius: 10px;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--tf-deep, #0c3c4c);
+    }
+    .ws-card-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+    .ws-card-meta-price {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-weight: 800;
+      color: #059669;
+      font-size: 0.92rem;
+    }
+    .ws-card-meta-price.paid {
+      color: var(--tf-deep, #0c3c4c);
+    }
+
+    /* Card Action Footer */
+    .ws-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.4rem;
+    }
+    .ws-live-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ws-live-status.available { color: #059669; }
+    .ws-live-status.fast { color: #d97706; }
+    .ws-live-status.full { color: #dc2626; }
+    .ws-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .ws-view-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0.55rem 1.1rem;
+      background: var(--tf-deep, #0c3c4c);
+      color: #ffffff !important;
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-left: auto;
+    }
+    .ws-card:hover .ws-view-btn {
+      background: var(--tf-teal, #0cb8c0);
+      transform: translateX(2px);
+      box-shadow: 0 4px 12px rgba(12, 184, 192, 0.3);
+    }
+
+    /* ── Workshop Details Pop-up Modal ── */
+    .ws-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(7, 25, 33, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      box-sizing: border-box;
+    }
+    .ws-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .ws-modal-box {
+      background: #ffffff;
+      border: 1.5px solid rgba(12, 184, 192, 0.25);
+      border-radius: 22px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 60px -15px rgba(7, 25, 33, 0.4);
+      position: relative;
+      transform: scale(0.95) translateY(12px);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+    .ws-modal-overlay.active .ws-modal-box {
+      transform: scale(1) translateY(0);
+    }
+    
+    .ws-modal-hero {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #0f172a;
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+    }
+    .ws-modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ws-modal-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 25, 33, 0.2) 0%, rgba(7, 25, 33, 0.85) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem 1.75rem;
+    }
+    .ws-modal-badges {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .ws-modal-hero h2 {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+      font-weight: 900;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .ws-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: 700;
+      transition: all 0.2s;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+    .ws-modal-close:hover {
+      background: rgba(239, 68, 68, 0.9);
+      border-color: #ef4444;
+      transform: rotate(90deg);
+    }
+
+    .ws-modal-body {
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.75rem;
+    }
+    @media (max-width: 768px) {
+      .ws-modal-body { grid-template-columns: 1fr; padding: 1.25rem; gap: 1.25rem; }
+    }
+
+    .ws-modal-section-title {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--tf-deep, #0c3c4c);
+      margin: 0 0 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ws-modal-desc-full {
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.6;
+      margin: 0 0 1.25rem;
+    }
+    .ws-modal-highlights {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .ws-modal-highlights li {
+      font-size: 0.88rem;
+      color: #475569;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+    .ws-modal-highlights li svg {
+      color: var(--tf-teal, #0cb8c0);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .ws-modal-details-grid {
+      background: rgba(12, 60, 76, 0.035);
+      border: 1px solid rgba(12, 184, 192, 0.15);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .ws-modal-detail-row {
+      display: flex;
+      gap: 8px;
+    }
+    .ws-modal-detail-lbl {
+      font-weight: 700;
+      color: var(--tf-deep, #0c3c4c);
+      min-width: 100px;
+    }
+    .ws-modal-detail-val {
+      color: #475569;
+      flex: 1;
+    }
+
+    /* Batch Selection Container in Modal */
+    .ws-batch-card-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .ws-batch-option-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(12, 184, 192, 0.22);
+      border-radius: 12px;
+      padding: 0.75rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ws-batch-option-card:hover {
+      border-color: var(--tf-teal, #0cb8c0);
+      background: rgba(12, 184, 192, 0.04);
+    }
+    .ws-batch-option-card.selected {
+      border-color: var(--tf-teal, #0cb8c0);
+      background: rgba(12, 184, 192, 0.08);
+      box-shadow: 0 0 0 2px rgba(12, 184, 192, 0.25);
+    }
+    .ws-batch-opt-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ws-batch-radio {
+      accent-color: var(--tf-teal, #0cb8c0);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .ws-batch-opt-title {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--tf-deep, #0c3c4c);
+    }
+    .ws-batch-opt-time {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+    .ws-batch-opt-seats {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #059669;
+      background: rgba(16, 185, 129, 0.1);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Modal Pricing Box */
+    .ws-modal-price-box {
+      background: linear-gradient(135deg, rgba(12, 60, 76, 0.04) 0%, rgba(12, 184, 192, 0.08) 100%);
+      border: 1.5px solid rgba(12, 184, 192, 0.25);
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+    .ws-modal-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+      font-size: 0.88rem;
+    }
+    .ws-modal-price-val {
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--tf-deep, #0c3c4c);
+    }
+    .ws-modal-price-val.free { color: #059669; }
+    .ws-modal-fest-note {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 0.4rem;
+      line-height: 1.4;
+      border-top: 1px dashed rgba(12, 184, 192, 0.2);
+      padding-top: 0.4rem;
+    }
+
+    .ws-modal-action-btn {
+      width: 100%;
+      height: 48px;
+      background: var(--tf-deep, #0c3c4c);
+      color: #ffffff !important;
+      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-weight: 800;
+      font-size: 0.95rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(12, 60, 76, 0.2);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ws-modal-action-btn:hover {
+      background: var(--tf-teal, #0cb8c0);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(12, 184, 192, 0.35);
+    }
+    .ws-modal-action-btn:disabled, .ws-modal-action-btn.disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body class="techfest-theme">
+
+  <!-- Floating Navigation -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo">
+        <a href="../../index.html" aria-label="Vadiva Home">
+          <img src="../../assets/Vadiva-Tech-Fest-Logo.png" alt="Vadiva Tech Fest 3.0 Logo" style="height: 38px; width: auto; display: block;" onerror="this.onerror=null; this.src='../assets/Vadiva-Tech-Fest-Logo.png';">
+        </a>
+      </div>
+      
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../about.html">About Us</a></li>
+          <li><a href="../../services.html">Services</a></li>
+          <li><a href="../../activity-center.html">Activity Center</a></li>
+          <li><a href="../../events.html">Events &amp; Camps</a></li>
+          <li><a href="../../parents.html">Parent Hub</a></li>
+          <li><a href="../../protospark.html">Protospark</a></li>
+          <li><a href="../index.html">Tech Fest</a></li>
+          <li><a href="./index.html" class="active">Workshops</a></li>
+          <li class="mobile-only-nav-item"><a href="../login/index.html">Sign In</a></li>
+          <li class="mobile-only-nav-item"><a href="../register/index.html">Register</a></li>
+          <li><a href="../../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-action">
+        <a href="../login/index.html" class="btn header-payment-btn">Sign In</a>
+        <a href="../register/index.html" class="btn header-cta">Register Now</a>
+        <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Catalogue Section -->
+  <main class="ws-page">
+    <div class="container">
+      
+      <!-- Page Header -->
+      <div class="ws-page-header">
+        <div class="ws-breadcrumbs">
+          <a href="../index.html">Tech Fest 3.0</a>
+          <span>&rsaquo;</span>
+          <span>Workshops &amp; Masterclasses</span>
+        </div>
+        <h1>Workshops &amp; Masterclasses</h1>
+        <p>
+          Click on any workshop to view full project details, curriculum highlights, venue, and reserve your 2-Day batch track in real time.
+        </p>
+      </div>
+
+      <!-- Tabs & Filters -->
+      <div class="ws-tabs-container">
+        <div class="ws-tabs">
+          <button class="ws-tab active" id="tab-paid-btn" onclick="switchCatalogueTab('paid')">
+            10 Paid Masterclasses
+          </button>
+          <button class="ws-tab" id="tab-free-btn" onclick="switchCatalogueTab('free')">
+            10 Free Workshops (20 Sessions)
+          </button>
+        </div>
+
+        <div class="ws-filters">
+          <select class="ws-filter-select" id="gradeFilter" onchange="applyFilters()">
+            <option value="all">All Grades (4–12)</option>
+            <option value="junior">Junior (Grades 4–6)</option>
+            <option value="intermediate">Intermediate (Grades 7–9)</option>
+            <option value="senior">Senior (Grades 10–12)</option>
+          </select>
+
+          <select class="ws-filter-select" id="availabilityFilter" onchange="applyFilters()">
+            <option value="all">All Statuses</option>
+            <option value="available">Available Only</option>
+            <option value="fast">Filling Fast</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Paid Workshops Catalogue Grid -->
+      <div class="ws-tab-content active" id="ws-paid-grid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <!-- Free Workshops Catalogue Grid -->
+      <div class="ws-tab-content" id="ws-free-grid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       WORKSHOP DETAILS POP-UP MODAL
+       ============================================================ -->
+  <div class="ws-modal-overlay" id="workshopDetailsModal" onclick="if(event.target===this)closeWorkshopModal()">
+    <div class="ws-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalWsTitle">
+      <button class="ws-modal-close" onclick="closeWorkshopModal()" aria-label="Close Modal">&times;</button>
+      
+      <!-- Modal Hero Header with Image -->
+      <div class="ws-modal-hero">
+        <img id="modalHeroImg" src="" alt="Workshop Banner">
+        <div class="ws-modal-hero-overlay">
+          <div class="ws-modal-badges">
+            <span class="ws-badge-type" id="modalBadgeType">PAID MASTERCLASS</span>
+            <span class="ws-grade-badge" id="modalBadgeGrade">Grades 5–12</span>
+            <span class="ws-grade-badge" id="modalBadgeDuration" style="background:rgba(12,184,192,0.85); color:#fff;">2 Days · 2 Sessions</span>
+          </div>
+          <h2 id="modalWsTitle">Rocket Lab</h2>
+        </div>
+      </div>
+
+      <!-- Modal Body Content -->
+      <div class="ws-modal-body">
+        <!-- Left Column: Details & Curriculum -->
+        <div class="ws-modal-left">
+          <div class="ws-modal-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Overview &amp; Experience</span>
+          </div>
+          <p class="ws-modal-desc-full" id="modalFullDesc"></p>
+
+          <div class="ws-modal-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>What You'll Learn &amp; Build</span>
+          </div>
+          <ul class="ws-modal-highlights" id="modalHighlightsList"></ul>
+
+          <div class="ws-modal-details-grid">
+            <div class="ws-modal-detail-row">
+              <span class="ws-modal-detail-lbl">Studio / Venue:</span>
+              <span class="ws-modal-detail-val" id="modalVenue">Aero &amp; Space Arena</span>
+            </div>
+            <div class="ws-modal-detail-row">
+              <span class="ws-modal-detail-lbl">Tools Used:</span>
+              <span class="ws-modal-detail-val" id="modalTools">Lab Kits &amp; Hardware</span>
+            </div>
+            <div class="ws-modal-detail-row">
+              <span class="ws-modal-detail-lbl">What to Bring:</span>
+              <span class="ws-modal-detail-val" id="modalWhatToBring">All materials provided.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Batch Track & Action -->
+        <div class="ws-modal-right">
+          <div class="ws-modal-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="modalBatchSectionTitle">Select 2-Day Batch Slot</span>
+          </div>
+
+          <div class="ws-batch-card-group" id="modalBatchOptionsContainer">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Price & Pass Summary -->
+          <div class="ws-modal-price-box">
+            <div class="ws-modal-price-row">
+              <span style="font-weight:700; color:var(--tf-deep);">Workshop Fee:</span>
+              <span class="ws-modal-price-val" id="modalPriceDisplay">&#8377;750</span>
+            </div>
+            <div class="ws-modal-fest-note" id="modalTierNote">
+              Standard Masterclass Track (2 Consecutive Sessions).
+            </div>
+          </div>
+
+          <!-- Laptop Requirement Acknowledgement Box -->
+          <div id="modalLaptopAckBox" style="display:none; background:rgba(245,158,11,0.08); border:1.5px solid rgba(245,158,11,0.3); border-radius:10px; padding:0.75rem 0.9rem; margin-bottom:1rem; font-size:0.84rem;">
+            <label style="display:flex; align-items:flex-start; gap:0.55rem; cursor:pointer; color:var(--tf-text);">
+              <input type="checkbox" id="modalLaptopAckCheckbox" style="margin-top:0.2rem; accent-color:var(--tf-teal); width:16px; height:16px; flex-shrink:0;">
+              <span><strong>Laptop Requirement:</strong> I acknowledge that bringing a laptop (Windows / Mac / Chromebook) is required for this hands-on masterclass.</span>
+            </label>
+          </div>
+
+          <button type="button" class="ws-modal-action-btn" id="modalActionBtn" onclick="submitModalSelection()">
+            <span>Reserve Batch &amp; Proceed &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <img src="../../assets/Vadiva-Tech-Fest-Logo.png" alt="Vadiva Tech &amp; Design Fest Logo" style="height: 36px; width: auto; margin-bottom: 1.25rem; display: block;" onerror="this.onerror=null; this.src='../assets/Vadiva-Tech-Fest-Logo.png';">
+          <p>Vadiva Creative Labs transforms how young minds cultivate systems thinking, computational creativity, and real-world innovation.</p>
+        </div>
+        <div class="footer-col footer-links">
+          <h4>Enterprise</h4>
+          <ul>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../about.html">About Us</a></li>
+            <li><a href="../../services.html">Services &amp; Frameworks</a></li>
+            <li><a href="../../contact.html">Partner Inquiries</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-links">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="../../activity-center.html">Activity Center</a></li>
+            <li><a href="../../events.html">Camps &amp; Festivals</a></li>
+            <li><a href="../../parents.html">Parent Hub</a></li>
+            <li><a href="../../terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h4>Connect</h4>
+          <div class="footer-contact-info">
+            <p><strong>Hotline:</strong> +91 72009 81134</p>
+            <p><strong>Email:</strong> reach@vadivacreativelabs.com</p>
+            <p><strong>Location:</strong> Chennai, Tamil Nadu, India</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vadiva Creative Labs. All rights reserved.</p>
+        <p>Vadiva Tech Fest 3.0 &middot; Slot &amp; Capacity Model Active</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../main.js"></script>
+  <script src="../../assets/techfest-core.js"></script>
+  <script>
+    let currentTab = 'paid';
+    let activeModalWs = null;
+    let selectedBatchCode = 'B-01';
+
+    // Comprehensive Workshop Rich Data Store
+    const WORKSHOP_METADATA = {
+      1: {
+        highlights: [
+          'Master solid-propellant & pneumatic rocket propulsion principles',
+          'Calibrate center-of-mass, fins, and aerodynamic flight stability',
+          'Perform outdoor launch tests with digital apogee altimeter tracking'
+        ],
+        tools: 'Pneumatic launch rigs, digital altimeters, composite rocket bodies, parachutes',
+        venue: 'Aero & Space Field (Outdoor Launch Arena)',
+        duration: '2 Days · 2 Sessions (4 Hours Total)',
+        what_to_bring: 'No laptop needed. All safety gear, rocket assemblies, and launch hardware provided.'
+      },
+      2: {
+        highlights: [
+          'Assemble a functioning 1U CubeSat payload architecture with sensors',
+          'Wire environmental telemetry (temperature, barometric pressure, gyro)',
+          'Decode real-time radio telemetry at the mock ground station'
+        ],
+        tools: 'CubeSat sensor chassis, RF transceiver modules, telemetry decoder software',
+        venue: 'Orbital Payload Lab (Studio 3)',
+        duration: '2 Days · 2 Sessions (4 Hours Total)',
+        what_to_bring: 'Laptop recommended (Windows/Mac) with Google Chrome.'
+      },
+      3: {
+        highlights: [
+          'Understand quadcopter aerodynamics, lift mechanics, and prop thrust',
+          'Calibrate transmitter pitch/roll trims and optical-flow auto-hover',
+          'Execute precision manual obstacle navigation inside the safety flight cage'
+        ],
+        tools: 'Micro quadcopters, dual-stick 2.4GHz transmitters, indoor flight arena',
+        venue: 'Indoor Flight Cage (Arena 1)',
+        duration: '2 Days · 2 Sessions (4 Hours Total)',
+        what_to_bring: 'No laptop needed. Certified drones and transmitters provided.'
+      },
+      4: {
+        highlights: [
+          'Fabricate high-lift RC foam-board and carbon composite glider airframes',
+          'Learn aerodynamic control surfaces (elevators, ailerons, and rudder trims)',
+          'Execute arena launch trials, thermal glides, and stall recovery physics'
+        ],
+        tools: 'Carbon spars, hot-wire cutters, RC servo linkages, transmitters',
+        venue: 'Aero Engineering Hangar (Studio 2)',
+        duration: '2 Days · 2 Sessions (4 Hours Total)',
+        what_to_bring: 'No laptop needed. All modeling tools and materials provided.'
+      },
+      5: {
+        highlights: [
+          'Build spatial 3D WebXR environments and interactive holographic models',
+          'Code gaze triggers, 6-DoF controllers, and spatial 3D audio effects',
+          'Deploy and preview interactive virtual worlds directly on VR headsets'
+        ],
+        tools: 'WebXR studio, Three.js 3D models, standalone VR headsets',
+        venue: 'Immersive Spatial Studio (Lab 4)',
+        duration: '2 Days · 2 Sessions (4 Hours Total)',
+        what_to_bring: 'Laptop required (Windows / Mac / Chromebook).'
+      },
+      6: {
+        highlights: [
+          'Train real-time computer vision models on edge accelerator hardware',
+          'Build neural-network gesture controllers and voice classification models',
+          'Connect ML models to interactive games and physical hardware actuators'
+        ],
+        tools: 'Edge neural accelerators, webcams, Python/Block ML environment',
+        venue: 'Neural Computing Lab (Lab 2)',
+        duration: '2 Days · 2 Sessions (4 Hours Total)',
+        what_to_bring: 'Laptop required (Windows / Mac / Chromebook).'
+      },
+      7: {
+        highlights: [
+          'Design 2D physics arcade mechanics, collision layers, and velocity loops',
+          'Animate custom sprite sheets and code finite state machines for heroes',
+          'Script smart enemy AI pathfinding and publish a playable web game'
+        ],
+        tools: 'Game engine suite, 2D sprite editor, sound FX synthesizer',
+        venue: 'Interactive Media Studio (Lab 1)',
+        duration: '2 Days · 2 Sessions (4 Hours Total)',
+        what_to_bring: 'Laptop required (Windows / Mac / Chromebook).'
+      },
+      8: {
+        highlights: [
+          'Model mechanical parts using parametric 3D CAD software and constraints',
+          'Master slicer optimization: infill density, supports, and layer heights',
+          'Operate multi-filament 3D printers and take home your fabricated prototype'
+        ],
+        tools: 'Parametric CAD suite, Cura slicer, 3D printers, digital calipers',
+        venue: 'Rapid Prototyping FabLab (Makerspace)',
+        duration: '2 Days · 2 Sessions (4 Hours Total)',
+        what_to_bring: 'Laptop recommended for 3D modeling.'
+      },
+      9: {
+        highlights: [
+          'Wire digital/analog sensor circuits on solderless breadboards',
+          'Program PWM motor drivers, ultrasonic sonar radar, and I2C LCD displays',
+          'Build and calibrate an autonomous smart-sensing hardware gadget'
+        ],
+        tools: 'Arduino Uno R4 / Nano kits, ultrasonic sensors, servos, multimeters',
+        venue: 'Hardware & IoT Electronics Lab (Studio 1)',
+        duration: '2 Days · 2 Sessions (4 Hours Total)',
+        what_to_bring: 'Laptop recommended for Arduino IDE programming.'
+      },
+      10: {
+        highlights: [
+          'Learn traditional 12 principles of animation: squash, stretch, and anticipation',
+          'Rig digital 2D character puppets and set keyframe easing curves',
+          'Synchronize voice tracks and produce an export-ready short film'
+        ],
+        tools: 'Vector animation software, graphics tablets, audio editor',
+        venue: 'Digital Arts & Animation Studio (Media Lab)',
+        duration: '2 Days · 2 Sessions (4 Hours Total)',
+        what_to_bring: 'Laptop recommended.'
+      },
+      11: {
+        highlights: [
+          '5-stage human-centered design method: Empathize, Define, Ideate, Prototype, Test',
+          'Rapid problem framing, user interview frameworks, and empathy mapping',
+          'Paper prototyping and presenting actionable innovative solutions'
+        ],
+        tools: 'Design canvases, rapid prototyping materials, sticky sprint boards',
+        venue: 'Main Auditorium (Theatre Alpha)',
+        duration: '1-Hour Interactive Master Session',
+        what_to_bring: 'Notebook and pen. Materials provided.'
+      },
+      12: {
+        highlights: [
+          'Transform abstract technical concepts into visual architecture diagrams',
+          'Rapid UI wireframing, icon sketching, and graphical storytelling',
+          'Learn visual synthesis for pitch decks and technical proposals'
+        ],
+        tools: 'Visual thinking workbooks, fine-liner pens, UI stencil grids',
+        venue: 'Design Hall (Theatre Beta)',
+        duration: '1-Hour Interactive Master Session',
+        what_to_bring: 'Notebook and sketch pens.'
+      },
+      13: {
+        highlights: [
+          'Master vocal projection, posture, eye contact, and stage presence',
+          'Structure 60-second and 3-minute elevator pitches for startup ideas',
+          'Handle live jury Q&A and articulate unique value propositions'
+        ],
+        tools: 'Wireless lapel mics, pitch timers, slide presentation templates',
+        venue: 'Main Auditorium (Theatre Alpha)',
+        duration: '1-Hour Interactive Master Session',
+        what_to_bring: 'Notebook.'
+      },
+      14: {
+        highlights: [
+          'Spectacular live demonstrations of cryogenics and liquid nitrogen physics',
+          'Electromagnetic levitation, vortex rings, and chemical luminescence',
+          'Interactive Q&A breaking down the fundamental laws of nature'
+        ],
+        tools: 'Cryogenic dewars, Tesla coils, smoke vortex cannons, safety shields',
+        venue: 'Spectacle Arena (Theatre Beta)',
+        duration: '1-Hour Interactive Master Session',
+        what_to_bring: 'Curiosity and questions.'
+      },
+      15: {
+        highlights: [
+          'Validate customer pain points and formulate product-market fit hypotheses',
+          'Calculate basic unit economics: CAC, LTV, pricing models, and gross margins',
+          'Draft a 1-page Lean Canvas for your next student-led venture'
+        ],
+        tools: 'Lean Canvas worksheets, business model generator tools',
+        venue: 'Startup Amphitheatre (Theatre Alpha)',
+        duration: '1-Hour Interactive Master Session',
+        what_to_bring: 'Laptop or notebook.'
+      },
+      16: {
+        highlights: [
+          'Introductory JavaScript with p5.js for generative visual art',
+          'Create interactive canvas particles that react to mouse movements',
+          'Export code-generated artwork and algorithmic wallpaper designs'
+        ],
+        tools: 'p5.js Web Editor, modern web browser',
+        venue: 'Code Theatre (Theatre Beta)',
+        duration: '1-Hour Interactive Master Session',
+        what_to_bring: 'Laptop recommended (or follow along live on big screen).'
+      },
+      17: {
+        highlights: [
+          'Basic electron flow, component polarity, resistors, and LEDs',
+          'Assemble breadboard circuits without soldering or complex equations',
+          'Build a functioning multi-LED light chaser circuit'
+        ],
+        tools: 'Breadboards, LEDs, 555 timers, battery clips, jumper wires',
+        venue: 'Hardware Arena (Theatre Alpha)',
+        duration: '1-Hour Interactive Master Session',
+        what_to_bring: 'All electronic components provided.'
+      },
+      18: {
+        highlights: [
+          'Introduction to 3D spatial thinking and coordinate navigation',
+          'Construct custom 3D models in Tinkercad using Boolean groupings',
+          'Prepare and export 3D STL files for slicing and printing'
+        ],
+        tools: 'Tinkercad 3D Web Suite',
+        venue: 'Digital Design Hub (Theatre Beta)',
+        duration: '1-Hour Interactive Master Session',
+        what_to_bring: 'Laptop recommended.'
+      },
+      19: {
+        highlights: [
+          'Explore planetary orbits, Hohmann transfer orbits, and gravity assists',
+          'Analyse lunar and Martian atmospheric entry, descent, and landing (EDL)',
+          'Design a future deep-space human habitat capsule architecture'
+        ],
+        tools: 'Orbit simulation software, planetary charts',
+        venue: 'Cosmos Theatre (Theatre Alpha)',
+        duration: '1-Hour Interactive Master Session',
+        what_to_bring: 'Notebook.'
+      },
+      20: {
+        highlights: [
+          'Spot deepfakes, phishing attacks, and AI-generated social engineering',
+          'Protect digital footprints, passwords, and personal identity',
+          'Understand algorithmic fairness and ethical AI technology adoption'
+        ],
+        tools: 'Cyber threat simulator, deepfake detection test suite',
+        venue: 'Cyber Hall (Theatre Beta)',
+        duration: '1-Hour Interactive Master Session',
+        what_to_bring: 'Notebook.'
+      }
+    };
+
+    function switchCatalogueTab(tab) {
+      currentTab = tab;
+      document.getElementById('tab-paid-btn').classList.toggle('active', tab === 'paid');
+      document.getElementById('tab-free-btn').classList.toggle('active', tab === 'free');
+      document.getElementById('ws-paid-grid').classList.toggle('active', tab === 'paid');
+      document.getElementById('ws-free-grid').classList.toggle('active', tab === 'free');
+      applyFilters();
+    }
+
+    function renderPaidWorkshops(workshops) {
+      const container = document.getElementById('ws-paid-grid');
+      if (!container || !workshops) return;
+
+      const gradeVal = document.getElementById('gradeFilter')?.value || 'all';
+      const availVal = document.getElementById('availabilityFilter')?.value || 'all';
+
+      let html = '';
+      workshops.forEach(ws => {
+        if (gradeVal === 'junior' && ws.max_grade < 4) return;
+        if (gradeVal === 'senior' && ws.min_grade > 10) return;
+
+        const firstBatch = ws.batches[0] || { capacity: 20, seats_filled: 0 };
+        const totalCap = ws.batches.reduce((sum, b) => sum + b.capacity, 0);
+        const totalFilled = ws.batches.reduce((sum, b) => sum + b.seats_filled + (b.soft_locks || 0), 0);
+        const available = Math.max(0, totalCap - totalFilled);
+        const pct = Math.min(100, Math.round((totalFilled / totalCap) * 100));
+
+        let statusClass = 'available';
+        let statusLabel = 'Seats Available';
+        if (available <= 0) {
+          statusClass = 'full';
+          statusLabel = 'Waitlist Only';
+        } else if (pct >= 75) {
+          statusClass = 'fast';
+          statusLabel = 'Filling Fast';
+        }
+
+        if (availVal === 'available' && statusClass === 'full') return;
+        if (availVal === 'fast' && statusClass !== 'fast') return;
+
+        const displayPrice = ws.price || ws.price_other || 750;
+
+        html += `
+          <div class="ws-card" onclick="openWorkshopDetailsModal(${ws.id})">
+            <div class="ws-card-image-wrap">
+              <img src="${ws.image_url}" alt="${ws.name}" class="ws-card-image" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1517976487541-d5a01e5d9e18?auto=format&fit=crop&w=600&q=80'">
+              <div class="ws-card-badge-row">
+                <span class="ws-badge-type paid">PAID MASTERCLASS</span>
+                <span class="ws-grade-badge">Grades ${ws.min_grade}–${ws.max_grade}</span>
+              </div>
+            </div>
+            
+            <div class="ws-card-content">
+              <h3>${ws.name}</h3>
+              <p class="ws-card-desc">${ws.short_desc}</p>
+              
+              <div class="ws-card-meta">
+                <div class="ws-card-meta-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>2-Day Track (2 Sessions)</span>
+                </div>
+                <div class="ws-card-meta-price paid">
+                  &#8377;${displayPrice}
+                </div>
+              </div>
+
+              <div class="ws-card-footer">
+                <div class="ws-live-status ${statusClass}">
+                  <span class="ws-live-dot"></span>
+                  <span>${statusLabel}</span>
+                </div>
+                <button type="button" class="ws-view-btn">
+                  <span>View Details &amp; Book &rarr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html || '<p style="grid-column: 1/-1; text-align: center; color: #64748b; padding: 3rem;">No masterclasses matching criteria.</p>';
+    }
+
+    function renderFreeWorkshops(workshops) {
+      const container = document.getElementById('ws-free-grid');
+      if (!container || !workshops) return;
+
+      const gradeVal = document.getElementById('gradeFilter')?.value || 'all';
+      const availVal = document.getElementById('availabilityFilter')?.value || 'all';
+
+      let html = '';
+      workshops.forEach(ws => {
+        if (gradeVal === 'junior' && ws.max_grade < 4) return;
+        if (gradeVal === 'senior' && ws.min_grade > 10) return;
+
+        const s1 = ws.sessions[0];
+        const s2 = ws.sessions[1];
+        const totalCap = ws.public_capacity * 2;
+        const totalFilled = (s1.seats_filled + (s1.soft_locks || 0)) + (s2.seats_filled + (s2.soft_locks || 0));
+        const available = Math.max(0, totalCap - totalFilled);
+        const pct = Math.min(100, Math.round((totalFilled / totalCap) * 100));
+
+        let statusClass = 'available';
+        let statusLabel = 'Seats Available';
+        if (available <= 0) {
+          statusClass = 'full';
+          statusLabel = 'Full';
+        } else if (pct >= 75) {
+          statusClass = 'fast';
+          statusLabel = 'Filling Fast';
+        }
+
+        if (availVal === 'available' && statusClass === 'full') return;
+        if (availVal === 'fast' && statusClass !== 'fast') return;
+
+        html += `
+          <div class="ws-card" onclick="openWorkshopDetailsModal(${ws.id})">
+            <div class="ws-card-image-wrap">
+              <img src="${ws.image_url}" alt="${ws.name}" class="ws-card-image" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80'">
+              <div class="ws-card-badge-row">
+                <span class="ws-badge-type free">FREE WITH PASS</span>
+                <span class="ws-grade-badge">Grades ${ws.min_grade}–${ws.max_grade}</span>
+              </div>
+            </div>
+            
+            <div class="ws-card-content">
+              <h3>${ws.name}</h3>
+              <p class="ws-card-desc">${ws.short_desc}</p>
+              
+              <div class="ws-card-meta">
+                <div class="ws-card-meta-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  <span>1-Hour Interactive Session</span>
+                </div>
+                <div class="ws-card-meta-price">
+                  FREE
+                </div>
+              </div>
+
+              <div class="ws-card-footer">
+                <div class="ws-live-status ${statusClass}">
+                  <span class="ws-live-dot"></span>
+                  <span>${statusLabel}</span>
+                </div>
+                <button type="button" class="ws-view-btn">
+                  <span>View Details &rarr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html || '<p style="grid-column: 1/-1; text-align: center; color: #64748b; padding: 3rem;">No workshops matching criteria.</p>';
+    }
+
+    function applyFilters() {
+      if (window.TechFestCapacity) {
+        if (currentTab === 'paid') {
+          renderPaidWorkshops(window.TechFestCapacity.getPaidWorkshops());
+        } else {
+          renderFreeWorkshops(window.TechFestCapacity.getFreeWorkshops());
+        }
+      }
+    }
+
+    // Open Interactive Workshop Details Modal
+    function openWorkshopDetailsModal(workshopId) {
+      const wsId = parseInt(workshopId, 10);
+      if (!window.TechFestCapacity) return;
+
+      const ws = window.TechFestCapacity.getWorkshopById(wsId);
+      if (!ws) return;
+
+      activeModalWs = ws;
+      const meta = WORKSHOP_METADATA[wsId] || {};
+
+      // Populate Hero & Badges
+      const imgEl = document.getElementById('modalHeroImg');
+      imgEl.src = ws.image_url;
+      imgEl.onerror = () => { imgEl.src = 'https://images.unsplash.com/photo-1517976487541-d5a01e5d9e18?auto=format&fit=crop&w=800&q=80'; };
+      
+      document.getElementById('modalWsTitle').textContent = ws.name;
+      
+      const badgeType = document.getElementById('modalBadgeType');
+      badgeType.textContent = ws.is_paid ? 'PAID MASTERCLASS' : 'FREE WITH PASS';
+      badgeType.className = 'ws-badge-type ' + (ws.is_paid ? 'paid' : 'free');
+
+      document.getElementById('modalBadgeGrade').textContent = `Grades ${ws.min_grade}–${ws.max_grade}`;
+      document.getElementById('modalBadgeDuration').textContent = meta.duration || (ws.is_paid ? '2 Days · 2 Sessions' : '1-Hour Master Session');
+
+      // Populate Description & Highlights
+      document.getElementById('modalFullDesc').textContent = ws.short_desc + ' Experience deep dive hands-on learning with expert mentors and industry tools.';
+      
+      const hlList = document.getElementById('modalHighlightsList');
+      hlList.innerHTML = '';
+      (meta.highlights || ['Practical hands-on lab experiments', 'Interactive problem solving and tool usage', 'Take-home projects and verified certificate']).forEach(h => {
+        const li = document.createElement('li');
+        li.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <span>${h}</span>`;
+        hlList.appendChild(li);
+      });
+
+      // Populate Meta Details
+      document.getElementById('modalVenue').textContent = meta.venue || 'Tech Fest Innovation Lab';
+      document.getElementById('modalTools').textContent = meta.tools || 'All required kits & software provided';
+      document.getElementById('modalWhatToBring').textContent = meta.what_to_bring || 'All materials and project gear supplied.';
+
+      // Laptop requirement check
+      const requiresLaptop = Boolean(ws.laptop_required || (meta.what_to_bring && meta.what_to_bring.toLowerCase().includes('laptop required')));
+      const ackBox = document.getElementById('modalLaptopAckBox');
+      const ackCheckbox = document.getElementById('modalLaptopAckCheckbox');
+      if (requiresLaptop) {
+        ackBox.style.display = 'block';
+        ackCheckbox.checked = false;
+      } else {
+        ackBox.style.display = 'none';
+        ackCheckbox.checked = true;
+      }
+
+      // Populate Batch Slot Options
+      const batchContainer = document.getElementById('modalBatchOptionsContainer');
+      batchContainer.innerHTML = '';
+
+      if (ws.is_paid && ws.batches) {
+        document.getElementById('modalBatchSectionTitle').textContent = 'Select 2-Day Batch Slot (Indivisible Pair):';
+        selectedBatchCode = ws.batches[0] ? ws.batches[0].batch_code : 'B-01';
+
+        ws.batches.forEach((b, idx) => {
+          const bFilled = b.seats_filled + (b.soft_locks || 0);
+          const bAvail = Math.max(0, b.capacity - bFilled);
+          const isSelected = (idx === 0);
+
+          const card = document.createElement('div');
+          card.className = 'ws-batch-option-card' + (isSelected ? ' selected' : '');
+          card.id = 'batch-card-' + b.batch_code;
+          card.onclick = () => selectModalBatch(b.batch_code);
+
+          card.innerHTML = `
+            <div class="ws-batch-opt-left">
+              <input type="radio" name="modal_batch" class="ws-batch-radio" value="${b.batch_code}" ${isSelected ? 'checked' : ''}>
+              <div>
+                <div class="ws-batch-opt-title">Batch ${b.batch_code}</div>
+                <div class="ws-batch-opt-time">${b.slots}</div>
+              </div>
+            </div>
+            <div class="ws-batch-opt-seats">${bAvail} seats left</div>
+          `;
+          batchContainer.appendChild(card);
+        });
+
+        // Universal Price display
+        const price = ws.price || ws.price_other || 750;
+        document.getElementById('modalPriceDisplay').innerHTML = `&#8377;${price}`;
+        document.getElementById('modalTierNote').innerHTML = 'Standard Masterclass Track (2 Consecutive Sessions). Mandatory &#8377;250 Entry Pass required.';
+        document.getElementById('modalActionBtn').innerHTML = '<span>Reserve Batch &amp; Proceed &rarr;</span>';
+
+      } else if (ws.sessions) {
+        document.getElementById('modalBatchSectionTitle').textContent = 'Choose Session Timing:';
+        selectedBatchCode = 'FREE';
+
+        ws.sessions.forEach((s, idx) => {
+          const isSelected = (idx === 0);
+          const card = document.createElement('div');
+          card.className = 'ws-batch-option-card' + (isSelected ? ' selected' : '');
+          card.id = 'free-session-card-' + idx;
+          card.onclick = () => {
+            document.querySelectorAll('.ws-batch-option-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            card.querySelector('input').checked = true;
+          };
+
+          card.innerHTML = `
+            <div class="ws-batch-opt-left">
+              <input type="radio" name="modal_session" class="ws-batch-radio" value="${s.slot_code}" ${isSelected ? 'checked' : ''}>
+              <div>
+                <div class="ws-batch-opt-title">Session ${idx + 1} (${s.theatre_name || s.theatre || 'Theatre Alpha'})</div>
+                <div class="ws-batch-opt-time">${s.time}</div>
+              </div>
+            </div>
+            <div class="ws-batch-opt-seats">Free Session</div>
+          `;
+          batchContainer.appendChild(card);
+        });
+
+        document.getElementById('modalPriceDisplay').innerHTML = '<span class="ws-modal-price-val free">FREE</span>';
+        document.getElementById('modalTierNote').innerHTML = 'Included at <strong>&#8377;0</strong> with your mandatory &#8377;250 Festival Entry Pass.';
+        document.getElementById('modalActionBtn').innerHTML = '<span>Book Free Session &rarr;</span>';
+      }
+
+      // Show Modal
+      document.getElementById('workshopDetailsModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function selectModalBatch(batchCode) {
+      selectedBatchCode = batchCode;
+      document.querySelectorAll('.ws-batch-option-card').forEach(c => c.classList.remove('selected'));
+      const activeCard = document.getElementById('batch-card-' + batchCode);
+      if (activeCard) {
+        activeCard.classList.add('selected');
+        const radio = activeCard.querySelector('input');
+        if (radio) radio.checked = true;
+      }
+    }
+
+    function closeWorkshopModal() {
+      document.getElementById('workshopDetailsModal').classList.remove('active');
+      document.body.style.overflow = '';
+      activeModalWs = null;
+    }
+
+    // Keyboard ESC listener for modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeWorkshopModal();
+      }
+    });
+
+    // Modal Action Submit Handler
+    function submitModalSelection() {
+      if (!activeModalWs) return;
+      const wsId = activeModalWs.id;
+      const currentBatch = selectedBatchCode || 'B-01';
+
+      const ackBox = document.getElementById('modalLaptopAckBox');
+      const ackCheckbox = document.getElementById('modalLaptopAckCheckbox');
+      if (ackBox && ackBox.style.display !== 'none' && !ackCheckbox.checked) {
+        alert('Please acknowledge the laptop requirement before reserving your batch.');
+        return;
+      }
+
+      closeWorkshopModal();
+      handleWorkshopSelect(null, wsId, currentBatch);
+    }
+
+    // Central Workshop Selection & Routing Engine
+    function handleWorkshopSelect(event, workshopId, batchCode) {
+      if (event) event.preventDefault();
+      const wsId = String(workshopId).trim();
+      if (!wsId) return;
+
+      const currentBatch = batchCode || selectedBatchCode || 'B-01';
+      let wsName = 'Workshop';
+      let isPaid = (currentBatch !== 'FREE');
+
+      if (window.TechFestCapacity) {
+        const ws = window.TechFestCapacity.getWorkshopById(wsId);
+        if (ws) {
+          wsName = ws.name;
+          isPaid = ws.is_paid;
+        }
+      }
+
+      sessionStorage.setItem('tf_pending_workshop', wsId);
+      sessionStorage.setItem('tf_pending_batch', currentBatch);
+
+      const isAuth = Boolean(localStorage.getItem('tf_user_id') || localStorage.getItem('tf_participant_id') || localStorage.getItem('tf_token'));
+      const isEntryPaid = localStorage.getItem('tf_entry_paid') === 'true';
+
+      if (!isAuth) {
+        window.location.href = `../login/index.html?workshop=${encodeURIComponent(wsId)}&batch=${encodeURIComponent(currentBatch)}`;
+        return;
+      }
+
+      if (!isEntryPaid) {
+        if (isPaid) {
+          // Allowed: The mandatory ₹250 Festival Entry Pass will be bundled into this workshop checkout
+          window.location.href = `../payment/index.html?workshop=${encodeURIComponent(wsId)}&batch=${encodeURIComponent(currentBatch)}`;
+          return;
+        } else {
+          // Free workshops require the ₹250 festival entry fee to be completed first to register the student for the Fest
+          alert('The ₹250 Festival Entry Fee is mandatory to register for the Fest and access free workshops. Please complete your Entry Pass payment or choose a paid workshop to pay together.');
+          window.location.href = `../register/index.html?workshop=${encodeURIComponent(wsId)}&batch=${encodeURIComponent(currentBatch)}`;
+          return;
+        }
+      }
+
+      // Proceed to checkout or schedule
+      if (isPaid) {
+        window.location.href = `../payment/index.html?workshop=${encodeURIComponent(wsId)}&batch=${encodeURIComponent(currentBatch)}`;
+      } else {
+        alert(`Your free session for "${wsName}" has been booked and added to My Schedule!`);
+        window.location.href = '../dashboard/index.html';
+      }
+    }
+
+    // Initialize Page & Real-Time Engine Subscription
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.TechFestCapacity) {
+        window.TechFestCapacity.subscribe((data) => {
+          renderPaidWorkshops(data.paidWorkshops);
+          renderFreeWorkshops(data.freeWorkshops);
+        });
+      }
+
+      // Check if URL specifies workshop popup directly
+      const urlParams = new URLSearchParams(window.location.search);
+      const wsParam = urlParams.get('id') || urlParams.get('workshop');
+      if (wsParam) {
+        setTimeout(() => openWorkshopDetailsModal(wsParam), 300);
+      }
+
+      // Mobile Menu setup
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mainNav = document.getElementById('mainNav');
+      if (mobileBtn && mainNav) {
+        mobileBtn.addEventListener('click', () => mainNav.classList.toggle('active'));
+      }
+    });
+  </script>
+</body>
+</html>
