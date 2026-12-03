@@ -122,17 +122,13 @@
       if (locationRadios.length > 0) {
         const firstEnabledLocation = form.querySelector('[name="workshopLocation"]:not([disabled]), [name="location"]:not([disabled])');
         if (!location) {
-          errors.push('Please select a Workshop Location (Vadiva Creative Labs - Santhome, Chennai).');
+          errors.push('Please select a Workshop Location.');
           if (locationFieldset) locationFieldset.classList.add('has-error-fallback');
           if (locationErrorEl) locationErrorEl.classList.remove('hidden');
           if (firstEnabledLocation) {
             firstEnabledLocation.setAttribute('aria-invalid', 'true');
             if (!firstInvalidEl) firstInvalidEl = firstEnabledLocation;
           }
-        } else if (location.toLowerCase().includes('ponneri')) {
-          errors.push('Registration for The Velammal International School - Ponneri is already full. Please select Vadiva Creative Labs - Santhome, Chennai.');
-          if (locationFieldset) locationFieldset.classList.add('has-error-fallback');
-          if (firstEnabledLocation && !firstInvalidEl) firstInvalidEl = firstEnabledLocation;
         }
       }
       if (!parentName) {

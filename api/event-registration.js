@@ -151,10 +151,16 @@ module.exports = async (req, res) => {
       return res.status(400).json({ success: false, error: 'Invalid event specified.' });
     }
     if (eventInfo.id === 'shipwreck-island-2026') {
-      return res.status(403).json({
-        success: false,
-        error: 'Registrations for Shipwreck Island are currently paused (Opening Soon). Please check back shortly or call +91 72009 81134.'
-      });
+      const validLocations = [
+        'The Velammal International School - Ponneri',
+        'Vadiva Creative Labs - Santhome, Chennai'
+      ];
+      if (!location || !validLocations.includes(location)) {
+        return res.status(400).json({
+          success: false,
+          error: 'Please select a valid Workshop Location (Ponneri or Santhome, Chennai).'
+        });
+      }
     }
     if (eventInfo.id === 'kids-maker-fair-2026') {
       return res.status(403).json({
