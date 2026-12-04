@@ -201,12 +201,17 @@ if ($action === 'create-order') {
     if (!$eventInfo) {
         $errors[] = 'Invalid or unrecognized event.';
     } elseif ($eventInfo['id'] === 'shipwreck-island-2026') {
-        $validLocations = array(
-            'The Velammal International School - Ponneri',
-            'Vadiva Creative Labs - Santhome, Chennai'
-        );
-        if (empty($location) || !in_array($location, $validLocations, true)) {
-            $errors[] = 'Please select a valid Workshop Location (Ponneri or Santhome, Chennai).';
+        if (empty($location)) {
+            $errors[] = 'Please select Vadiva Creative Labs - Santhome, Chennai (Ponneri slots are full).';
+        } elseif (stripos($location, 'ponneri') !== false) {
+            http_response_code(403);
+            echo json_encode(array(
+                'success' => false,
+                'error' => 'Registration for The Velammal International School - Ponneri is closed (Slots full). Slots are now only available for Vadiva Creative Labs - Santhome, Chennai.'
+            ));
+            exit;
+        } elseif ($location !== 'Vadiva Creative Labs - Santhome, Chennai') {
+            $errors[] = 'Please select a valid available Workshop Location (Vadiva Creative Labs - Santhome, Chennai).';
         }
     } elseif ($eventInfo['id'] === 'kids-maker-fair-2026') {
         http_response_code(403);
