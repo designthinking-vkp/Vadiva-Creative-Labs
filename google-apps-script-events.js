@@ -42,6 +42,12 @@ var TAB_CONFIG = {
     prefix: "SWI26",
     columns: ["Parent Name", "Student Name", "School Name", "Email ID", "City", "Participant UID", "Registration Status", "Payment Status", "Registration Date", "Workshop Location"]
   },
+  forensicScience: {
+    name: "Forensic Science",
+    fee: 3000,
+    prefix: "FSW27",
+    columns: ["Parent Name", "Student Name", "School Name", "Email ID", "City", "Participant UID", "Registration Status", "Payment Status", "Registration Date"]
+  },
   payments: {
     name: "Payments",
     columns: ["Registration ID", "Participant UID", "Event Name", "Student Name", "Email ID", "Amount", "Currency", "Razorpay Order ID", "Razorpay Payment ID", "Payment Status", "Payment Date & Time"]
@@ -67,7 +73,7 @@ function getTargetSpreadsheet() {
  */
 function setupSpreadsheet() {
   var ss = getTargetSpreadsheet();
-  var tabs = [TAB_CONFIG.makerFair, TAB_CONFIG.protoSpark, TAB_CONFIG.shipwreckIsland, TAB_CONFIG.payments];
+  var tabs = [TAB_CONFIG.makerFair, TAB_CONFIG.protoSpark, TAB_CONFIG.shipwreckIsland, TAB_CONFIG.forensicScience, TAB_CONFIG.payments];
   
   tabs.forEach(function(tab) {
     var sheet = ss.getSheetByName(tab.name);
@@ -149,7 +155,7 @@ function setupSpreadsheet() {
  * Paid = Green, Pending = Orange, Failed = Red, Cancelled = Grey, Refunded = Purple
  */
 function applyStatusConditionalFormatting(ss) {
-  var tabNames = [TAB_CONFIG.makerFair.name, TAB_CONFIG.protoSpark.name, TAB_CONFIG.shipwreckIsland.name, TAB_CONFIG.payments.name];
+  var tabNames = [TAB_CONFIG.makerFair.name, TAB_CONFIG.protoSpark.name, TAB_CONFIG.shipwreckIsland.name, TAB_CONFIG.forensicScience.name, TAB_CONFIG.payments.name];
   
   tabNames.forEach(function(tName) {
     var sheet = ss.getSheetByName(tName);
@@ -231,6 +237,9 @@ function resolveEventConfig(eventIdentifier) {
   }
   if (id.indexOf("shipwreck") !== -1 || id.indexOf("island") !== -1 || id.indexOf("swi") !== -1) {
     return TAB_CONFIG.shipwreckIsland;
+  }
+  if (id.indexOf("forensic") !== -1 || id.indexOf("clue") !== -1 || id.indexOf("fsw") !== -1) {
+    return TAB_CONFIG.forensicScience;
   }
   return null;
 }
@@ -333,7 +342,7 @@ function confirmPayment(payload) {
   var dateStr = Utilities.formatDate(now, "Asia/Kolkata", "yyyy-MM-dd HH:mm:ss");
 
   var foundRecord = null;
-  var eventTabs = [TAB_CONFIG.makerFair.name, TAB_CONFIG.protoSpark.name, TAB_CONFIG.shipwreckIsland.name];
+  var eventTabs = [TAB_CONFIG.makerFair.name, TAB_CONFIG.protoSpark.name, TAB_CONFIG.shipwreckIsland.name, TAB_CONFIG.forensicScience.name];
 
   eventTabs.forEach(function(tName) {
     var sheet = ss.getSheetByName(tName);
@@ -404,7 +413,8 @@ function getRegistrationStatus(query) {
   var eventTabs = [
     { config: TAB_CONFIG.makerFair, date: "29 November 2026", time: "10:30 AM – 3:30 PM", venue: "Santhome, Vadiva Creative Labs", fee: "₹99" },
     { config: TAB_CONFIG.protoSpark, date: "26–30 December 2026", time: "5 Days, 4 Nights", venue: "TVIS, Ponneri", fee: "₹6,000" },
-    { config: TAB_CONFIG.shipwreckIsland, date: "26–30 December 2026", time: "Stay-in Camp", venue: "TVIS, Ponneri", fee: "₹6,000" }
+    { config: TAB_CONFIG.shipwreckIsland, date: "26–30 December 2026", time: "Stay-in Camp", venue: "TVIS, Ponneri", fee: "₹6,000" },
+    { config: TAB_CONFIG.forensicScience, date: "4–8 January 2027", time: "International Workshop (Grades 9 & 11)", venue: "Velammal Knowledge Park, Chennai", fee: "₹3,000" }
   ];
 
   eventTabs.forEach(function(item) {

@@ -71,6 +71,20 @@ $EVENT_CATALOG = array(
         'amountPaise' => 600000,
         'prefix' => 'SWI26',
         'badge' => 'Residential Adventure Maker Camp'
+    ),
+    'forensic-science-2027' => array(
+        'id' => 'forensic-science-2027',
+        'tabName' => 'Forensic Science',
+        'title' => 'Forensic Science Workshop',
+        'tagline' => 'Every clue tells a story.',
+        'date' => '4–8 January 2027',
+        'time' => 'International Workshop (Grades 9 & 11)',
+        'venue' => 'Velammal Knowledge Park, Chennai',
+        'ageGroup' => 'Grades 9 & 11',
+        'feeINR' => 3000,
+        'amountPaise' => 300000,
+        'prefix' => 'FSW27',
+        'badge' => 'International Workshop for Schools'
     )
 );
 
@@ -94,6 +108,9 @@ function getEventInfo($eventSlugOrName) {
     }
     if (strpos($key, 'shipwreck') !== false || strpos($key, 'island') !== false || strpos($key, 'swi') !== false) {
         return $EVENT_CATALOG['shipwreck-island-2026'];
+    }
+    if (strpos($key, 'forensic') !== false || strpos($key, 'clue') !== false || strpos($key, 'fsw') !== false) {
+        return $EVENT_CATALOG['forensic-science-2027'];
     }
     
     return null;

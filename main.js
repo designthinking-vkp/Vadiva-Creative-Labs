@@ -363,8 +363,8 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   const currentFile = currentPath.substring(currentPath.lastIndexOf('/') + 1) || 'index.html';
   const normFile = currentFile.replace('.html', '').replace(/^\.\//, '').replace(/^\//, '');
 
-  const activityCenterSubpages = ['activity-center', 'events', 'services', 'parents', 'kids-maker-fair-2026', 'protospark-forge-2026', 'shipwreck-island-2026', 'registration-status'];
-  const eventSubpages = ['kids-maker-fair-2026', 'protospark-forge-2026', 'shipwreck-island-2026', 'registration-status'];
+  const activityCenterSubpages = ['activity-center', 'events', 'services', 'parents', 'kids-maker-fair-2026', 'protospark-forge-2026', 'shipwreck-island-2026', 'forensic-science-2027', 'registration-status'];
+  const eventSubpages = ['kids-maker-fair-2026', 'protospark-forge-2026', 'shipwreck-island-2026', 'forensic-science-2027', 'registration-status'];
 
   navLinks.forEach(link => {
     const href = link.getAttribute('href');

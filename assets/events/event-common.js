@@ -76,6 +76,17 @@
       accentColor: '#FBBF24',
       headerBg: 'linear-gradient(135deg, #0284C7 0%, #0F766E 100%)',
       badgeClass: 'badge-shipwreck'
+    },
+    'forensic-science-2027': {
+      title: 'Forensic Science Workshop',
+      tagline: 'EVERY CLUE TELLS A STORY',
+      date: '4–8 January 2027',
+      time: 'International Workshop (Grades 9 & 11)',
+      venue: 'Velammal Knowledge Park, Chennai',
+      feeText: '₹3,000 (Paid)',
+      accentColor: '#F37021',
+      headerBg: 'linear-gradient(135deg, #001C3B 0%, #006398 100%)',
+      badgeClass: 'badge-forge'
     }
   };
 

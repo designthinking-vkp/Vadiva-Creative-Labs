@@ -45,6 +45,17 @@ const EVENT_CATALOG = {
     date: '26–30 December 2026',
     time: 'Stay-in Camp',
     venue: 'TVIS, Ponneri'
+  },
+  'forensic-science-2027': {
+    id: 'forensic-science-2027',
+    tabName: 'Forensic Science',
+    title: 'Forensic Science Workshop',
+    feeINR: 3000,
+    amountPaise: 300000,
+    prefix: 'FSW27',
+    date: '4–8 January 2027',
+    time: 'International Workshop (Grades 9 & 11)',
+    venue: 'Velammal Knowledge Park, Chennai'
   }
 };
 
@@ -55,6 +66,7 @@ function getEventInfo(key) {
   if (k.includes('maker') || k.includes('repair') || k.includes('kmf')) return EVENT_CATALOG['kids-maker-fair-2026'];
   if (k.includes('forge') || k.includes('protospark') || k.includes('psf')) return EVENT_CATALOG['protospark-forge-2026'];
   if (k.includes('shipwreck') || k.includes('island') || k.includes('swi')) return EVENT_CATALOG['shipwreck-island-2026'];
+  if (k.includes('forensic') || k.includes('clue') || k.includes('fsw')) return EVENT_CATALOG['forensic-science-2027'];
   return null;
 }
 
