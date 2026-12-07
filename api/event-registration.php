@@ -213,6 +213,13 @@ if ($action === 'create-order') {
         } elseif ($location !== 'Vadiva Creative Labs - Santhome, Chennai') {
             $errors[] = 'Please select a valid available Workshop Location (Vadiva Creative Labs - Santhome, Chennai).';
         }
+    } elseif ($eventInfo['id'] === 'protospark-forge-2026') {
+        http_response_code(403);
+        echo json_encode(array(
+            'success' => false,
+            'error' => 'Registration for ProtoSpark Forge is closed (Slots full). Thank you for your interest!'
+        ));
+        exit;
     } elseif ($eventInfo['id'] === 'kids-maker-fair-2026') {
         http_response_code(403);
         echo json_encode(array(
