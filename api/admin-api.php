@@ -139,10 +139,10 @@ switch ($action) {
         $paidRegs = 0;
         $totalRevenue = 0;
         foreach ($regs as $r) {
-            $statusStr = strtolower($r['paymentStatus'] ?? $r['status'] ?? '');
-            if (strpos($statusStr, 'paid') !== false || strpos($statusStr, 'confirmed') !== false) {
+            $statusStr = strtolower($r['paymentStatus'] ?? $r['registrationStatus'] ?? $r['status'] ?? '');
+            if (strpos($statusStr, 'paid') !== false || strpos($statusStr, 'confirmed') !== false || strpos($statusStr, 'free') !== false) {
                 $paidRegs++;
-                $totalRevenue += (int)($r['amountPaid'] ?? $r['feeINR'] ?? 0);
+                $totalRevenue += (int)($r['amountINR'] ?? $r['amountPaid'] ?? $r['feeINR'] ?? 0);
             }
         }
         $galleryFile = __DIR__ . '/gallery_data.json';
@@ -171,14 +171,14 @@ switch ($action) {
         $counts = array();
         $revenues = array();
         foreach ($regs as $r) {
-            $evKey = $r['event'] ?? '';
+            $evKey = $r['eventSlug'] ?? $r['event'] ?? '';
             $ev = getEventInfo($evKey ?: ($r['eventName'] ?? ''));
             $id = $ev['id'] ?? $evKey;
             if (!$id) continue;
             $counts[$id] = ($counts[$id] ?? 0) + 1;
-            $statusStr = strtolower($r['paymentStatus'] ?? $r['status'] ?? '');
-            if (strpos($statusStr, 'paid') !== false || strpos($statusStr, 'confirmed') !== false) {
-                $revenues[$id] = ($revenues[$id] ?? 0) + (int)($r['amountPaid'] ?? $r['feeINR'] ?? 0);
+            $statusStr = strtolower($r['paymentStatus'] ?? $r['registrationStatus'] ?? $r['status'] ?? '');
+            if (strpos($statusStr, 'paid') !== false || strpos($statusStr, 'confirmed') !== false || strpos($statusStr, 'free') !== false) {
+                $revenues[$id] = ($revenues[$id] ?? 0) + (int)($r['amountINR'] ?? $r['amountPaid'] ?? $r['feeINR'] ?? 0);
             }
         }
         foreach ($events as &$ev) {
@@ -318,8 +318,8 @@ switch ($action) {
 
         $filtered = array_values(array_filter($regs, function ($r) use ($filterEvent, $search) {
             if ($filterEvent !== '' && $filterEvent !== 'all') {
-                $ev = getEventInfo($r['event'] ?? $r['eventName'] ?? '');
-                $id = $ev['id'] ?? ($r['event'] ?? '');
+                $ev = getEventInfo($r['eventSlug'] ?? $r['event'] ?? $r['eventName'] ?? '');
+                $id = $ev['id'] ?? ($r['eventSlug'] ?? $r['event'] ?? '');
                 if ($id !== $filterEvent) return false;
             }
             if ($search !== '') {
@@ -329,7 +329,7 @@ switch ($action) {
                     $r['parentName'] ?? '',
                     $r['schoolName'] ?? '',
                     $r['email'] ?? '',
-                    $r['paymentId'] ?? '',
+                    $r['razorpayPaymentId'] ?? $r['paymentId'] ?? '',
                     $r['eventName'] ?? ''
                 )));
                 if (strpos($hay, $search) === false) return false;

@@ -145,10 +145,10 @@
       <tr>
         <td><strong>${esc(r.uid || r.participantUID)}</strong></td>
         <td>${esc(r.studentName)}</td>
-        <td>${esc(r.eventName || r.tabName || r.event)}</td>
-        <td>₹${Number(r.amountPaid ?? r.feeINR ?? 0).toLocaleString('en-IN')}</td>
-        <td>${esc(r.paymentStatus || r.status || 'Confirmed')}</td>
-        <td>${esc((r.timestamp || '').slice(0, 10))}</td>
+        <td>${esc(r.eventName || r.tabName || r.eventSlug || r.event)}</td>
+        <td>₹${Number(r.amountINR ?? r.amountPaid ?? r.feeINR ?? 0).toLocaleString('en-IN')}</td>
+        <td>${esc(r.paymentStatus || r.registrationStatus || r.status || 'Confirmed')}</td>
+        <td>${esc((r.createdAt || r.timestamp || '').slice(0, 10) || '—')}</td>
       </tr>
     `).join('') : '<tr><td colspan="6">No registrations recorded yet.</td></tr>';
   }
@@ -205,9 +205,10 @@
     const tbody = document.getElementById('regsTableBody');
 
     const rows = state.registrations.filter(r => {
-      if (filterEv !== 'all' && r.event !== filterEv) return false;
+      const evSlug = r.eventSlug || r.event || '';
+      if (filterEv !== 'all' && evSlug !== filterEv) return false;
       if (q) {
-        const hay = `${r.uid} ${r.participantUID} ${r.studentName} ${r.parentName} ${r.schoolName} ${r.email} ${r.paymentId} ${r.eventName}`.toLowerCase();
+        const hay = `${r.uid} ${r.participantUID} ${r.studentName} ${r.parentName} ${r.schoolName} ${r.email} ${r.razorpayPaymentId || r.paymentId} ${r.eventName}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -218,10 +219,10 @@
         <td><strong>${esc(r.uid || r.participantUID)}</strong></td>
         <td>${esc(r.studentName)}<br><small style="color:#64748b">${esc(r.schoolName)}</small></td>
         <td>${esc(r.parentName)}<br><small style="color:#64748b">${esc(r.email)}</small></td>
-        <td>${esc(r.eventName || r.tabName || r.event)}</td>
-        <td>₹${Number(r.amountPaid ?? r.feeINR ?? 0).toLocaleString('en-IN')}</td>
-        <td><small>${esc(r.paymentId || '—')}</small></td>
-        <td><small>${esc((r.timestamp || '').slice(0, 10))}</small></td>
+        <td>${esc(r.eventName || r.tabName || r.eventSlug || r.event)}</td>
+        <td>₹${Number(r.amountINR ?? r.amountPaid ?? r.feeINR ?? 0).toLocaleString('en-IN')}</td>
+        <td><small>${esc(r.razorpayPaymentId || r.paymentId || '—')}</small></td>
+        <td><small>${esc((r.createdAt || r.timestamp || '').slice(0, 10) || '—')}</small></td>
       </tr>
     `).join('') : '<tr><td colspan="7">No matching registrations found.</td></tr>';
   }
@@ -427,6 +428,15 @@
     }
   }
 
+  const TAB_TITLES = {
+    overview: ['Dashboard Overview', 'Live stats across workshops, Razorpay registrations, and gallery assets.'],
+    events: ['Events & Workshops', 'Create workshops with custom fees, open or close registrations, and update posters.'],
+    registrations: ['Registrations & Fees', 'Search participants, check payment status, and export CSV records.'],
+    media: ['Gallery Media', 'Upload, replace, or organize photos and videos shown on the public gallery.'],
+    albums: ['Albums & Flipbooks', 'Manage curated event albums and interactive flipbook editions.'],
+    settings: ['Security Settings', 'Update your Admin Portal password.']
+  };
+
   function switchTab(tabName) {
     document.querySelectorAll('.adm-nav-btn').forEach(btn => {
       btn.classList.toggle('is-active', btn.dataset.tab === tabName);
@@ -434,6 +444,11 @@
     document.querySelectorAll('.adm-tab-panel').forEach(panel => {
       panel.hidden = panel.dataset.panel !== tabName;
     });
+    const meta = TAB_TITLES[tabName];
+    if (meta) {
+      document.getElementById('pageTitle').textContent = meta[0];
+      document.getElementById('pageSubtitle').textContent = meta[1];
+    }
   }
 
   function bindAllEvents() {
