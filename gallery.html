@@ -24,35 +24,50 @@
 
   <!-- Site Header -->
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="/index.html" class="brand" aria-label="Vadiva Creative Labs Home">
-        <img src="/assets/logo.png" alt="Vadiva Creative Labs" class="brand-logo" width="44" height="44">
-      </a>
+    <div class="container header-container">
+      <div class="logo">
+        <a href="https://vadivacreativelabs.com/" aria-label="Vadiva Creative Labs Home">
+          <img src="/assets/logo.png" alt="Vadiva Creative Labs Logo" style="height: 52px; width: auto; display: block;">
+        </a>
+      </div>
 
-      <button class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
-        <span class="menu-line"></span>
-        <span class="menu-line"></span>
-        <span class="menu-line"></span>
-      </button>
-
-      <nav class="main-nav" aria-label="Primary Navigation">
+      <nav class="main-nav" aria-label="Main Navigation">
         <ul class="nav-list">
-          <li><a href="/index.html" class="nav-link">Home</a></li>
-          <li><a href="/events.html" class="nav-link">Events</a></li>
-          <li><a href="/gallery.html" class="nav-link active">Gallery</a></li>
-          <li><a href="/about.html" class="nav-link">About</a></li>
-          <li><a href="/contact.html" class="nav-link">Contact</a></li>
+          <li class="nav-item"><a href="/about.html" class="nav-link">About Us</a></li>
+          <li class="nav-item nav-dropdown">
+            <a href="/activity-center.html" class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" id="activityCenterDropdown">
+              Activity Center
+              <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="activityCenterDropdown">
+              <li><a href="/events.html" class="dropdown-item">Events &amp; Camps</a></li>
+              <li><a href="/services.html" class="dropdown-item">Services</a></li>
+              <li><a href="/parents.html" class="dropdown-item">Parent Hub</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="/gallery.html" class="nav-link active">Gallery</a></li>
+          <li class="nav-item"><a href="/contact.html" class="nav-link">Contact</a></li>
         </ul>
         <div class="mobile-drawer-cta">
-          <a href="/admin.html" class="btn btn-sm btn-secondary">Admin Portal</a>
+          <a href="https://learn.vadivacreativelabs.com/login" class="btn btn-sm btn-secondary">Sign In</a>
+          <a href="#" class="btn btn-sm btn-secondary payment-nav-link">Online Payment</a>
           <a href="/contact.html" class="btn btn-sm btn-primary">Partner With Us</a>
         </div>
       </nav>
 
       <div class="header-action">
-        <a href="/admin.html" class="btn btn-sm btn-secondary">Admin Portal</a>
+        <a href="https://learn.vadivacreativelabs.com/login" class="btn btn-sm btn-primary header-cta">Sign In</a>
+        <a href="#" class="btn btn-sm btn-primary header-payment-btn payment-nav-link">Online Payment</a>
         <a href="/contact.html" class="btn btn-sm btn-primary header-cta">Partner With Us</a>
       </div>
+
+      <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
 
@@ -69,21 +84,6 @@
           <div class="gal-hero-actions">
             <a href="#flipbooksSection" class="btn btn-primary">Interactive Flipbooks</a>
             <a href="#mediaArchiveSection" class="btn btn-secondary gal-hero-btn-alt">Browse Media Archive</a>
-          </div>
-        </div>
-
-        <div class="gal-stats-panel" aria-label="Gallery Highlights">
-          <div class="gal-stat-box">
-            <span class="gal-stat-num" id="statMediaCount">—</span>
-            <span class="gal-stat-label">Photos &amp; Videos</span>
-          </div>
-          <div class="gal-stat-box">
-            <span class="gal-stat-num" id="statAlbumCount">—</span>
-            <span class="gal-stat-label">Event Albums</span>
-          </div>
-          <div class="gal-stat-box">
-            <span class="gal-stat-num" id="statFlipbookCount">2</span>
-            <span class="gal-stat-label">Flipbook Editions</span>
           </div>
         </div>
       </div>
@@ -131,7 +131,6 @@
             <span class="gal-kicker">Explore Full Archive</span>
             <h2 class="gal-section-title">Photos &amp; Highlight Videos</h2>
           </div>
-          <span class="gal-result-count" id="resultCountLabel">Loading gallery...</span>
         </div>
 
         <div class="gal-toolbar" role="region" aria-label="Gallery Filters">
@@ -201,20 +200,33 @@
     </div>
   </dialog>
 
-  <!-- Footer -->
+  <!-- Footer Section -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-col footer-brand">
-          <img src="/assets/logo.png" alt="Vadiva Creative Labs" class="footer-logo">
-          <p class="footer-desc">Empowering young minds through hands-on robotics, design thinking, and real-world engineering.</p>
+        <div class="footer-col footer-about">
+          <img src="/assets/logo.png" alt="Vadiva Creative Labs Logo"
+            style="height: 38px; width: auto; margin-bottom: 1.25rem;">
+          <p>An innovation-driven education enterprise designed to transform how institutions cultivate thinking,
+            creativity, and real-world problem-solving.</p>
         </div>
-        <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul class="footer-links">
+        <div class="footer-col footer-links">
+          <h4>Enterprise</h4>
+          <ul>
             <li><a href="/index.html">Home</a></li>
-            <li><a href="/events.html">Events &amp; Workshops</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/services.html">Services & Frameworks</a></li>
+            <li><a href="/contact.html">Partner Inquiries</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-links">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="/activity-center.html">Activity Center</a></li>
+            <li><a href="/events.html">Camps & Festivals</a></li>
             <li><a href="/gallery.html">Gallery</a></li>
+            <li><a href="/parents.html">Parent Hub</a></li>
+            <li><a href="/terms.html">Terms & Conditions</a></li>
             <li><a href="/admin.html">Admin Portal</a></li>
           </ul>
         </div>
@@ -223,12 +235,13 @@
           <div class="footer-contact-info">
             <p><strong>Hotline:</strong> +91 72009 81134</p>
             <p><strong>Email:</strong> reach@vadivacreativelabs.com</p>
+            <p><strong>Hours:</strong> Mon - Sat | 09:00 - 18:30 IST</p>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Vadiva Creative Labs. All rights reserved.</p>
-        <p><a href="/admin.html" style="color: var(--color-primary); font-weight: 600;">Staff Admin Portal &rarr;</a></p>
+        <p>Designed with ❤️ by VKP Team</p>
       </div>
     </div>
   </footer>

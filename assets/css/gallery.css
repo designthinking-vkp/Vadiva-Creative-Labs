@@ -24,16 +24,7 @@
 }
 
 .gal-hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: 2.5rem;
-  align-items: center;
-}
-
-@media (max-width: 900px) {
-  .gal-hero-inner {
-    grid-template-columns: 1fr;
-  }
+  display: block;
 }
 
 .gal-eyebrow {
@@ -207,14 +198,15 @@
   border-radius: 14px;
   overflow: hidden;
   aspect-ratio: 3 / 4;
-  background: #0f172a;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
 }
 
 .gal-flipbook-cover img {
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .gal-flipbook-badge {

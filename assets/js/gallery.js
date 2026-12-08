@@ -157,20 +157,10 @@
       console.warn('Using fallback gallery seed:', err.message);
     }
 
-    renderStats();
     renderFlipbooks();
     renderAlbums();
     populateFilterOptions();
     applyFilters();
-  }
-
-  function renderStats() {
-    const mediaEl = document.getElementById('statMediaCount');
-    const albumEl = document.getElementById('statAlbumCount');
-    const fbEl = document.getElementById('statFlipbookCount');
-    if (mediaEl) mediaEl.textContent = String((state.data.media || []).length);
-    if (albumEl) albumEl.textContent = String((state.data.albums || []).length);
-    if (fbEl) fbEl.textContent = String((state.data.flipbooks || []).length);
   }
 
   function renderFlipbooks() {
@@ -276,13 +266,9 @@
   function renderMediaGrid() {
     const grid = document.getElementById('mediaGrid');
     const empty = document.getElementById('galleryEmpty');
-    const countLabel = document.getElementById('resultCountLabel');
     if (!grid) return;
 
     const list = state.filteredMedia;
-    if (countLabel) {
-      countLabel.textContent = `${list.length} item${list.length === 1 ? '' : 's'} shown`;
-    }
 
     if (!list.length) {
       grid.innerHTML = '';
@@ -323,7 +309,7 @@
     state.activeIndex = (idx + state.filteredMedia.length) % state.filteredMedia.length;
     const item = state.filteredMedia[state.activeIndex];
 
-    pill.textContent = `${item.albumName || item.categoryName || 'Gallery'} • ${state.activeIndex + 1} / ${state.filteredMedia.length}`;
+    pill.textContent = `${item.albumName || item.categoryName || 'Gallery'}`;
     title.textContent = item.title;
     desc.textContent = item.description || '';
 
