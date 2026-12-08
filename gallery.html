@@ -128,6 +128,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <polyline points="21 15 16 10 5 21"></polyline>
             </svg>
           </a>
+          <a href="#flipbooksSectionAnchor" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            Interactive Flipbooks
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </a>
           <a href="/gallery-admin.html" class="btn btn-sm" style="background: white; border: 1px solid var(--color-border); color: var(--color-dark-light); font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 20h9"></path>
@@ -204,6 +211,61 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="featured-grid" id="featuredMomentsContainer">
           <!-- Populated dynamically by assets/js/gallery.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- B2. Interactive Flipbooks Showcase -->
+    <section class="flipbooks-section" id="flipbooksSectionAnchor" aria-label="Interactive Flipbooks">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">Digital Editions</span>
+            <h2 class="section-title-clean">Interactive Flipbooks</h2>
+          </div>
+          <p style="color: var(--color-dark-light); font-size: 0.95rem; margin: 0; max-width: 460px;">
+            Flip through our international innovation journeys page by page, with interactive controls and fullscreen reading.
+          </p>
+        </div>
+
+        <div class="flipbooks-grid">
+          <article class="flipbook-card">
+            <img src="/assets/flipbooks/cover-painted.jpg" alt="Protospark Malaysia Flipbook, Painted Edition cover" loading="lazy">
+            <header>
+              <span class="flipbook-badge">Painted Edition</span>
+              <h3>Protospark Malaysia Flipbook &mdash; Painted Edition</h3>
+            </header>
+            <p>
+              Illustrated edition capturing student innovators, prototypes, and international showcase highlights from Protospark Malaysia.
+            </p>
+            <footer>
+              <button type="button" class="btn btn-sm btn-primary" data-flipbook-open="/assets/flipbooks/protospark-malaysia-painted.html" data-flipbook-title="Protospark Malaysia Flipbook — Painted Edition">
+                Read Flipbook
+              </button>
+              <a href="/assets/flipbooks/protospark-malaysia-painted.html" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">
+                Open Fullscreen
+              </a>
+            </footer>
+          </article>
+
+          <article class="flipbook-card">
+            <img src="/assets/flipbooks/cover-photobook.png" alt="Protospark Malaysia Photo Book Flipbook cover" loading="lazy">
+            <header>
+              <span class="flipbook-badge">Photo Book</span>
+              <h3>Protospark Malaysia Photo Book</h3>
+            </header>
+            <p>
+              Complete photo book documenting every moment, team collaboration, and milestone from the Protospark Malaysia expedition.
+            </p>
+            <footer>
+              <button type="button" class="btn btn-sm btn-primary" data-flipbook-open="/assets/flipbooks/protospark-malaysia-photobook.html" data-flipbook-title="Protospark Malaysia Photo Book">
+                Read Flipbook
+              </button>
+              <a href="/assets/flipbooks/protospark-malaysia-photobook.html" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">
+                Open Fullscreen
+              </a>
+            </footer>
+          </article>
         </div>
       </div>
     </section>
@@ -422,6 +484,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 
+  <!-- Flipbook Interactive Dialog Viewer -->
+  <dialog id="flipbookDialog" class="flipbook-dialog" aria-labelledby="flipbookDialogTitle">
+    <div class="flipbook-dialog-bar">
+      <h3 id="flipbookDialogTitle" class="flipbook-dialog-title">Interactive Flipbook</h3>
+      <div class="flipbook-dialog-actions">
+        <a id="flipbookNewTabLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" style="padding: 0.4rem 0.85rem;">
+          Open in New Tab
+        </a>
+        <button type="button" id="flipbookCloseBtn" class="btn btn-sm btn-primary" style="padding: 0.4rem 0.9rem;">
+          Close
+        </button>
+      </div>
+    </div>
+    <iframe id="flipbookDialogFrame" class="flipbook-dialog-frame" title="Interactive Flipbook Viewer"></iframe>
+  </dialog>
+
   <!-- Toast Notification -->
   <div class="gallery-toast" id="galleryToast" role="status" aria-live="polite">
     Link copied to clipboard!
@@ -480,5 +558,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <script src="/assets/js/gallery-store.js"></script>
   <script src="/assets/js/gallery.js"></script>
   <script src="/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const dialog = document.getElementById('flipbookDialog');
+      const frame = document.getElementById('flipbookDialogFrame');
+      const titleEl = document.getElementById('flipbookDialogTitle');
+      const newTabLink = document.getElementById('flipbookNewTabLink');
+      const closeBtn = document.getElementById('flipbookCloseBtn');
+
+      if (!dialog || !frame) return;
+
+      document.querySelectorAll('[data-flipbook-open]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const url = btn.getAttribute('data-flipbook-open');
+          const title = btn.getAttribute('data-flipbook-title') || 'Interactive Flipbook';
+          titleEl.textContent = title;
+          newTabLink.href = url;
+          frame.src = url;
+          if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          } else {
+            window.open(url, '_blank', 'noopener');
+          }
+        });
+      });
+
+      function closeDialog() {
+        dialog.close();
+        frame.src = 'about:blank';
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeDialog);
+      dialog.addEventListener('click', function(e) {
+        if (e.target === dialog) closeDialog();
+      });
+      dialog.addEventListener('cancel', function() {
+        frame.src = 'about:blank';
+      });
+    });
+  </script>
 </body>
 </html>
