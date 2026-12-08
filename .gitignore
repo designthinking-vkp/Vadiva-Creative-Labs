@@ -30,7 +30,11 @@ logs/
 api/admin_auth.json
 api/visitor_registrations_backup.json
 api/event_registrations_backup.json
+api/gallery_data.json
+api/events_catalog.json
 api/rate_limits/
+assets/uploads/*
+!assets/uploads/.gitkeep
 
 # Prevent large binaries & archives from bloating Git/Hostinger disk quota
 *.pdf

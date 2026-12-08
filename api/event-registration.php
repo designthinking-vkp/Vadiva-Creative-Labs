@@ -227,6 +227,20 @@ if ($action === 'create-order') {
             'error' => 'Kids Maker Fair & Repair Mela has already concluded. Thank you for your interest!'
         ));
         exit;
+    } elseif (($eventInfo['status'] ?? 'open') === 'closed' && !in_array($eventInfo['id'], array('protospark-forge-2026', 'kids-maker-fair-2026'), true)) {
+        http_response_code(403);
+        echo json_encode(array(
+            'success' => false,
+            'error' => 'Registration for ' . ($eventInfo['title'] ?? 'this event') . ' is currently closed.'
+        ));
+        exit;
+    } elseif (($eventInfo['status'] ?? 'open') === 'opening_soon') {
+        http_response_code(403);
+        echo json_encode(array(
+            'success' => false,
+            'error' => 'Registration for ' . ($eventInfo['title'] ?? 'this event') . ' is opening soon. Please check back shortly!'
+        ));
+        exit;
     }
 
     if (!empty($errors)) {
@@ -235,9 +249,46 @@ if ($action === 'create-order') {
         exit;
     }
 
-    $amountPaise = $eventInfo['amountPaise'];
+    $amountPaise = (int)($eventInfo['amountPaise'] ?? 0);
     $participantUID = generateParticipantUID($eventInfo['prefix']);
     $receipt = 'rcpt_' . strtolower($eventInfo['prefix']) . '_' . time();
+
+    // Free Event / Workshop registration (feeINR == 0)
+    if ($amountPaise <= 0) {
+        $record = array(
+            'uid' => $participantUID,
+            'participantUID' => $participantUID,
+            'event' => $eventInfo['id'],
+            'eventName' => $eventInfo['title'],
+            'tabName' => $eventInfo['tabName'] ?? $eventInfo['title'],
+            'parentName' => $parentName,
+            'studentName' => $studentName,
+            'schoolName' => $schoolName,
+            'email' => $email,
+            'city' => $city,
+            'location' => $location ?: ($eventInfo['venue'] ?? ''),
+            'feeINR' => 0,
+            'amountPaid' => 0,
+            'paymentId' => 'FREE-' . $participantUID,
+            'orderId' => $receipt,
+            'paymentStatus' => 'Confirmed (Free)',
+            'status' => 'Confirmed',
+            'timestamp' => date('c')
+        );
+        saveLocalBackup($record);
+        $sheetSync = syncToGoogleSheets($record);
+
+        echo json_encode(array(
+            'success' => true,
+            'isFree' => true,
+            'participantUID' => $participantUID,
+            'uid' => $participantUID,
+            'eventInfo' => $eventInfo,
+            'registration' => $record,
+            'sheetSync' => $sheetSync
+        ));
+        exit;
+    }
 
     // Call Razorpay Order Creation API
     $keyId = EVENT_RAZORPAY_KEY_ID;

@@ -227,24 +227,47 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          if (res.ok) {
+          try {
             orderRes = await res.json();
+          } catch (jsonErr) {
+            orderRes = null;
+          }
+          if (!res.ok && orderRes && orderRes.error) {
+            throw new Error(orderRes.error);
           }
         } catch (fetchErr) {
+          if (orderRes && orderRes.error) {
+            throw fetchErr;
+          }
           console.warn('PHP API call failed, trying serverless /api/event-registration:', fetchErr.message);
         }
 
-        if (!orderRes || !orderRes.success) {
+        if (!orderRes || (!orderRes.success && !orderRes.error)) {
           try {
             const res2 = await fetch('/api/event-registration?action=create-order', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
-            if (res2.ok) {
-              orderRes = await res2.json();
-            }
+            orderRes = await res2.json();
           } catch (e2) {}
+        }
+
+        if (orderRes && orderRes.success && orderRes.isFree) {
+          form.reset();
+          showConfirmationModal({
+            ...(orderRes.registration || payload),
+            uid: orderRes.uid || orderRes.participantUID,
+            participantUID: orderRes.participantUID || orderRes.uid,
+            paymentId: 'FREE-' + (orderRes.uid || 'REG'),
+            feeINR: 0,
+            amountPaid: 0
+          }, eventSlug);
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
+          }
+          return;
         }
 
         if (!orderRes || !orderRes.order_id) {
@@ -629,12 +652,29 @@
     };
   }
 
+  function registerEventTheme(slug, meta) {
+    if (!slug || !meta) return;
+    const feeNum = Number(meta.feeINR || 0);
+    EVENT_CARD_THEMES[slug] = {
+      title: meta.title || 'Vadiva Event',
+      tagline: meta.tagline || 'Vadiva Creative Labs',
+      date: meta.date || 'TBA',
+      time: meta.time || 'TBA',
+      venue: meta.venue || 'Vadiva Creative Labs',
+      feeText: feeNum > 0 ? `₹${feeNum.toLocaleString('en-IN')} (Paid)` : 'Free Registration',
+      accentColor: meta.accentColor || '#F37021',
+      headerBg: meta.headerBg || 'linear-gradient(135deg, #001C3B 0%, #006398 100%)',
+      badgeClass: 'badge-forge'
+    };
+  }
+
   // Global exposure
   window.VadivaEvents = {
     initEventForm,
     showConfirmationModal,
     closeEventModal,
-    downloadEventCardPNG
+    downloadEventCardPNG,
+    registerEventTheme
   };
   window.closeEventModal = closeEventModal;
   window.downloadEventCardPNG = downloadEventCardPNG;

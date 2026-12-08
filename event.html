@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event &amp; Workshop Registration | Vadiva Creative Labs</title>
+  <meta name="description" content="Register for Vadiva Creative Labs hands-on workshops, STEM camps, and flagship innovation events.">
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .dyn-hero {
+      padding: clamp(5.5rem, 8vw, 7rem) 0 3.5rem;
+      background: linear-gradient(135deg, #0A192F 0%, #1E3A8A 60%, #0284C7 100%);
+      color: #ffffff;
+    }
+    .dyn-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .dyn-grid { grid-template-columns: 1fr; }
+    }
+    .dyn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.18);
+      color: #FDE68A;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .dyn-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 1.2rem + 2.8vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin: 0.85rem 0 0.65rem;
+      color: #ffffff;
+    }
+    .dyn-tagline {
+      font-size: 1.15rem;
+      color: #BAE6FD;
+      font-weight: 600;
+      margin: 0 0 1.25rem;
+    }
+    .dyn-desc {
+      font-size: 1rem;
+      line-height: 1.68;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1.75rem;
+    }
+    .dyn-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .dyn-fact {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+    }
+    .dyn-fact-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93C5FD;
+      font-weight: 700;
+    }
+    .dyn-fact-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.2rem;
+    }
+    .dyn-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .dyn-chip {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .dyn-poster-card {
+      background: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .dyn-poster-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #0F172A;
+    }
+    .dyn-poster-footer {
+      padding: 1.25rem 1.5rem;
+      color: #0F172A;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .dyn-fee {
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0A192F;
+    }
+    .dyn-form-section {
+      padding: 4rem 0;
+      background: #F8FAFC;
+    }
+    .dyn-form-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    .dyn-field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    @media (max-width: 640px) {
+      .dyn-field-grid { grid-template-columns: 1fr; }
+    }
+    .dyn-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .dyn-field.full { grid-column: 1 / -1; }
+    .dyn-field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1E293B;
+    }
+    .dyn-field input, .dyn-field select {
+      padding: 0.78rem 0.95rem;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #F8FAFC;
+      color: #0F172A;
+    }
+    .dyn-field input:focus, .dyn-field select:focus {
+      outline: none;
+      border-color: #2563EB;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .dyn-status-banner {
+      padding: 1.5rem;
+      border-radius: 16px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      text-align: center;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand" aria-label="Vadiva Creative Labs Home">
+        <img src="/assets/logo.png" alt="Vadiva Creative Labs" class="brand-logo" width="44" height="44">
+      </a>
+      <button class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="/index.html" class="nav-link">Home</a></li>
+          <li><a href="/events.html" class="nav-link active">Events</a></li>
+          <li><a href="/gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="/registration-status.html" class="nav-link">Status</a></li>
+          <li><a href="/contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-action">
+        <a href="/events.html" class="btn btn-sm btn-secondary">All Events</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="dyn-hero">
+      <div class="container">
+        <div class="dyn-grid">
+          <div>
+            <span class="dyn-badge" id="evBadge">Loading Event...</span>
+            <h1 class="dyn-title" id="evTitle">Vadiva Workshop &amp; Event</h1>
+            <p class="dyn-tagline" id="evTagline"></p>
+            <p class="dyn-desc" id="evDesc">Fetching latest schedule, venue, and fee details...</p>
+
+            <div class="dyn-facts">
+              <div class="dyn-fact">
+                <div class="dyn-fact-label">Dates</div>
+                <div class="dyn-fact-val" id="evDate">—</div>
+              </div>
+              <div class="dyn-fact">
+                <div class="dyn-fact-label">Schedule / Format</div>
+                <div class="dyn-fact-val" id="evTime">—</div>
+              </div>
+              <div class="dyn-fact">
+                <div class="dyn-fact-label">Venue</div>
+                <div class="dyn-fact-val" id="evVenue">—</div>
+              </div>
+              <div class="dyn-fact">
+                <div class="dyn-fact-label">Eligible Grades / Age</div>
+                <div class="dyn-fact-val" id="evAge">—</div>
+              </div>
+            </div>
+
+            <div class="dyn-highlights" id="evHighlights"></div>
+          </div>
+
+          <div class="dyn-poster-card">
+            <img id="evPoster" src="/assets/techfest/Vadiva Tech&Design Fest.jpeg" alt="Event Poster">
+            <div class="dyn-poster-footer">
+              <div>
+                <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; font-weight: 700;">Registration Fee</div>
+                <div class="dyn-fee" id="evFee">—</div>
+              </div>
+              <a href="#registerSection" class="btn btn-primary" id="evJumpBtn">Register Now &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dyn-form-section" id="registerSection">
+      <div class="container">
+        <div class="dyn-form-card">
+          <div style="margin-bottom: 1.5rem;">
+            <span style="display:inline-block; background:#EFF6FF; color:#1D4ED8; padding:0.3rem 0.8rem; border-radius:999px; font-size:0.78rem; font-weight:700;">OFFICIAL REGISTRATION</span>
+            <h2 style="margin:0.6rem 0 0.25rem; font-size:1.75rem; color:#0F172A;" id="formHeading">Participant Registration</h2>
+            <p style="margin:0; color:#64748B; font-size:0.95rem;" id="formSub">Complete the details below to receive your official Participant UID &amp; Digital Event Pass.</p>
+          </div>
+
+          <div id="closedBanner" class="dyn-status-banner" style="display:none;"></div>
+
+          <form id="dynamicEventForm">
+            <div class="dyn-field-grid">
+              <div class="dyn-field">
+                <label for="parentName">Parent / Guardian Name *</label>
+                <input type="text" id="parentName" name="parentName" required placeholder="Full Name">
+              </div>
+              <div class="dyn-field">
+                <label for="studentName">Student Name *</label>
+                <input type="text" id="studentName" name="studentName" required placeholder="Participant Full Name">
+              </div>
+              <div class="dyn-field">
+                <label for="schoolName">School Name *</label>
+                <input type="text" id="schoolName" name="schoolName" required placeholder="School / Institution">
+              </div>
+              <div class="dyn-field">
+                <label for="contactNumber">Phone / WhatsApp Number *</label>
+                <input type="tel" id="contactNumber" name="contactNumber" required placeholder="10-digit mobile number">
+              </div>
+              <div class="dyn-field">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="parent@example.com">
+              </div>
+              <div class="dyn-field">
+                <label for="city">City *</label>
+                <input type="text" id="city" name="city" required placeholder="e.g. Chennai">
+              </div>
+              <div class="dyn-field full" id="locationWrapper">
+                <label for="location">Preferred Workshop Venue *</label>
+                <select id="location" name="location" required></select>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+              <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; padding:0.95rem; font-size:1.05rem;">
+                Proceed to Registration &rarr;
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vadiva Creative Labs. All rights reserved.</p>
+        <p><a href="/events.html">Events</a> &bull; <a href="/gallery.html">Gallery</a> &bull; <a href="/admin.html">Admin Portal</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/main.js"></script>
+  <script src="/assets/events/event-common.js"></script>
+  <script>
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      let slug = params.get('slug') || '';
+      if (!slug && window.location.pathname.startsWith('/event/')) {
+        slug = window.location.pathname.replace('/event/', '').replace(/\/$/, '');
+      }
+      if (!slug) {
+        window.location.replace('/events.html');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/admin-api.php?action=public-event&slug=' + encodeURIComponent(slug));
+        const data = await res.json();
+        if (!res.ok || !data.success || !data.event) {
+          throw new Error(data.error || 'Event not found');
+        }
+        const ev = data.event;
+        document.title = ev.title + ' | Vadiva Creative Labs';
+        document.getElementById('evBadge').textContent = (ev.type === 'workshop' ? 'Workshop • ' : 'Event • ') + (ev.badge || 'Vadiva Labs');
+        document.getElementById('evTitle').textContent = ev.title;
+        document.getElementById('evTagline').textContent = ev.tagline || '';
+        document.getElementById('evDesc').textContent = ev.description || '';
+        document.getElementById('evDate').textContent = ev.date || 'TBA';
+        document.getElementById('evTime').textContent = ev.time || 'TBA';
+        document.getElementById('evVenue').textContent = ev.venue || 'Vadiva Creative Labs';
+        document.getElementById('evAge').textContent = ev.ageGroup || 'All Grades';
+        if (ev.poster) document.getElementById('evPoster').src = ev.poster;
+
+        const fee = Number(ev.feeINR || 0);
+        document.getElementById('evFee').textContent = fee > 0 ? '₹' + fee.toLocaleString('en-IN') : 'Free';
+
+        const hiWrap = document.getElementById('evHighlights');
+        if (Array.isArray(ev.highlights) && ev.highlights.length) {
+          hiWrap.innerHTML = ev.highlights.map(h => `<span class="dyn-chip">${String(h).replace(/</g, '&lt;')}</span>`).join('');
+        }
+
+        const locSelect = document.getElementById('location');
+        const locs = Array.isArray(ev.locations) && ev.locations.length ? ev.locations : [ev.venue || 'Vadiva Creative Labs, Chennai'];
+        locSelect.innerHTML = locs.map(l => `<option value="${String(l).replace(/"/g, '&quot;')}">${String(l).replace(/</g, '&lt;')}</option>`).join('');
+
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.textContent = fee > 0
+          ? `Pay ₹${fee.toLocaleString('en-IN')} & Complete Registration →`
+          : 'Confirm Free Registration →';
+
+        if (ev.status && ev.status !== 'open') {
+          const banner = document.getElementById('closedBanner');
+          banner.style.display = 'block';
+          banner.textContent = ev.status === 'opening_soon'
+            ? 'Registrations for this program are opening soon. Please check back shortly!'
+            : 'Registrations for this program are currently closed (Slots Full).';
+          document.getElementById('dynamicEventForm').style.display = 'none';
+          document.getElementById('evJumpBtn').textContent = ev.status === 'opening_soon' ? 'Opening Soon' : 'Slots Full';
+        } else if (window.VadivaEvents) {
+          window.VadivaEvents.registerEventTheme(ev.slug, ev);
+          window.VadivaEvents.initEventForm('dynamicEventForm', ev.slug);
+        }
+      } catch (err) {
+        document.getElementById('evTitle').textContent = 'Event Not Found';
+        document.getElementById('evDesc').textContent = 'This event or workshop could not be loaded. Please return to the Events directory.';
+        document.getElementById('dynamicEventForm').style.display = 'none';
+        document.getElementById('closedBanner').style.display = 'block';
+        document.getElementById('closedBanner').textContent = err.message;
+      }
+    })();
+  </script>
+</body>
+
+</html>

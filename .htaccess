@@ -23,6 +23,8 @@ RewriteRule ^(?:events/)?protospark-forge-2026/?$ protospark-forge-2026.html [L]
 RewriteRule ^(?:events/)?shipwreck-island-2026/?$ shipwreck-island-2026.html [L]
 RewriteRule ^(?:events/)?forensic-science-2027/?$ forensic-science-2027.html [L]
 RewriteRule ^(?:events/)?registration-status/?$ registration-status.html [L]
+RewriteRule ^event/([a-z0-9-]+)/?$ event.html?slug=$1 [QSA,L]
+RewriteRule ^admin/?$ admin.html [L]
 
 # 301 Permanent Redirects for Completed Event Pages (Protospark & Tech Fest) to Gallery
 RewriteCond %{REQUEST_URI} !protospark-forge-2026 [NC]

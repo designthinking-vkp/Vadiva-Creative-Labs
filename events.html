@@ -119,7 +119,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </a>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div id="dynamicUpcomingEventsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
           <!-- Event 1: ProtoSpark Forge -->
           <div style="background: #FFFFFF; border-radius: 20px; padding: 1.75rem; color: #0F172A; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
@@ -534,6 +534,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="/main.js"></script>
+  <script>
+    (async function () {
+      const grid = document.getElementById('dynamicUpcomingEventsGrid');
+      if (!grid) return;
+      try {
+        const res = await fetch('/api/admin-api.php?action=public-events');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.success || !Array.isArray(data.events) || !data.events.length) return;
+
+        // Show active / upcoming events & workshops (skip Kids Maker Fair unless reopened by admin)
+        const visible = data.events.filter(ev => ev.id !== 'kids-maker-fair-2026' || ev.status === 'open');
+        if (!visible.length) return;
+
+        const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        grid.innerHTML = visible.map(ev => {
+          const isOpen = (ev.status || 'open') === 'open';
+          const isSoon = ev.status === 'opening_soon';
+          const fee = Number(ev.feeINR || 0);
+          const feeLabel = fee > 0 ? '₹' + fee.toLocaleString('en-IN') : 'Free';
+          const pillBg = isOpen ? '#FEF3C7' : (isSoon ? '#E0F2FE' : '#FEE2E2');
+          const pillColor = isOpen ? '#92400E' : (isSoon ? '#0369A1' : '#B91C1C');
+          const pillStatus = isOpen ? feeLabel : (isSoon ? 'Opening Soon' : 'Slots Full');
+          const btnBg = isOpen ? (ev.type === 'workshop' ? '#F37021' : '#0284C7') : '#64748B';
+          const btnLabel = isOpen
+            ? `Apply Now (${feeLabel}) &rarr;`
+            : (isSoon ? 'View Details (Opening Soon) &rarr;' : 'Slots Full — View Details &rarr;');
+          const url = ev.url || ('/event.html?slug=' + encodeURIComponent(ev.slug || ev.id));
+
+          return `
+            <div style="background: #FFFFFF; border-radius: 20px; padding: 1.75rem; color: #0F172A; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span style="background: ${pillBg}; color: ${pillColor}; padding: 0.3rem 0.75rem; border-radius: 6px; font-weight: 800; font-size: 0.75rem; text-transform: uppercase;">
+                  ${esc(ev.date)} • ${esc(pillStatus)}
+                </span>
+                <h3 style="font-size: 1.35rem; font-weight: 800; margin: 0.75rem 0 0.5rem; color: #0A192F;">
+                  ${esc(ev.title)}
+                </h3>
+                <p style="color: #64748B; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.25rem;">
+                  ${esc(ev.description || ev.tagline)}
+                </p>
+              </div>
+              <a href="${esc(url)}" class="btn btn-sm btn-primary" style="background: ${btnBg}; border-color: ${btnBg}; text-align: center;">
+                ${btnLabel}
+              </a>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        // Static fallback already rendered in HTML
+      }
+    })();
+  </script>
 </body>
 
 </html>

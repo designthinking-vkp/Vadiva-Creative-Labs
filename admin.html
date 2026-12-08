@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vadiva A-to-Z Admin Panel | Events, Workshops &amp; Gallery</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+
+<body>
+  <!-- Login Screen -->
+  <main id="loginView" class="adm-login-wrap">
+    <section class="adm-login-card">
+      <div class="adm-login-brand">
+        <img src="/assets/logo.png" alt="Vadiva Creative Labs" width="48" height="48">
+        <div>
+          <h1>Vadiva Admin Portal</h1>
+          <p>A-to-Z Management for Events, Workshops, Fees &amp; Gallery</p>
+        </div>
+      </div>
+
+      <form id="adminLoginForm" class="adm-form">
+        <div class="adm-field">
+          <label for="loginUsername">Username or Email</label>
+          <input type="text" id="loginUsername" required autocomplete="username" placeholder="admin">
+        </div>
+        <div class="adm-field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter admin password">
+        </div>
+        <p id="loginError" class="adm-error" hidden></p>
+        <button type="submit" id="loginBtn" class="adm-btn adm-btn-primary adm-btn-block">Sign In to Admin Panel</button>
+      </form>
+
+      <div class="adm-login-foot">
+        <a href="/gallery.html">&larr; Back to Public Gallery</a>
+        <a href="/events.html">View Events Page &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Authenticated App Shell -->
+  <div id="appShell" class="adm-shell" hidden>
+    <aside class="adm-sidebar">
+      <div class="adm-side-head">
+        <img src="/assets/logo.png" alt="Vadiva" width="38" height="38">
+        <div>
+          <strong>Vadiva Admin</strong>
+          <span>A-to-Z Control Center</span>
+        </div>
+      </div>
+
+      <nav class="adm-nav" aria-label="Admin Navigation">
+        <button type="button" class="adm-nav-btn is-active" data-tab="overview">Overview</button>
+        <button type="button" class="adm-nav-btn" data-tab="events">Events &amp; Workshops</button>
+        <button type="button" class="adm-nav-btn" data-tab="registrations">Registrations &amp; Fees</button>
+        <button type="button" class="adm-nav-btn" data-tab="media">Gallery Media</button>
+        <button type="button" class="adm-nav-btn" data-tab="albums">Albums &amp; Flipbooks</button>
+        <button type="button" class="adm-nav-btn" data-tab="settings">Security Settings</button>
+      </nav>
+
+      <div class="adm-side-foot">
+        <a href="/gallery.html" target="_blank" rel="noopener" class="adm-btn adm-btn-ghost adm-btn-sm">View Gallery &nearr;</a>
+        <a href="/events.html" target="_blank" rel="noopener" class="adm-btn adm-btn-ghost adm-btn-sm">View Events &nearr;</a>
+        <button type="button" id="logoutBtn" class="adm-btn adm-btn-danger adm-btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="adm-main-area">
+      <header class="adm-topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard Overview</h2>
+          <p id="pageSubtitle">Live stats across workshops, Razorpay registrations, and gallery assets.</p>
+        </div>
+        <div class="adm-topbar-actions">
+          <button type="button" id="quickAddEventBtn" class="adm-btn adm-btn-primary">+ New Event / Workshop</button>
+          <button type="button" id="quickAddMediaBtn" class="adm-btn adm-btn-secondary">+ Add Gallery Photo</button>
+        </div>
+      </header>
+
+      <div id="toastBar" class="adm-toast" hidden></div>
+
+      <!-- TAB 1: Overview -->
+      <section class="adm-tab-panel" data-panel="overview">
+        <div class="adm-kpi-grid" id="kpiGrid"></div>
+
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h3>Recent Registrations</h3>
+            <button type="button" class="adm-link-btn" data-jump-tab="registrations">View All &rarr;</button>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>UID</th>
+                  <th>Student</th>
+                  <th>Event / Workshop</th>
+                  <th>Fee Paid</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="recentRegsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Events & Workshops -->
+      <section class="adm-tab-panel" data-panel="events" hidden>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h3>Events &amp; Workshops Catalog</h3>
+              <p class="adm-muted">Create workshops with custom fees (or ₹0 free), open/close registrations, and update landing details.</p>
+            </div>
+            <button type="button" id="addEventBtn" class="adm-btn adm-btn-primary">+ Add Event / Workshop</button>
+          </div>
+
+          <div id="eventsCardsGrid" class="adm-events-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Registrations -->
+      <section class="adm-tab-panel" data-panel="registrations" hidden>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h3>Live Event &amp; Workshop Registrations</h3>
+              <p class="adm-muted">Synced from Razorpay checkout &amp; free registration submissions.</p>
+            </div>
+            <button type="button" id="exportCsvBtn" class="adm-btn adm-btn-secondary">Export CSV</button>
+          </div>
+
+          <div class="adm-filters-row">
+            <select id="regEventFilter" class="adm-input">
+              <option value="all">All Events &amp; Workshops</option>
+            </select>
+            <input type="search" id="regSearchInput" class="adm-input" placeholder="Search UID, student, parent, school, payment ID...">
+          </div>
+
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>UID</th>
+                  <th>Student &amp; School</th>
+                  <th>Parent &amp; Contact</th>
+                  <th>Event</th>
+                  <th>Paid</th>
+                  <th>Payment ID</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="regsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Gallery Media -->
+      <section class="adm-tab-panel" data-panel="media" hidden>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div>
+              <h3>Gallery Photos &amp; Videos</h3>
+              <p class="adm-muted">Upload new photos/videos, replace existing images, or organize by album &amp; category.</p>
+            </div>
+            <button type="button" id="addMediaBtn" class="adm-btn adm-btn-primary">+ Upload Photo / Video</button>
+          </div>
+
+          <div id="adminMediaGrid" class="adm-media-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Albums & Flipbooks -->
+      <section class="adm-tab-panel" data-panel="albums" hidden>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h3>Event Albums</h3>
+            <button type="button" id="addAlbumBtn" class="adm-btn adm-btn-primary">+ New Album</button>
+          </div>
+          <div id="adminAlbumsGrid" class="adm-media-grid"></div>
+        </div>
+
+        <div class="adm-card" style="margin-block-start: 1.5rem;">
+          <div class="adm-card-head">
+            <h3>Interactive Flipbooks</h3>
+            <button type="button" id="addFlipbookBtn" class="adm-btn adm-btn-primary">+ Add Flipbook</button>
+          </div>
+          <div id="adminFlipbooksGrid" class="adm-media-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: Security Settings -->
+      <section class="adm-tab-panel" data-panel="settings" hidden>
+        <div class="adm-card adm-narrow-card">
+          <h3>Change Admin Password</h3>
+          <p class="adm-muted">Default login is <code>admin</code> / <code>VadivaAdmin@2026</code>. Update your password below.</p>
+          <form id="changePasswordForm" class="adm-form">
+            <div class="adm-field">
+              <label for="currentPwd">Current Password</label>
+              <input type="password" id="currentPwd" required>
+            </div>
+            <div class="adm-field">
+              <label for="newPwd">New Password (min 6 characters)</label>
+              <input type="password" id="newPwd" required minlength="6">
+            </div>
+            <button type="submit" class="adm-btn adm-btn-primary">Update Password</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Event or Workshop -->
+  <dialog id="eventModal" class="adm-dialog">
+    <form id="eventForm" class="adm-modal-shell">
+      <div class="adm-modal-head">
+        <h3 id="eventModalTitle">Add Event / Workshop</h3>
+        <button type="button" class="adm-close-x" data-close-modal="eventModal">&times;</button>
+      </div>
+      <div class="adm-modal-body adm-form-grid">
+        <input type="hidden" id="evSlug">
+        <div class="adm-field adm-col-2">
+          <label for="evTitle">Event / Workshop Title *</label>
+          <input type="text" id="evTitle" required placeholder="e.g. AI & Robotics Summer Bootcamp">
+        </div>
+        <div class="adm-field">
+          <label for="evType">Program Type</label>
+          <select id="evType">
+            <option value="workshop">Workshop</option>
+            <option value="event">Flagship Event / Camp</option>
+          </select>
+        </div>
+        <div class="adm-field">
+          <label for="evStatus">Registration Status</label>
+          <select id="evStatus">
+            <option value="open">Open (Accepting Registrations)</option>
+            <option value="opening_soon">Opening Soon</option>
+            <option value="closed">Closed (Slots Full)</option>
+          </select>
+        </div>
+        <div class="adm-field">
+          <label for="evFee">Registration Fee (₹ INR, 0 = Free) *</label>
+          <input type="number" id="evFee" min="0" step="1" required value="999">
+        </div>
+        <div class="adm-field">
+          <label for="evPrefix">UID Prefix (e.g. FSW27)</label>
+          <input type="text" id="evPrefix" maxlength="8" placeholder="Auto-generated if blank">
+        </div>
+        <div class="adm-field">
+          <label for="evDate">Dates</label>
+          <input type="text" id="evDate" placeholder="e.g. 15–17 May 2027">
+        </div>
+        <div class="adm-field">
+          <label for="evTime">Timing / Format</label>
+          <input type="text" id="evTime" placeholder="e.g. 10:00 AM – 4:00 PM">
+        </div>
+        <div class="adm-field">
+          <label for="evVenue">Venue</label>
+          <input type="text" id="evVenue" placeholder="e.g. Vadiva Creative Labs, Chennai">
+        </div>
+        <div class="adm-field">
+          <label for="evAge">Target Grades / Age Group</label>
+          <input type="text" id="evAge" placeholder="e.g. Grades 6–10">
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="evTagline">Tagline</label>
+          <input type="text" id="evTagline" placeholder="Short punchy tagline">
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="evBadge">Badge Label</label>
+          <input type="text" id="evBadge" placeholder="e.g. Hands-on STEM Workshop">
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="evHighlights">Key Highlights (comma separated)</label>
+          <input type="text" id="evHighlights" placeholder="Certificate, Take-home Kit, Mentor Guidance">
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="evDesc">Description</label>
+          <textarea id="evDesc" rows="3" placeholder="Describe what students will build and learn..."></textarea>
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="evPoster">Poster Image URL (or upload below)</label>
+          <div class="adm-upload-inline">
+            <input type="text" id="evPoster" placeholder="/assets/uploads/poster.jpg">
+            <label class="adm-btn adm-btn-secondary adm-upload-btn">
+              Upload Poster
+              <input type="file" id="evPosterFile" accept="image/*" hidden>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="adm-modal-foot">
+        <button type="button" class="adm-btn adm-btn-ghost" data-close-modal="eventModal">Cancel</button>
+        <button type="submit" class="adm-btn adm-btn-primary">Save Event / Workshop</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Add / Edit Gallery Media -->
+  <dialog id="mediaModal" class="adm-dialog">
+    <form id="mediaForm" class="adm-modal-shell">
+      <div class="adm-modal-head">
+        <h3 id="mediaModalTitle">Add / Edit Gallery Media</h3>
+        <button type="button" class="adm-close-x" data-close-modal="mediaModal">&times;</button>
+      </div>
+      <div class="adm-modal-body adm-form-grid">
+        <input type="hidden" id="medId">
+        <div class="adm-field adm-col-2">
+          <label for="medTitle">Photo / Video Title *</label>
+          <input type="text" id="medTitle" required placeholder="e.g. Robotics Finals Arena">
+        </div>
+        <div class="adm-field">
+          <label for="medType">Media Type</label>
+          <select id="medType">
+            <option value="photo">Photo</option>
+            <option value="video">Video</option>
+          </select>
+        </div>
+        <div class="adm-field">
+          <label for="medAlbum">Event Album</label>
+          <select id="medAlbum"></select>
+        </div>
+        <div class="adm-field">
+          <label for="medCategory">Category</label>
+          <select id="medCategory">
+            <option value="Tech Events">Tech Events</option>
+            <option value="Workshops">Workshops</option>
+            <option value="Competitions">Competitions</option>
+            <option value="Student Activities">Student Activities</option>
+            <option value="Achievements">Achievements</option>
+          </select>
+        </div>
+        <div class="adm-field">
+          <label for="medYear">Year</label>
+          <input type="text" id="medYear" value="2026" placeholder="2026">
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="medFileUrl">Media URL (or Upload / Replace File) *</label>
+          <div class="adm-upload-inline">
+            <input type="text" id="medFileUrl" required placeholder="/assets/uploads/photo.jpg">
+            <label class="adm-btn adm-btn-secondary adm-upload-btn">
+              Upload / Replace File
+              <input type="file" id="medFileUpload" accept="image/*,video/mp4,video/webm" hidden>
+            </label>
+          </div>
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="medThumbUrl">Thumbnail URL (optional, auto-filled for photos)</label>
+          <input type="text" id="medThumbUrl" placeholder="Leave blank to use main image URL">
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="medDesc">Caption / Description</label>
+          <textarea id="medDesc" rows="2" placeholder="Brief description shown in lightbox..."></textarea>
+        </div>
+      </div>
+      <div class="adm-modal-foot">
+        <button type="button" class="adm-btn adm-btn-ghost" data-close-modal="mediaModal">Cancel</button>
+        <button type="submit" class="adm-btn adm-btn-primary">Save to Gallery</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Add / Edit Album -->
+  <dialog id="albumModal" class="adm-dialog">
+    <form id="albumForm" class="adm-modal-shell">
+      <div class="adm-modal-head">
+        <h3 id="albumModalTitle">Add / Edit Album</h3>
+        <button type="button" class="adm-close-x" data-close-modal="albumModal">&times;</button>
+      </div>
+      <div class="adm-modal-body adm-form-grid">
+        <input type="hidden" id="albId">
+        <div class="adm-field adm-col-2">
+          <label for="albTitle">Album Title *</label>
+          <input type="text" id="albTitle" required>
+        </div>
+        <div class="adm-field">
+          <label for="albCategory">Category</label>
+          <input type="text" id="albCategory" value="Tech Events">
+        </div>
+        <div class="adm-field">
+          <label for="albYear">Year</label>
+          <input type="text" id="albYear" value="2026">
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="albCover">Cover Image URL (or upload)</label>
+          <div class="adm-upload-inline">
+            <input type="text" id="albCover" placeholder="/assets/uploads/cover.jpg">
+            <label class="adm-btn adm-btn-secondary adm-upload-btn">
+              Upload Cover
+              <input type="file" id="albCoverFile" accept="image/*" hidden>
+            </label>
+          </div>
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="albDesc">Description</label>
+          <textarea id="albDesc" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="adm-modal-foot">
+        <button type="button" class="adm-btn adm-btn-ghost" data-close-modal="albumModal">Cancel</button>
+        <button type="submit" class="adm-btn adm-btn-primary">Save Album</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Add / Edit Flipbook -->
+  <dialog id="flipbookModal" class="adm-dialog">
+    <form id="flipbookForm" class="adm-modal-shell">
+      <div class="adm-modal-head">
+        <h3 id="flipbookModalTitle">Add / Edit Interactive Flipbook</h3>
+        <button type="button" class="adm-close-x" data-close-modal="flipbookModal">&times;</button>
+      </div>
+      <div class="adm-modal-body adm-form-grid">
+        <input type="hidden" id="fbId">
+        <div class="adm-field adm-col-2">
+          <label for="fbTitle">Flipbook Title *</label>
+          <input type="text" id="fbTitle" required>
+        </div>
+        <div class="adm-field">
+          <label for="fbSubtitle">Subtitle</label>
+          <input type="text" id="fbSubtitle" placeholder="Interactive Edition">
+        </div>
+        <div class="adm-field">
+          <label for="fbBadge">Badge</label>
+          <input type="text" id="fbBadge" placeholder="Collector Edition">
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="fbUrl">Flipbook HTML URL *</label>
+          <input type="text" id="fbUrl" required placeholder="/assets/flipbooks/protospark-malaysia-painted.html">
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="fbCover">Cover Image URL</label>
+          <div class="adm-upload-inline">
+            <input type="text" id="fbCover" placeholder="/assets/flipbooks/cover-painted.jpg">
+            <label class="adm-btn adm-btn-secondary adm-upload-btn">
+              Upload Cover
+              <input type="file" id="fbCoverFile" accept="image/*" hidden>
+            </label>
+          </div>
+        </div>
+        <div class="adm-field adm-col-2">
+          <label for="fbDesc">Description</label>
+          <textarea id="fbDesc" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="adm-modal-foot">
+        <button type="button" class="adm-btn adm-btn-ghost" data-close-modal="flipbookModal">Cancel</button>
+        <button type="submit" class="adm-btn adm-btn-primary">Save Flipbook</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/assets/js/admin.js"></script>
+</body>
+
+</html>
