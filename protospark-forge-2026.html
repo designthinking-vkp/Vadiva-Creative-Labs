@@ -257,12 +257,12 @@
                     </div>
                   </div>
 
-                  <div class="bg-error-container rounded-xl p-3 text-on-error-container flex items-center justify-between">
+                  <div class="bg-primary-container rounded-xl p-3 text-on-primary flex items-center justify-between">
                     <div>
-                      <p class="font-label-sm text-[10px] uppercase font-bold opacity-90">Registration</p>
-                      <p class="font-headline-sm text-headline-sm font-black leading-none">Slots Full</p>
+                      <p class="font-label-sm text-[10px] uppercase font-bold opacity-90">Program Fee</p>
+                      <p class="font-headline-sm text-headline-sm font-black leading-none">₹6,000</p>
                     </div>
-                    <span class="px-2 py-0.5 bg-white text-error rounded-full text-[10px] font-bold">Closed</span>
+                    <span class="px-2 py-0.5 bg-white text-primary rounded-full text-[10px] font-bold">Open</span>
                   </div>
                 </div>
               </div>
@@ -363,31 +363,61 @@
 
         </div>
 
-        <!-- RIGHT COLUMN (5 COLS / 4 COLS ON XL, STICKY): REGISTRATION CLOSED (SLOTS FULL) -->
+        <!-- RIGHT COLUMN (5 COLS / 4 COLS ON XL, STICKY): REGISTRATION FORM -->
         <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20" id="register-section">
-          <div class="rounded-3xl bg-surface-container-lowest p-6 sm:p-7 shadow-[0_16px_48px_rgba(0,28,59,0.12)] border-2 border-error-container">
+          <div class="rounded-3xl bg-surface-container-lowest p-6 sm:p-7 shadow-[0_16px_48px_rgba(0,28,59,0.12)] border border-surface-container">
             <div class="flex items-center justify-between pb-4 mb-5 border-b border-surface-container">
               <div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-[11px] uppercase font-bold tracking-wider">
-                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">block</span>
-                  Registration Closed
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-[11px] uppercase font-bold tracking-wider">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+                  Registrations Open
                 </span>
-                <h2 class="font-headline-md text-headline-md text-on-surface font-bold mt-1.5">Slots Are Full</h2>
+                <h2 class="font-headline-md text-headline-md text-on-surface font-bold mt-1.5">Reserve Your Forge Seat</h2>
               </div>
-              <div class="w-12 h-12 rounded-2xl bg-error-container text-error flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[24px]">event_busy</span>
+              <div class="w-12 h-12 rounded-2xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]">rocket_launch</span>
               </div>
             </div>
 
-            <div class="space-y-4">
-              <div class="rounded-2xl bg-error-container/45 border border-error/25 p-4">
-                <p class="font-label-md text-label-md text-on-error-container font-bold">
-                  ProtoSpark Forge 2026 is now full
-                </p>
-                <p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-relaxed">
-                  All seats for the <strong>26–30 December 2026</strong> bootcamp at <strong>TVIS, Ponneri</strong> have been filled. New registrations are closed.
-                </p>
+            <form id="campRegistrationForm" class="space-y-4">
+              <div>
+                <label for="parentName" class="block font-label-md text-label-md text-on-surface font-semibold mb-1.5">Parent / Guardian Name *</label>
+                <input type="text" id="parentName" name="parentName" required placeholder="Enter parent full name"
+                  class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface text-body-md focus:outline-none focus:border-primary focus:bg-white transition-colors">
               </div>
+
+              <div>
+                <label for="studentName" class="block font-label-md text-label-md text-on-surface font-semibold mb-1.5">Student Name *</label>
+                <input type="text" id="studentName" name="studentName" required placeholder="Enter student full name"
+                  class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface text-body-md focus:outline-none focus:border-primary focus:bg-white transition-colors">
+              </div>
+
+              <div>
+                <label for="schoolName" class="block font-label-md text-label-md text-on-surface font-semibold mb-1.5">School Name *</label>
+                <input type="text" id="schoolName" name="schoolName" required placeholder="Enter school name"
+                  class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface text-body-md focus:outline-none focus:border-primary focus:bg-white transition-colors">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="contactNumber" class="block font-label-md text-label-md text-on-surface font-semibold mb-1.5">Phone / WhatsApp *</label>
+                  <input type="tel" id="contactNumber" name="contactNumber" required placeholder="10-digit mobile"
+                    class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface text-body-md focus:outline-none focus:border-primary focus:bg-white transition-colors">
+                </div>
+                <div>
+                  <label for="city" class="block font-label-md text-label-md text-on-surface font-semibold mb-1.5">City *</label>
+                  <input type="text" id="city" name="city" required placeholder="e.g. Chennai"
+                    class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface text-body-md focus:outline-none focus:border-primary focus:bg-white transition-colors">
+                </div>
+              </div>
+
+              <div>
+                <label for="email" class="block font-label-md text-label-md text-on-surface font-semibold mb-1.5">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="parent@example.com"
+                  class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface text-body-md focus:outline-none focus:border-primary focus:bg-white transition-colors">
+              </div>
+
+              <input type="hidden" id="location" name="location" value="TVIS, Ponneri">
 
               <div class="bg-surface-container-low rounded-2xl p-4 flex flex-col gap-1.5">
                 <div class="flex items-center justify-between text-on-surface">
@@ -395,31 +425,20 @@
                   <span class="font-label-md text-label-md font-bold">₹6,000</span>
                 </div>
                 <div class="flex items-center justify-between text-outline text-body-sm font-body-sm">
-                  <span>Seat Availability</span>
-                  <span class="text-error font-bold uppercase">Slots Full</span>
+                  <span>Venue</span>
+                  <span class="text-secondary font-semibold">TVIS, Ponneri</span>
                 </div>
               </div>
 
-              <button type="button" disabled aria-disabled="true" class="w-full h-14 rounded-2xl bg-surface-container-high text-on-surface-variant font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 cursor-not-allowed opacity-80">
-                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">block</span>
-                <span>Slots Full — Registration Closed</span>
+              <button type="submit" class="w-full h-14 rounded-2xl bg-primary-container hover:opacity-95 text-on-primary font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer">
+                <span>Pay ₹6,000 &amp; Register Now</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
               </button>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                <a href="tel:7200981134" class="h-11 px-4 rounded-xl bg-secondary text-on-secondary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition-opacity">
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
-                  <span>Call 72009 81134</span>
-                </a>
-                <a href="/registration-status.html" class="h-11 px-4 rounded-xl bg-surface-container text-secondary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 hover:bg-surface-container-high transition-colors">
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
-                  <span>Check Existing Pass</span>
-                </a>
-              </div>
-
               <p class="font-label-sm text-label-sm text-center text-on-surface-variant">
-                Already registered? Use <strong>Check Existing Pass</strong> to verify or download your Digital Event Card.
+                Secured by Razorpay • Instant Digital Event Pass &amp; UID generated after payment.
               </p>
-            </div>
+            </form>
           </div>
         </div>
 
@@ -430,15 +449,15 @@
     <div class="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,28,59,0.08)] px-4 py-3 pb-safe lg:hidden">
       <div class="flex items-center justify-between gap-3 max-w-md mx-auto">
         <div class="flex flex-col">
-          <span class="text-[11px] text-outline font-semibold uppercase tracking-wider">Status</span>
+          <span class="text-[11px] text-outline font-semibold uppercase tracking-wider">Camp Fee</span>
           <div class="flex items-baseline gap-1">
-            <span class="font-headline-sm text-headline-sm text-error font-extrabold leading-none">Slots Full</span>
+            <span class="font-headline-sm text-headline-sm text-primary font-extrabold leading-none">₹6,000</span>
           </div>
         </div>
-        <button type="button" disabled aria-disabled="true" class="flex-1 h-12 rounded-xl bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 cursor-not-allowed opacity-80">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">block</span>
-          <span>Registration Closed</span>
-        </button>
+        <a href="#register-section" class="flex-1 h-12 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 shadow-md">
+          <span>Register Now</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
         <a aria-label="Direct Phone Line" class="w-12 h-12 rounded-xl bg-secondary text-on-secondary flex items-center justify-center shrink-0 active:scale-95 transition-transform" href="tel:7200981134">
           <span class="material-symbols-outlined text-[22px]">phone</span>
         </a>
