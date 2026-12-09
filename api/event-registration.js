@@ -39,12 +39,12 @@ const EVENT_CATALOG = {
     id: 'shipwreck-island-2026',
     tabName: 'Shipwreck Island',
     title: 'Shipwreck Island',
-    feeINR: 6000,
-    amountPaise: 600000,
+    feeINR: 1699,
+    amountPaise: 169900,
     prefix: 'SWI26',
-    date: '26–30 December 2026',
-    time: 'Stay-in Camp',
-    venue: 'TVIS, Ponneri'
+    date: '26–27 December 2026',
+    time: '10:00 AM – 2:00 PM',
+    venue: 'Vadiva Creative Labs - Santhome, Chennai'
   },
   'forensic-science-2027': {
     id: 'forensic-science-2027',

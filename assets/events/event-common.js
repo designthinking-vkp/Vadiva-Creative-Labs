@@ -68,11 +68,11 @@
     },
     'shipwreck-island-2026': {
       title: 'Shipwreck Island',
-      tagline: '3 DAYS TO BUILD YOUR WAY HOME!',
-      date: '26–30 December 2026',
-      time: 'Stay-in Camp',
-      venue: 'TVIS, Ponneri',
-      feeText: '₹6,000 (Paid)',
+      tagline: '2 DAYS TO BUILD YOUR WAY HOME!',
+      date: '26–27 December 2026',
+      time: '10:00 AM – 2:00 PM',
+      venue: 'Vadiva Creative Labs - Santhome, Chennai',
+      feeText: '₹1,699 (Paid)',
       accentColor: '#FBBF24',
       headerBg: 'linear-gradient(135deg, #0284C7 0%, #0F766E 100%)',
       badgeClass: 'badge-shipwreck'
@@ -380,7 +380,7 @@
                 amountINR: orderRes.amount / 100,
                 razorpayPaymentId: paymentResponse.razorpay_payment_id,
                 eventDate: orderRes.event.date,
-                eventTime: location && location.toLowerCase().includes('santhome') ? 'Day Workshop (Not Stay-in)' : orderRes.event.time,
+                eventTime: location && location.toLowerCase().includes('santhome') ? '10:00 AM – 2:00 PM (Day Workshop)' : orderRes.event.time,
                 eventVenue: resolvedVenue
               };
 
