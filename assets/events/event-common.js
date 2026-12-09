@@ -106,8 +106,9 @@
       const contactInput = form.querySelector('[name="contactNumber"], [name="parentPhone"]');
       const emailInput = form.querySelector('[name="email"]');
       const cityInput = form.querySelector('[name="city"]');
-      const locationRadios = form.querySelectorAll('[name="workshopLocation"], [name="location"]');
-      const checkedLocation = form.querySelector('[name="workshopLocation"]:checked, [name="location"]:checked');
+      const locationControls = form.querySelectorAll('[name="workshopLocation"], [name="location"]');
+      const checkedLocation = form.querySelector('input[name="workshopLocation"]:checked, input[name="location"]:checked');
+      const selectOrInputLocation = form.querySelector('select[name="workshopLocation"], select[name="location"], input[type="hidden"][name="workshopLocation"], input[type="hidden"][name="location"]');
       const locationFieldset = form.querySelector('#workshopLocationFieldset');
       const locationErrorEl = form.querySelector('#locationError');
       const submitBtn = form.querySelector('button[type="submit"]');
@@ -125,22 +126,22 @@
       const contactNumber = (contactInput ? contactInput.value : '').trim();
       const email = (emailInput ? emailInput.value : '').trim();
       const city = (cityInput ? cityInput.value : '').trim();
-      const location = checkedLocation ? checkedLocation.value.trim() : '';
+      const location = (checkedLocation ? checkedLocation.value : (selectOrInputLocation ? selectOrInputLocation.value : '')).trim();
 
       // STRICT FIELD VALIDATION
       let errors = [];
       let firstInvalidEl = null;
-      if (locationRadios.length > 0) {
+      if (locationControls.length > 0) {
         const firstEnabledLocation = form.querySelector('[name="workshopLocation"]:not([disabled]), [name="location"]:not([disabled])');
         if (!location) {
-          errors.push('Please select a Workshop Location (Vadiva Creative Labs - Santhome, Chennai).');
+          errors.push('Please select a Workshop Location.');
           if (locationFieldset) locationFieldset.classList.add('has-error-fallback');
           if (locationErrorEl) locationErrorEl.classList.remove('hidden');
           if (firstEnabledLocation) {
             firstEnabledLocation.setAttribute('aria-invalid', 'true');
             if (!firstInvalidEl) firstInvalidEl = firstEnabledLocation;
           }
-        } else if (location.toLowerCase().includes('ponneri')) {
+        } else if (eventSlug === 'shipwreck-island-2026' && location.toLowerCase().includes('ponneri')) {
           errors.push('Registration for The Velammal International School - Ponneri is closed (Slots full). Please select Vadiva Creative Labs - Santhome, Chennai.');
           if (locationFieldset) locationFieldset.classList.add('has-error-fallback');
           if (firstEnabledLocation && !firstInvalidEl) firstInvalidEl = firstEnabledLocation;
