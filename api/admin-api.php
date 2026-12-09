@@ -240,6 +240,9 @@ switch ($action) {
         $customUrl = trim($input['url'] ?? '');
         $finalUrl = $customUrl !== '' ? $customUrl : $defaultUrl;
 
+        $rawPrefix = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string)($input['prefix'] ?? '')));
+        $finalPrefix = $rawPrefix !== '' ? $rawPrefix : (!empty($existing['prefix']) ? $existing['prefix'] : generateEventPrefix($title));
+
         $savedEvent = array_merge($existing, array(
             'id' => $slug,
             'slug' => $slug,
@@ -254,7 +257,7 @@ switch ($action) {
             'ageGroup' => trim(strip_tags($input['ageGroup'] ?? $existing['ageGroup'] ?? 'All Ages')),
             'feeINR' => $feeINR,
             'amountPaise' => $feeINR * 100,
-            'prefix' => strtoupper(preg_replace('/[^A-Z0-9]/', '', $input['prefix'] ?? $existing['prefix'] ?? generateEventPrefix($title))),
+            'prefix' => $finalPrefix,
             'status' => $status,
             'description' => trim(strip_tags($input['description'] ?? $existing['description'] ?? '')),
             'poster' => trim($input['poster'] ?? $existing['poster'] ?? '/assets/logo.png'),
