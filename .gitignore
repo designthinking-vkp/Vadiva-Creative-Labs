@@ -39,6 +39,7 @@ assets/uploads/*
 # Prevent large binaries & archives from bloating Git/Hostinger disk quota
 *.pdf
 !assets/Protospark.pdf
+!shipwreck-island-staff-hub/pdfs/*.pdf
 *.zip
 *.rar
 *.7z

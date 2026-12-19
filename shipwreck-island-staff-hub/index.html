@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shipwreck Island session plans</title>
+<meta name="claude:search" content="A staff hub for a five-day residential winter camp with a shipwreck island theme. Staff browse every session by day and time, or by the person in charge, and open each session plan as a PDF. Deep navy and teal page with a photo cover, day tabs and session cards. Also called a camp schedule, duty roster or session plan library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f9,#071d2c);--card:light-dark(#fff,#0d2a3d);--ink:light-dark(#0b2a3a,#e6f1f4);--mut:light-dark(#587380,#9db7c2);--line:light-dark(#d9e4e8,#1d4258);--navy:#0b3d5c;--teal:#1fa2a6;--coral:#ff6b4a;--sun:#e8a20c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{line-height:1.1;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:linear-gradient(90deg,rgba(6,22,52,.92),rgba(6,22,52,.55)),url(img/hero.jpg) center/cover;color:#fff;padding:44px 0 30px}
+.hero .k{color:#ffc93c;font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(32px,6vw,50px);font-weight:800;margin:6px 0 10px}
+.hero p{max-width:640px;color:#d6eef0;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stats span{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+.stats b{font-size:20px;margin-right:4px}
+.dl{display:inline-flex;gap:8px;align-items:center;margin-top:20px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px;min-height:44px}
+</style>
+<header class="hero"><div class="w">
+<div class="k">TVIS Ponneri · Sat 26 – Wed 30 December 2026</div>
+<h1>Shipwreck Island session plans</h1>
+<p>Every session of the 5-day winter camp, with who leads it, who supports it, and its session plan PDF. Browse by day and time, or find everything one person is taking.</p>
+<div class="stats"><span><b>45</b>students</span><span><b>5</b>crews of 9</span><span><b id="nS"></b>sessions</span><span><b id="nP"></b>PDFs</span></div>
+<a class="dl" href="pdfs/Shipwreck-Island-5-Day-Schedule-In-charge.pdf" target="_blank" rel="noopener">Full schedule and in-charge PDF</a>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:12px;padding-bottom:12px}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs a{text-decoration:none;font-weight:600;font-size:15px;padding:9px 16px;border-radius:9px;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=true]{background:var(--navy);color:#fff}
+#q{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+#q:focus,.tabs a:focus-visible,.pdf:focus-visible,.days a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;width:100%}
+.days a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;color:#fff;min-height:36px;display:flex;align-items:center}
+</style>
+<nav class="bar"><div class="w">
+<div class="tabs" role="tablist"><a href="#by-day" id="tDay">By day and time</a><a href="#by-person" id="tPer">By person</a></div>
+<input id="q" type="search" placeholder="Search a session or a name" aria-label="Search sessions or names">
+<div class="days" id="dayNav"></div>
+</div></nav>
+
+<style>
+main{padding:22px 0 50px}
+.day{margin-bottom:34px;scroll-margin-top:140px}
+.dh{display:grid;grid-template-columns:120px minmax(0,1fr);border-radius:16px;overflow:hidden;color:#fff;margin-bottom:14px}
+.dh img{width:100%;height:100%;object-fit:cover;min-height:96px}
+.dh div{padding:14px 18px}
+.dh small{font-weight:700;opacity:.9;font-size:13px}
+.dh h2{font-size:28px;font-weight:800}
+.dh p{margin:4px 0 0;font-size:14px;opacity:.92}
+.list{display:grid;gap:10px}
+.s{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.s .t{font-weight:800;font-size:15px}
+.s h3{font-size:17px;font-weight:700}
+.s .r{font-size:14px;color:var(--mut);margin-top:3px}
+.s .r b{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.pdf{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:10px;background:var(--navy);color:#fff;min-height:44px;white-space:nowrap}
+.pdf.x{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+:root[data-theme=dark] .pdf.x{color:#9fe0e2;border-color:#9fe0e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pdf.x{color:#9fe0e2;border-color:#9fe0e2}}
+.tag{font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:light-dark(#fff3dc,#3a2d0a);color:light-dark(#8a5c00,#ffd27a);white-space:nowrap}
+.tag.off{background:light-dark(#eef3f5,#16324a);color:var(--mut)}
+@media(max-width:640px){.s{grid-template-columns:minmax(0,1fr)}.btns{flex-direction:row;flex-wrap:wrap;align-items:center}.dh{grid-template-columns:90px minmax(0,1fr)}.dh h2{font-size:22px}}
+.pp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pc h3{font-size:19px;font-weight:800;color:var(--navy)}
+:root[data-theme=dark] .pc h3{color:#9fe0e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pc h3{color:#9fe0e2}}
+.pc .n{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.pc h4{font-size:13px;font-weight:800;margin:10px 0 4px}
+.pc h4.l{color:var(--coral)}.pc h4.u{color:var(--teal)}
+.pc ul{list-style:none;margin:0;padding:0}
+.pc li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.pc li span b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.pc .pdf{padding:6px 11px;font-size:13px;min-height:36px}.pdf,.tag{flex:none}
+.empty{color:var(--mut);padding:30px 0}
+.extras{margin-top:10px}
+.extras h2{font-size:24px;font-weight:800;margin-bottom:12px}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.ex a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:600}
+.ex a small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+footer{color:var(--mut);font-size:13px;padding:0 0 40px}
+</style>
+<main class="w">
+<div id="view"></div>
+<section class="extras" id="extras">
+<h2>Other camp documents</h2>
+<div class="ex">
+<a href="pdfs/Shipwreck-Island-5-Day-Schedule-In-charge.pdf" target="_blank" rel="noopener">5-day schedule and in-charge<small>Every session, venue and person, plus “Who is taking what”</small></a>
+<a href="pdfs/Shipwreck-Island-What-to-Bring-Parent-Letter.pdf" target="_blank" rel="noopener">Parent letter: what to bring<small>For families before the camp</small></a>
+<a href="pdfs/Shipwreck-Island-Crew-Map-Puzzles.pdf" target="_blank" rel="noopener">Crew map puzzles<small>Print and cut for check-in on Day 1</small></a>
+<a href="pdfs/Captains-Logbook-Pages-Print.pdf" target="_blank" rel="noopener">Captain's Logbook pages<small>24 A5 pages, booklet printing</small></a>
+</div>
+</section>
+</main>
+<footer class="w">Session plans open as PDFs in a new tab. The 3D printing plan is added once its photos are ready.</footer>
+
+<script>
+{
+const P='pdfs/Shipwreck-Island-';
+const DAYS=[
+ {n:1,date:'Sat 26 Dec',theme:'The Wreck',col:'#ff6b4a',img:'img/d1.jpg',story:'The ship is wrecked. Crews form, build shelters, learn signals, raise flags and chart the island.'},
+ {n:2,date:'Sun 27 Dec',theme:'Survive',col:'#1fa2a6',img:'img/d2.jpg',story:'Plan the escape ship, master knots, sail rafts, invent games and read the stars.'},
+ {n:3,date:'Mon 28 Dec',theme:'Build',col:'#7a5af5',img:'img/d3.jpg',story:'Carpentry, name plates, masks and bamboo, then a treasure hunt and signal lights in the dark.'},
+ {n:4,date:'Tue 29 Dec',theme:'Expedition',col:'#3dbb6c',img:'img/d4.jpg',story:'Fitness trials, a day out, the survival food challenge and the campfire.'},
+ {n:5,date:'Wed 30 Dec',theme:'Set Sail',col:'#e8a20c',img:'img/d5.jpg',story:'Print the last part, pay the bounty, race the rovers and set sail with families watching.'}];
+const DT='DT teachers (Pallikaranai, Porur or TVIS) (design), Scouts & Guides in-charge (implementation)';
+const S=[
+ [1,'8:00 – 9:00','Arrival and check-in','Hemalatha Mam','Wardens, Kalai Sir',[['Crew map puzzles','Crew-Map-Puzzles']]],
+ [1,'9:00 – 9:30','Wreck video, camp story, crews formed','Alagappan (Captain)','Hemalatha Mam (First Mate)',[['Story script','Camp-Story-Script'],['Opening script','Day1-Opening-Script']]],
+ [1,'9:30 – 11:00',"Captain's Logbook making",'CCC','Sneha Mam',[['Logbook guide','!Captains-Logbook-Guide'],['Logbook pages','!Captains-Logbook-Pages-Print']]],
+ [1,'11:00 – 12:30','Island Shelter',DT,'Shakthi Mam, wardens',[['Session plan','Shelter-Session-Plan']]],
+ [1,'1:30 – 2:30','Flags and Semaphore',DT,'Wardens',[['Session plan','Semaphore-Session-Plan']]],
+ [1,'2:30 – 3:30','Jolly Roger crew flag','CCC','Sneha Mam',[['Session plan','Jolly-Roger-Session-Plan']]],
+ [1,'3:30 – 6:00','Pirate Trials: training and the Great Pirate Race','PET department','Wardens',[['Session plan','Obstacle-Course-Session-Plan']]],
+ [1,'6:00 – 7:00','Chart the Island: treasure maps','Shakthivel Sir (Mugalivakkam)','Hemalatha Mam',[['Session plan','Treasure-Map-Session-Plan']]],
+ [1,'9:00 – 9:30 PM','Barracks routine and message-in-a-bottle cliffhanger','Wardens','Alagappan (Captain)',null],
+ [2,'6:30 – 8:00','Morning Deck Drill: Wake the Crew','PET department','Alagappan',[['Session plan','Day2-Morning-Session-Plan']]],
+ [2,'9:00 – 11:00','Planning the Escape','Shakthi Mam','DT teachers (Pallikaranai, Porur or TVIS)',[['Session plan','Planning-the-Escape-Session-Plan']]],
+ [2,'11:00 – 12:30','Knot Masters','Scouts & Guides in-charge','Wardens',[['Session plan','Knot-Masters-Session-Plan']]],
+ [2,'1:30 – 2:30','Raft of the Cholas','DT teachers (Pallikaranai, Porur or TVIS)','Shakthi Mam',[['Session plan','Chola-Raft-Session-Plan']]],
+ [2,'2:30 – 5:00','Island Games: invent, pitch, play','PET department','Hemalatha Mam',[['Session plan','Invent-a-Game-Session-Plan']]],
+ [2,'5:00 – 7:00','Movie night','Hemalatha Mam','Wardens',null],
+ [2,'7:00 – 8:00','Star Night: Star Navigators','External astronomy agency','Alagappan, TVIS robotics teacher',[['Session plan','Star-Night-Session-Plan']]],
+ [3,'6:30 – 8:00','Jungle Wake-up','PET department','Wardens',[['Session plan','Day3-Morning-Session-Plan']]],
+ [3,'9:00 – 12:30','Island Shipyard: carpentry','CCC','Carpenter',[['Session plan','Carpentry-Session-Plan']]],
+ [3,'1:30 – 2:30','Name the Ship: laser name plate','Mugalivakkam robotics teachers','Basheer Sir',[['Session plan','Laser-Name-Plate-Session-Plan']]],
+ [3,'2:30 – 3:30','Pirate Masks','CCC','Sneha Mam',[['Session plan','Pirate-Masks-Session-Plan']]],
+ [3,'3:30 – 5:00','Bamboo Challenge','Scouts & Guides in-charge','Carpenter',[['Session plan','Bamboo-Challenge-Session-Plan']]],
+ [3,'5:00 – 6:00','Treasure Hunt','Hemalatha Mam','Wardens, Alagappan',[['Session plan','Treasure-Hunt-Session-Plan']]],
+ [3,'6:00 – 7:00','Signal Lights: bottle torch build','Shakthivel Sir (Mugalivakkam)','TVIS robotics teacher, Anishree Mam',[['Session plan','Signal-Lights-Session-Plan']]],
+ [3,'7:00 – 8:00','Ship-to-Shore Morse challenge','Alagappan','Basheer Sir, Anishree Mam',[['Session plan','Signal-Lights-Session-Plan']]],
+ [4,'6:30 – 8:00','Crew Fitness Trials','PET department','Wardens',[['Session plan','Fitness-Trials-Session-Plan']]],
+ [4,'8:30 – 5:00','Mainland Expedition','Alagappan','Hemalatha Mam, wardens','off'],
+ [4,'6:00 – 7:00','Survival Food Challenge: fireless cooking','Shakthi Mam','Admin director + canteen, Kalai Sir',[['Session plan','Survival-Food-Session-Plan']]],
+ [4,'7:00 – 8:00','Campfire Night','Hemalatha Mam','Kalai Sir, all staff',[['Session plan','Campfire-Session-Plan']]],
+ [5,'6:30 – 8:00','The Final Deck Drill','PET department','Wardens',[['Session plan','Final-Deck-Drill-Session-Plan']]],
+ [5,'9:00 – 11:00','Print the Last Part: 3D printing','Shakthivel Sir (Mugalivakkam)','Alagappan, Anishree Mam','soon'],
+ [5,'11:00 – 12:30','Devil Fruit Hunt and the Pirate Bounty','PET department, Alagappan','Hemalatha Mam (the Guardian)',[['Session plan','Devil-Fruit-Hunt-Session-Plan']]],
+ [5,'1:30 – 3:30','The Island Rover (LEGO Mindstorms)','Anishree Mam','Basheer Sir, Alagappan, TVIS robotics teacher',[['Session plan','Island-Rover-Session-Plan']]],
+ [5,'3:30 – 4:30','Set Sail: display and valedictory','Alagappan','Hemalatha Mam, all staff',[['Session plan','Set-Sail-Valedictory-Session-Plan']]],
+ [5,'4:30','Camp concludes, parent pick-up','Hemalatha Mam','Wardens',null]
+].map(([d,t,title,lead,sup,docs])=>({d,t,title,lead,sup,docs}));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const href=f=>f[0]==='!'?'pdfs/'+f.slice(1)+'.pdf':P+f+'.pdf';
+const btns=(s,small)=>{
+ if(Array.isArray(s.docs))return s.docs.map((x,i)=>`<a class="pdf${i?' x':''}" href="${href(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('');
+ if(s.docs==='soon')return '<span class="tag">PDF coming</span>';
+ if(s.docs==='off')return '<span class="tag off">Off campus</span>';
+ return small?'':'<span class="tag off">No plan needed</span>';
+};
+const SKIP=new Set(['wardens','all staff','2 sailors per crew']);
+const names=str=>str.split(/,\s*(?![^()]*\))/).map(p=>p.trim()).filter(Boolean);
+const base=p=>p.replace(/\s*\((Captain|First Mate|the Guardian|design|implementation)\)/,'').trim();
+const role=p=>(p.match(/\((Captain|First Mate|the Guardian|design|implementation)\)/)||[])[1]||'';
+const allPdfs=new Set(S.flatMap(s=>Array.isArray(s.docs)?s.docs.map(x=>x[1]):[]));
+document.getElementById('nS').textContent=S.length;
+document.getElementById('nP').textContent=allPdfs.size;
+document.getElementById('dayNav').innerHTML=DAYS.map(d=>`<a href="#day-${d.n}" style="background:${d.col}">Day ${d.n} · ${esc(d.theme)}</a>`).join('');
+const q=document.getElementById('q'),view=document.getElementById('view');
+const match=(s,k)=>!k||(s.title+' '+s.lead+' '+s.sup+' '+s.t).toLowerCase().includes(k);
+
+function byDay(k){
+ return DAYS.map(d=>{
+  const ss=S.filter(s=>s.d===d.n&&match(s,k));
+  if(!ss.length)return '';
+  return `<section class="day" id="day-${d.n}"><div class="dh" style="background:${d.col}"><img src="${d.img}" alt=""><div><small>DAY ${d.n} · ${esc(d.date.toUpperCase())}</small><h2>${esc(d.theme)}</h2><p>${esc(d.story)}</p></div></div><div class="list">`+
+   ss.map(s=>`<article class="s"><div class="t" style="color:${d.col}">${esc(s.t)}</div><div><h3>${esc(s.title)}</h3><div class="r"><b>In charge:</b> ${esc(s.lead)}</div><div class="r"><b>Support:</b> ${esc(s.sup)}</div></div><div class="btns">${btns(s)}</div></article>`).join('')+'</div></section>';
+ }).join('')||'<p class="empty">No session matches that search.</p>';
+}
+function byPerson(k){
+ const m=new Map();
+ const add=(p,s,kind)=>{const b=base(p);if(SKIP.has(b.toLowerCase()))return;if(!m.has(b))m.set(b,{L:[],U:[]});m.get(b)[kind].push({s,r:role(p)})};
+ S.forEach(s=>{names(s.lead).forEach(p=>add(p,s,'L'));names(s.sup).forEach(p=>add(p,s,'U'))});
+ let ppl=[...m.entries()].sort((a,b)=>(b[1].L.length+b[1].U.length)-(a[1].L.length+a[1].U.length)||a[0].localeCompare(b[0]));
+ if(k)ppl=ppl.filter(([n,v])=>n.toLowerCase().includes(k)||[...v.L,...v.U].some(x=>x.s.title.toLowerCase().includes(k)));
+ const row=x=>{const d=DAYS[x.s.d-1];return `<li><span><b style="color:${d.col}">Day ${x.s.d} · ${esc(x.s.t)}${x.r?' · '+esc(x.r):''}</b>${esc(x.s.title)}</span>${btns(x.s,true).replace(/<a class="pdf x"[^>]*>.*?<\/a>/g,'')}</li>`};
+ return ppl.length?'<div class="pp">'+ppl.map(([n,v])=>`<div class="pc"><h3>${esc(n)}</h3><div class="n">Leads ${v.L.length} · supports ${v.U.length}</div>${v.L.length?`<h4 class="l">Leads</h4><ul>${v.L.map(row).join('')}</ul>`:''}${v.U.length?`<h4 class="u">Supports</h4><ul>${v.U.map(row).join('')}</ul>`:''}</div>`).join('')+'</div>':'<p class="empty">No one matches that search.</p>';
+}
+function render(){
+ const per=location.hash==='#by-person',k=q.value.trim().toLowerCase();
+ document.getElementById('tDay').setAttribute('aria-current',!per);
+ document.getElementById('tPer').setAttribute('aria-current',per);
+ document.getElementById('dayNav').style.display=per?'none':'flex';
+ view.innerHTML=per?byPerson(k):byDay(k);
+ if(!per&&/^#day-\d$/.test(location.hash)){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
+}
+q.addEventListener('input',render);
+addEventListener('hashchange',render);
+render();
+addEventListener('claude:export',e=>e.detail.setRows('#view',S.map(s=>({Day:'Day '+s.d,Time:s.t,Session:s.title,'In charge':s.lead,Support:s.sup,PDF:Array.isArray(s.docs)?s.docs.map(x=>href(x[1])).join(' '):(s.docs||'')}))));
+}
+</script>
+</body>
+</html>
