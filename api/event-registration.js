@@ -56,6 +56,17 @@ const EVENT_CATALOG = {
     date: '4–8 January 2027',
     time: 'International Workshop (Grades 9 & 11)',
     venue: 'Velammal Knowledge Park, Chennai'
+  },
+  'ilsa-bio-fest-2027': {
+    id: 'ilsa-bio-fest-2027',
+    tabName: 'ILSA Bio Fest',
+    title: 'ILSA Bio Fest',
+    feeINR: 1000,
+    amountPaise: 100000,
+    prefix: 'ILSA27',
+    date: '30–31 January 2027',
+    time: '2-Day Fest (Saturday & Sunday)',
+    venue: 'TVIS, Ponneri'
   }
 };
 
@@ -67,6 +78,7 @@ function getEventInfo(key) {
   if (k.includes('forge') || k.includes('protospark') || k.includes('psf')) return EVENT_CATALOG['protospark-forge-2026'];
   if (k.includes('shipwreck') || k.includes('island') || k.includes('swi')) return EVENT_CATALOG['shipwreck-island-2026'];
   if (k.includes('forensic') || k.includes('clue') || k.includes('fsw')) return EVENT_CATALOG['forensic-science-2027'];
+  if (k.includes('ilsa') || k.includes('bio')) return EVENT_CATALOG['ilsa-bio-fest-2027'];
   return null;
 }
 

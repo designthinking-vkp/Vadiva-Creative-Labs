@@ -87,6 +87,17 @@
       accentColor: '#F37021',
       headerBg: 'linear-gradient(135deg, #001C3B 0%, #006398 100%)',
       badgeClass: 'badge-forge'
+    },
+    'ilsa-bio-fest-2027': {
+      title: 'ILSA Bio Fest',
+      tagline: 'WORKSHOPS LED BY DOCTORS, SCIENTISTS & FORENSIC EXPERTS',
+      date: '30–31 January 2027',
+      time: '2-Day Fest (Saturday & Sunday)',
+      venue: 'TVIS, Ponneri',
+      feeText: '₹1,000 (Paid)',
+      accentColor: '#16A34A',
+      headerBg: 'linear-gradient(135deg, #14532D 0%, #15803D 100%)',
+      badgeClass: 'badge-forge'
     }
   };
 

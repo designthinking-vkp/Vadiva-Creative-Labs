@@ -134,6 +134,31 @@ $DEFAULT_EVENT_CATALOG = array(
         'featured' => false,
         'builtIn' => true,
         'sortOrder' => 4
+    ),
+    'ilsa-bio-fest-2027' => array(
+        'id' => 'ilsa-bio-fest-2027',
+        'slug' => 'ilsa-bio-fest-2027',
+        'type' => 'workshop',
+        'tabName' => 'ILSA Bio Fest',
+        'title' => 'ILSA Bio Fest',
+        'tagline' => 'Workshops led by doctors, scientists and forensic experts',
+        'badge' => 'International Life Science Student Association',
+        'date' => '30–31 January 2027',
+        'time' => '2-Day Fest (Saturday & Sunday)',
+        'venue' => 'TVIS, Ponneri',
+        'ageGroup' => 'Grades 8, 9 & 11',
+        'feeINR' => 1000,
+        'amountPaise' => 100000,
+        'prefix' => 'ILSA27',
+        'status' => 'open',
+        'description' => '2-day life science fest at TVIS, Ponneri for Grades 8, 9 & 11: hands-on workshops led by doctors, scientists and forensic experts, competitions, stage shows, MedTech & anatomy VR experience rooms, and career fair.',
+        'poster' => '/assets/logo.png',
+        'url' => '/ilsa-bio-fest-2027.html',
+        'highlights' => array('Hands-on Workshops (Doctors & Forensic Experts)', 'Competitions with Prizes', 'Stage Shows & Live Mystery', 'Experience Rooms (MedTech & Anatomy VR)', 'Career Fair Beyond MBBS'),
+        'locations' => array('TVIS, Ponneri'),
+        'featured' => true,
+        'builtIn' => true,
+        'sortOrder' => 2
     )
 );
 
