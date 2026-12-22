@@ -303,9 +303,9 @@
                       <span class="material-symbols-outlined text-[20px]">location_on</span>
                     </div>
                     <div>
-                      <span class="font-label-sm text-[10px] text-on-surface-variant block uppercase">Venue</span>
-                      <span class="font-label-md text-label-md text-on-surface font-bold">Vadiva Santhome</span>
-                      <span class="block text-[10px] text-error font-semibold leading-tight">Ponneri Slots Full</span>
+                      <span class="font-label-sm text-[10px] text-on-surface-variant block uppercase">Venues</span>
+                      <span class="font-label-md text-label-md text-on-surface font-bold">Ponneri &amp; Santhome</span>
+                      <span class="block text-[10px] text-[#15803d] font-semibold leading-tight">Slots Open</span>
                     </div>
                   </div>
 
@@ -462,12 +462,12 @@
               <div class="space-y-2.5">
                 <span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Workshop Locations</span>
 
-                <div class="rounded-2xl bg-surface-container-low p-3 border border-outline-variant/50 opacity-75">
+                <div class="rounded-2xl bg-[#f0f9ff] p-3 border border-secondary/30">
                   <div class="flex items-center justify-between gap-2">
-                    <h4 class="font-label-md text-label-md text-on-surface-variant font-bold line-through">TVIS, Ponneri</h4>
-                    <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold uppercase">Slots Full</span>
+                    <h4 class="font-label-md text-label-md text-on-surface font-bold">TVIS, Ponneri</h4>
+                    <span class="px-2 py-0.5 rounded-full bg-[#dcfce7] text-[#15803d] text-[10px] font-bold uppercase">Slots Open</span>
                   </div>
-                  <p class="font-body-sm text-xs text-on-surface-variant mt-0.5">Stay-in Camp &bull; Registration closed (Slots full)</p>
+                  <p class="font-body-sm text-xs text-on-surface-variant mt-0.5">The Velammal International School &bull; Ponneri Campus</p>
                 </div>
 
                 <div class="rounded-2xl bg-[#fff7ed] p-3 border border-[#f37021]/40">
@@ -506,17 +506,17 @@
                   Workshop Location <span class="text-primary" aria-hidden="true">*</span>
                 </legend>
 
-                <label for="locationPonneri" class="location-option-card flex items-start gap-3 p-3 rounded-xl border border-outline-variant/60 bg-surface-container/60 opacity-70 cursor-not-allowed select-none" aria-disabled="true">
-                  <input type="radio" id="locationPonneri" name="workshopLocation" value="The Velammal International School - Ponneri" disabled class="location-radio-input mt-0.5 w-4 h-4 shrink-0">
+                <label for="locationPonneri" class="location-option-card flex items-start gap-3 p-3 rounded-xl border-2 border-secondary/40 bg-surface-container-lowest hover:border-secondary cursor-pointer transition-all">
+                  <input type="radio" id="locationPonneri" name="workshopLocation" value="The Velammal International School - Ponneri" required aria-describedby="ponneriShortHint" data-error="locationError" aria-invalid="false" class="location-radio-input mt-0.5 w-4 h-4 shrink-0 cursor-pointer">
                   <span class="location-radio-content flex-1 min-w-0">
                     <span class="flex flex-wrap items-center justify-between gap-1.5">
-                      <span class="font-label-md text-label-md text-on-surface-variant font-bold line-through">The Velammal International School - Ponneri</span>
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold uppercase tracking-wide">
-                        <span class="material-symbols-outlined text-[12px]" aria-hidden="true">block</span>
-                        Slots Full
+                      <span class="font-label-md text-label-md text-on-surface font-bold">The Velammal International School - Ponneri</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#dcfce7] text-[#15803d] text-[10px] font-bold uppercase tracking-wide">
+                        <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check_circle</span>
+                        Slots Open
                       </span>
                     </span>
-                    <span id="ponneriShortHint" class="block font-body-sm text-xs text-on-surface-variant mt-0.5">Stay-in Camp &bull; Registration closed &mdash; Slots full</span>
+                    <span id="ponneriShortHint" class="block font-body-sm text-xs text-on-surface-variant mt-0.5">TVIS Ponneri Campus &bull; Registrations open</span>
                   </span>
                 </label>
 
@@ -530,12 +530,12 @@
                         Slots Open
                       </span>
                     </span>
-                    <span id="santhomeShortHint" class="block font-body-sm text-xs text-on-surface-variant mt-0.5">Slots are now only available for Santhome &bull; Day Workshop</span>
+                    <span id="santhomeShortHint" class="block font-body-sm text-xs text-on-surface-variant mt-0.5">Day Workshop (10 AM – 2 PM) &bull; Not a Stay-in Camp</span>
                   </span>
                 </label>
 
                 <p id="locationError" class="hidden font-body-sm text-xs text-error font-semibold">
-                  Please select Vadiva Creative Labs - Santhome, Chennai to continue.
+                  Please select a Workshop Location (TVIS Ponneri or Vadiva Santhome) to continue.
                 </p>
 
                 <!-- Dynamic Notice Shown When User Chooses Santhome -->
@@ -694,7 +694,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="/main.js"></script>
-  <script src="/assets/events/event-common.js?v=20261209"></script>
+  <script src="/assets/events/event-common.js?v=20261222"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const form = document.getElementById('campRegistrationForm');

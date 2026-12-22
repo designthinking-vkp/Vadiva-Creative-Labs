@@ -141,10 +141,6 @@
             firstEnabledLocation.setAttribute('aria-invalid', 'true');
             if (!firstInvalidEl) firstInvalidEl = firstEnabledLocation;
           }
-        } else if (eventSlug === 'shipwreck-island-2026' && location.toLowerCase().includes('ponneri')) {
-          errors.push('Registration for The Velammal International School - Ponneri is closed (Slots full). Please select Vadiva Creative Labs - Santhome, Chennai.');
-          if (locationFieldset) locationFieldset.classList.add('has-error-fallback');
-          if (firstEnabledLocation && !firstInvalidEl) firstInvalidEl = firstEnabledLocation;
         }
       }
       if (!parentName) {
