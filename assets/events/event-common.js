@@ -357,8 +357,10 @@
               } catch (gasErr) {}
 
               // Build participant record for Digital Event Card
+              const isShipwreckPonneri = eventSlug === 'shipwreck-island-2026' && location && location.toLowerCase().includes('ponneri');
+              const isShipwreckSanthome = eventSlug === 'shipwreck-island-2026' && location && location.toLowerCase().includes('santhome');
               const resolvedVenue = location
-                ? (location.toLowerCase().includes('santhome') ? `${location} (Day Camp – Not Stay-in)` : location)
+                ? (isShipwreckSanthome ? `${location} (Day Workshop – Not Stay-in)` : (isShipwreckPonneri ? `${location} (Stay-in Camp)` : location))
                 : orderRes.event.venue;
 
               const confirmedRecord = {
@@ -376,7 +378,7 @@
                 amountINR: orderRes.amount / 100,
                 razorpayPaymentId: paymentResponse.razorpay_payment_id,
                 eventDate: orderRes.event.date,
-                eventTime: location && location.toLowerCase().includes('santhome') ? '10:00 AM – 2:00 PM (Day Workshop)' : orderRes.event.time,
+                eventTime: orderRes.event.time,
                 eventVenue: resolvedVenue
               };
 

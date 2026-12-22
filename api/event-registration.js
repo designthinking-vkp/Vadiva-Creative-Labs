@@ -187,9 +187,27 @@ module.exports = async (req, res) => {
       });
     }
 
+    let resolvedAmountPaise = eventInfo.amountPaise;
+    let resolvedFeeINR = eventInfo.feeINR;
+    let resolvedDate = eventInfo.date;
+    let resolvedTime = eventInfo.time;
+    if (eventInfo.id === 'shipwreck-island-2026') {
+      if (location.toLowerCase().includes('ponneri')) {
+        resolvedFeeINR = 6000;
+        resolvedAmountPaise = 600000;
+        resolvedDate = '26–30 December 2026';
+        resolvedTime = 'Stay-in Camp';
+      } else {
+        resolvedFeeINR = 1699;
+        resolvedAmountPaise = 169900;
+        resolvedDate = '26–27 December 2026';
+        resolvedTime = '10:00 AM – 2:00 PM (Day Workshop)';
+      }
+    }
+
     const participantUID = generateUID(eventInfo.prefix);
     const postData = JSON.stringify({
-      amount: eventInfo.amountPaise,
+      amount: resolvedAmountPaise,
       currency: 'INR',
       receipt: `rcpt_${eventInfo.prefix.toLowerCase()}_${Date.now()}`,
       notes: {
@@ -248,19 +266,21 @@ module.exports = async (req, res) => {
             // Forward provisional registration to Google Apps Script
             forwardToGas(Object.assign({ action: 'register' }, newRec));
 
-            const eventResponse = Object.assign({}, eventInfo);
+            const eventResponse = Object.assign({}, eventInfo, {
+              feeINR: resolvedFeeINR,
+              amountPaise: resolvedAmountPaise,
+              date: resolvedDate,
+              time: resolvedTime
+            });
             if (location) {
               eventResponse.venue = location;
-              if (location.toLowerCase().includes('santhome')) {
-                eventResponse.time = 'Day Workshop (Not a Stay-in Camp)';
-              }
             }
 
             return res.status(200).json({
               success: true,
               order_id: json.id,
               key_id: keyId,
-              amount: eventInfo.amountPaise,
+              amount: resolvedAmountPaise,
               currency: 'INR',
               participantUID,
               event: eventResponse,

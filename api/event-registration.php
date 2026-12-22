@@ -245,6 +245,24 @@ if ($action === 'create-order') {
     }
 
     $amountPaise = (int)($eventInfo['amountPaise'] ?? 0);
+    $resolvedFeeINR = (int)($eventInfo['feeINR'] ?? 0);
+    $resolvedDate = $eventInfo['date'] ?? '';
+    $resolvedTime = $eventInfo['time'] ?? '';
+
+    if ($eventInfo['id'] === 'shipwreck-island-2026') {
+        if (stripos($location, 'ponneri') !== false) {
+            $resolvedFeeINR = 6000;
+            $amountPaise = 600000;
+            $resolvedDate = '26–30 December 2026';
+            $resolvedTime = 'Stay-in Camp';
+        } else {
+            $resolvedFeeINR = 1699;
+            $amountPaise = 169900;
+            $resolvedDate = '26–27 December 2026';
+            $resolvedTime = '10:00 AM – 2:00 PM (Day Workshop)';
+        }
+    }
+
     $participantUID = generateParticipantUID($eventInfo['prefix']);
     $receipt = 'rcpt_' . strtolower($eventInfo['prefix']) . '_' . time();
 
@@ -332,7 +350,7 @@ if ($action === 'create-order') {
             'email' => $email,
             'city' => $city,
             'location' => $location,
-            'amountINR' => $eventInfo['feeINR'],
+            'amountINR' => $resolvedFeeINR,
             'razorpayOrderId' => $orderId,
             'razorpayPaymentId' => '',
             'registrationStatus' => 'Pending',
@@ -346,11 +364,12 @@ if ($action === 'create-order') {
         syncToGoogleSheets(array_merge($record, array('action' => 'register')));
 
         $eventResponse = $eventInfo;
+        $eventResponse['feeINR'] = $resolvedFeeINR;
+        $eventResponse['amountPaise'] = $amountPaise;
+        $eventResponse['date'] = $resolvedDate;
+        $eventResponse['time'] = $resolvedTime;
         if (!empty($location)) {
             $eventResponse['venue'] = $location;
-            if (stripos($location, 'santhome') !== false) {
-                $eventResponse['time'] = 'Day Workshop (Not a Stay-in Camp)';
-            }
         }
 
         echo json_encode(array(
