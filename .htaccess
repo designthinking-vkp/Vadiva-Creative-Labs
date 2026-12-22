@@ -29,9 +29,11 @@ RewriteRule ^admin/?$ admin.html [L]
 
 # 301 Permanent Redirects for Completed Event Pages (Protospark & Tech Fest) to Gallery
 RewriteCond %{REQUEST_URI} !protospark-forge-2026 [NC]
+RewriteCond %{REQUEST_URI} !protospark-forge-teacher-hub [NC]
 RewriteRule ^protospark.*$ /gallery [R=301,L]
 RewriteRule ^techfest.*$ /gallery [R=301,L]
 RewriteCond %{REQUEST_URI} !protospark-forge-2026 [NC]
+RewriteCond %{REQUEST_URI} !protospark-forge-teacher-hub [NC]
 RewriteRule ^(?:protospark|techfestregistration).*\.html$ /gallery [R=301,L]
 
 # 1. External Redirect: Redirect direct requests for page.html to /page
