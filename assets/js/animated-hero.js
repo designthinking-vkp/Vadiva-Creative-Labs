@@ -104,14 +104,15 @@
 
   // Scene, Camera, Renderer Setup
   let scene, camera, renderer;
-  let currentWidth = heroSection.clientWidth || window.innerWidth;
-  let currentHeight = heroSection.clientHeight || 700;
+  const visualContainer = document.querySelector('.hero-visual') || heroSection;
+  let currentWidth = visualContainer.clientWidth || window.innerWidth;
+  let currentHeight = visualContainer.clientHeight || 620;
 
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x060a1a, 0.032);
 
-  camera = new THREE.PerspectiveCamera(46, currentWidth / currentHeight, 0.1, 100);
-  camera.position.set(2.0, 0.4, 7.2);
+  camera = new THREE.PerspectiveCamera(44, currentWidth / currentHeight, 0.1, 100);
+  camera.position.set(0.0, 0.35, 6.2);
 
   renderer = new THREE.WebGLRenderer({
     canvas: canvas,
@@ -996,41 +997,41 @@
     // -------------------------------------------------------------------------
     const isNarrow = window.innerWidth <= 768;
 
-    let targetCamX = isNarrow ? 0 : (1.6 + mouse.x * 0.5);
-    let targetCamY = isNarrow ? -0.1 : (0.4 + mouse.y * 0.35);
-    let targetCamZ = isNarrow ? 6.2 : 7.2;
+    let targetCamX = isNarrow ? 0 : (mouse.x * 0.45);
+    let targetCamY = isNarrow ? -0.1 : (0.35 + mouse.y * 0.35);
+    let targetCamZ = isNarrow ? 5.6 : 6.0;
 
     // Stage 01 (0-5s): Camera slowly pushes toward glowing spark and globe
     if (t < 5.0) {
       const p = t / 5.0;
-      targetCamZ = isNarrow ? (6.6 - p * 0.4) : (7.6 - p * 0.6);
+      targetCamZ = isNarrow ? (5.9 - p * 0.4) : (6.4 - p * 0.5);
       targetCamY = isNarrow ? (-0.1 - p * 0.1) : (0.35 - p * 0.15 + mouse.y * 0.35);
     }
     // Stage 02 (5-10s): Camera moves downward toward surface, settles into 3/4 view
     else if (t < 10.0) {
       const p = (t - 5.0) / 5.0;
-      targetCamZ = isNarrow ? (6.0 - p * 0.2) : (6.8 - p * 0.3);
-      targetCamY = isNarrow ? -0.2 : (0.2 + p * 0.15 + mouse.y * 0.35);
-      targetCamX = isNarrow ? 0 : (1.7 + mouse.x * 0.5);
+      targetCamZ = isNarrow ? (5.5 - p * 0.2) : (5.8 - p * 0.3);
+      targetCamY = isNarrow ? -0.15 : (0.2 + p * 0.15 + mouse.y * 0.35);
+      targetCamX = isNarrow ? 0 : (mouse.x * 0.5);
     }
     // Stage 03 (10-15s): Level engineering inspection view, pushes closer to calibrate
     else if (t < 15.0) {
       const p = (t - 10.0) / 5.0;
-      targetCamZ = isNarrow ? (5.8 + p * 0.3) : (6.5 + p * 0.4);
-      targetCamY = isNarrow ? -0.1 : (0.4 + mouse.y * 0.35);
+      targetCamZ = isNarrow ? (5.4 + p * 0.25) : (5.6 + p * 0.35);
+      targetCamY = isNarrow ? -0.1 : (0.35 + mouse.y * 0.35);
     }
     // Stage 04 (15-20s): Camera pulls back smoothly to reveal complete ecosystem, then approaches spark
     else {
       const p = (t - 15.0) / 5.0;
       if (p < 0.7) {
         // Pull back reveal (15 - 18.5s)
-        targetCamZ = isNarrow ? (6.2 + (p / 0.7) * 0.6) : (7.0 + (p / 0.7) * 0.7);
-        targetCamY = isNarrow ? 0 : (0.45 + mouse.y * 0.35);
+        targetCamZ = isNarrow ? (5.8 + (p / 0.7) * 0.5) : (6.0 + (p / 0.7) * 0.6);
+        targetCamY = isNarrow ? 0 : (0.4 + mouse.y * 0.35);
       } else {
         // Return to opening composition (18.5 - 20.0s)
         const pr = (p - 0.7) / 0.3;
-        targetCamZ = isNarrow ? (6.8 - pr * 0.2) : (7.7 - pr * 0.1);
-        targetCamY = isNarrow ? -0.1 : (0.35 + mouse.y * 0.35);
+        targetCamZ = isNarrow ? (6.3 - pr * 0.4) : (6.6 - pr * 0.2);
+        targetCamY = isNarrow ? -0.05 : (0.35 + mouse.y * 0.35);
       }
     }
 
@@ -1039,9 +1040,7 @@
     camera.position.y += (targetCamY - camera.position.y) * 0.05;
     camera.position.z += (targetCamZ - camera.position.z) * 0.05;
 
-    const lookX = isNarrow ? 0 : 1.5;
-    const lookY = isNarrow ? -0.15 : 0.0;
-    camera.lookAt(lookX, lookY, 0);
+    camera.lookAt(0, -0.1, 0);
 
     renderer.render(scene, camera);
   }
@@ -1053,19 +1052,12 @@
     if (!heroSection || !renderer || !camera) return;
 
     const isSmall = window.innerWidth <= 768;
-    const visualBox = document.querySelector('.hero-visual');
+    const visualBox = document.querySelector('.hero-visual') || heroSection;
 
-    if (isSmall && visualBox) {
-      currentWidth = visualBox.clientWidth || window.innerWidth;
-      currentHeight = visualBox.clientHeight || 290;
-      innovationRoot.position.set(0, -0.1, 0);
-      camera.fov = 48;
-    } else {
-      currentWidth = heroSection.clientWidth || window.innerWidth;
-      currentHeight = heroSection.clientHeight || 700;
-      innovationRoot.position.set(1.5, -0.15, 0);
-      camera.fov = 46;
-    }
+    currentWidth = visualBox.clientWidth || window.innerWidth;
+    currentHeight = visualBox.clientHeight || (isSmall ? 300 : 620);
+    innovationRoot.position.set(0, -0.15, 0);
+    camera.fov = isSmall ? 46 : 44;
 
     camera.aspect = currentWidth / currentHeight;
     camera.updateProjectionMatrix();

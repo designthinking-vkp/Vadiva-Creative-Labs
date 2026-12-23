@@ -401,7 +401,7 @@ if (typeof document !== 'undefined' && document.addEventListener) {
           const targetNum = parseInt(target.getAttribute('data-target'), 10);
           const suffix = target.getAttribute('data-suffix') || '';
           let count = 0;
-          const duration = 1500; // ms
+          const duration = 550; // fast snappy ramp so numbers never linger mid-count
           const increment = targetNum / (duration / 16); // ~60fps
 
           const counter = setInterval(() => {

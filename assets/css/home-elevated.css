@@ -89,10 +89,9 @@
 .home-event-poster {
   inline-size: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center 18%;
+  object-fit: contain;
   display: block;
-  background: #0f172a;
+  background: #0a192f;
 }
 
 .home-event-body {
@@ -261,7 +260,7 @@
 .home-media-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 25, 47, 0.88) 0%, rgba(10, 25, 47, 0.15) 55%, transparent 100%);
+  background: linear-gradient(to top, rgba(7, 19, 36, 0.94) 0%, rgba(7, 19, 36, 0.42) 55%, rgba(7, 19, 36, 0.08) 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -334,4 +333,61 @@
   .home-media-tile img {
     transition: none;
   }
+}
+
+/* ── Global Polish & Contrast Fixes ───────────────────────────────────────── */
+.stat-number {
+  white-space: nowrap !important;
+}
+
+.custom-cursor-dot {
+  display: none !important;
+}
+
+.home-laurels-banner {
+  margin-block-start: 3rem;
+  text-align: center;
+  background: rgba(10, 25, 47, 0.55);
+  border: 1px solid rgba(243, 112, 33, 0.45);
+  padding: 1.65rem 2rem;
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.home-laurels-banner h4 {
+  color: #fbbf24;
+  font-family: var(--font-heading);
+  margin-block-end: 0.45rem;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+.home-laurels-banner p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #ffffff;
+  margin: 0;
+}
+
+.home-cta-alt-btn {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #0a192f !important;
+  font-weight: 700 !important;
+}
+
+.home-cta-alt-btn:hover {
+  background: #f1f5f9 !important;
+}
+
+.home-footer-logo-badge {
+  height: 44px;
+  width: auto;
+  margin-block-end: 1.25rem;
+  background: #ffffff;
+  padding: 0.35rem 0.7rem;
+  border-radius: 10px;
+  display: inline-block;
 }

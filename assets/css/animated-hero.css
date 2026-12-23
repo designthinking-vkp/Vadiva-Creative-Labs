@@ -151,7 +151,7 @@
 }
 
 .hero-content h1 span.gradient-highlight {
-  background: linear-gradient(135deg, #f37e4b 0%, #ff9e75 50%, #38bdf8 100%);
+  background: linear-gradient(135deg, #ff9a5a 0%, #fde68a 52%, #7dd3fc 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -358,11 +358,12 @@
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 14px;
-  background: rgba(8, 13, 34, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 6px 16px;
+  gap: 10px;
+  background: rgba(8, 13, 34, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 14px 8px;
   border-radius: 999px;
+  overflow: hidden;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
@@ -391,9 +392,9 @@
 }
 
 .scene-step-btn.active {
-  color: #f37e4b;
-  background: rgba(243, 126, 75, 0.18);
-  box-shadow: 0 0 12px rgba(243, 126, 75, 0.25);
+  color: #ffb088;
+  background: rgba(243, 126, 75, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(243, 126, 75, 0.45);
 }
 
 .scene-step-bullet {
@@ -401,13 +402,12 @@
   height: 7px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.35);
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
 .scene-step-btn.active .scene-step-bullet {
   background: #f37e4b;
-  box-shadow: 0 0 8px #f37e4b;
-  transform: scale(1.3);
+  transform: scale(1.2);
 }
 
 .scene-nav-progress {
@@ -564,8 +564,10 @@
   .hero {
     height: auto !important;
     min-height: unset !important;
-    padding: 1.75rem 0 2.5rem !important;
-    align-items: flex-start !important;
+    max-height: none !important;
+    padding: 1.5rem 0 2rem !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
     background: #060a1a !important;
   }
 
@@ -635,14 +637,14 @@
   /* Dedicated compact 3D Story Visual Area below CTAs */
   .hero-visual {
     width: 100% !important;
-    height: 290px !important;
-    min-height: 290px !important;
-    max-height: 290px !important;
+    height: 300px !important;
+    min-height: 300px !important;
+    max-height: 300px !important;
     order: 2 !important;
     margin-top: 0.5rem !important;
-    border-radius: 16px !important;
-    background: rgba(13, 27, 62, 0.4) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 18px !important;
+    background: radial-gradient(circle at 50% 50%, rgba(16, 36, 82, 0.72), rgba(6, 10, 26, 0.92)) !important;
+    border: 1px solid rgba(56, 189, 248, 0.2) !important;
     overflow: hidden !important;
     position: relative !important;
   }
@@ -698,7 +700,24 @@
   }
 
   .hero-scene-nav {
-    display: none !important;
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    width: calc(100% - 2.5rem) !important;
+    margin: 0.85rem auto 0 !important;
+    gap: 4px !important;
+    padding: 6px 8px 8px !important;
+    border-radius: 16px !important;
+  }
+
+  .scene-step-btn {
+    padding: 5px 8px !important;
+    font-size: 0.68rem !important;
+    gap: 5px !important;
   }
 
   /* Protospark Banner: Ultra-compact, non-intrusive bottom strip */
