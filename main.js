@@ -400,9 +400,9 @@ if (typeof document !== 'undefined' && document.addEventListener) {
           const target = entry.target;
           const targetNum = parseInt(target.getAttribute('data-target'), 10);
           const suffix = target.getAttribute('data-suffix') || '';
-          let count = 0;
-          const duration = 550; // fast snappy ramp so numbers never linger mid-count
-          const increment = targetNum / (duration / 16); // ~60fps
+          let count = Math.floor(targetNum * 0.72);
+          const duration = 420; // snappy roll-in so numbers never linger low
+          const increment = (targetNum - count) / (duration / 16); // ~60fps
 
           const counter = setInterval(() => {
             count += increment;
