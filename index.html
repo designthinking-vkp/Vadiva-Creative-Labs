@@ -15,6 +15,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" href="/assets/logo.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/assets/css/animated-hero.css">
+  <link rel="stylesheet" href="/assets/css/home-elevated.css?v=20261223">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -328,6 +329,177 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+  <!-- Live Upcoming Workshops, Camps & Flagship Events -->
+  <section class="home-section home-section-alt" id="home-live-events">
+    <div class="container">
+      <div class="home-head">
+        <div>
+          <span class="home-kicker">Open for Registrations</span>
+          <h2 class="home-title">Upcoming Workshops, Camps &amp; Fests</h2>
+          <p class="home-sub">Hands-on STEM camps, international science workshops, and innovation festivals designed for school students across India.</p>
+        </div>
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <a href="/registration-status.html" class="btn btn-sm btn-secondary">Check Pass Status</a>
+          <a href="/events.html" class="btn btn-sm btn-primary">View All Events &rarr;</a>
+        </div>
+      </div>
+
+      <div class="home-events-grid" id="homeLiveEventsGrid">
+        <!-- Populated dynamically from /api/admin-api.php?action=public-events with static fallback -->
+        <article class="home-event-card">
+          <img class="home-event-poster" src="/assets/events/shipwreck-island-poster.jpg?v=20261209" alt="Shipwreck Island" loading="lazy">
+          <div class="home-event-body">
+            <span class="home-event-pill home-pill-open">Open • 26–27 Dec 2026</span>
+            <h3 class="home-event-title">Shipwreck Island</h3>
+            <div class="home-event-meta">Vadiva Santhome • Grades 5–11 • 10 AM – 2 PM</div>
+            <p class="home-event-desc">2 days to build your way home! Carpentry, Sewing, 3D Printing, Laser &amp; CNC, Robotics, STEM Lab, Art &amp; Mainland Expedition.</p>
+            <div class="home-event-foot">
+              <span class="home-event-fee">₹1,699</span>
+              <a href="/shipwreck-island-2026.html" class="btn btn-sm btn-primary">Apply Now &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="home-event-card">
+          <img class="home-event-poster" src="/assets/events/forensic-science-poster-1.jpg" alt="Forensic Science Workshop" loading="lazy">
+          <div class="home-event-body">
+            <span class="home-event-pill home-pill-open">Open • 4–8 Jan 2027</span>
+            <h3 class="home-event-title">Forensic Science Workshop</h3>
+            <div class="home-event-meta">Velammal Knowledge Park • Grades 9 &amp; 11</div>
+            <p class="home-event-desc">Every clue tells a story. International workshop led by a renowned US research scientist with students from the USA and a Pongal celebration.</p>
+            <div class="home-event-foot">
+              <span class="home-event-fee">₹3,000</span>
+              <a href="/forensic-science-2027.html" class="btn btn-sm btn-primary">Apply Now &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="home-event-card">
+          <img class="home-event-poster" src="/assets/techfest/Vadiva Tech&Design Fest.jpeg" alt="ILSA Bio Fest" loading="lazy">
+          <div class="home-event-body">
+            <span class="home-event-pill home-pill-open">Open • 30–31 Jan 2027</span>
+            <h3 class="home-event-title">ILSA Bio Fest</h3>
+            <div class="home-event-meta">TVIS, Ponneri • Grades 8, 9 &amp; 11</div>
+            <p class="home-event-desc">Workshops led by doctors, scientists and forensic experts, competitions, stage shows, MedTech &amp; anatomy VR experience rooms, and career fair.</p>
+            <div class="home-event-foot">
+              <span class="home-event-fee">₹1,000</span>
+              <a href="/ilsa-bio-fest-2027.html" class="btn btn-sm btn-primary">Apply Now &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Pillar Vadiva Ecosystem Bento -->
+  <section class="home-section home-section-dark" id="home-ecosystem">
+    <div class="container">
+      <div class="home-head">
+        <div>
+          <span class="home-kicker">End-to-End Innovation Stack</span>
+          <h2 class="home-title">Four Pillars Powering Every Vadiva Campus</h2>
+          <p class="home-sub">From physical makerspaces and mentor-led camps to digital student portfolios and national showcase arenas.</p>
+        </div>
+        <a href="/services.html" class="btn btn-sm btn-primary">Explore Frameworks &rarr;</a>
+      </div>
+
+      <div class="home-eco-grid">
+        <article class="home-eco-card">
+          <span class="home-eco-num">01 / CAMPUS LABS</span>
+          <h3>Turnkey Makerspaces &amp; Labs</h3>
+          <p>3D printing, laser &amp; CNC fabrication, robotics benches, and NEP-aligned design thinking curricula built directly into school timetables.</p>
+          <a href="/services.html" class="home-eco-link">See Lab Architecture &rarr;</a>
+        </article>
+
+        <article class="home-eco-card">
+          <span class="home-eco-num">02 / ACTIVITY CENTER</span>
+          <h3>Holiday Camps &amp; Weekend Builds</h3>
+          <p>High-energy engineering odysseys like Shipwreck Island, Forensic Science, and ILSA Bio Fest where students build real prototypes.</p>
+          <a href="/activity-center.html" class="home-eco-link">Explore Activity Center &rarr;</a>
+        </article>
+
+        <article class="home-eco-card">
+          <span class="home-eco-num">03 / SHOWCASES</span>
+          <h3>National &amp; Global Arenas</h3>
+          <p>Students defend physical inventions before industry juries at Tech &amp; Design Fest, ProtoSpark Malaysia, WRO, and Vivo Ignite.</p>
+          <a href="/gallery.html#flipbooksSection" class="home-eco-link">Read Malaysia Flipbooks &rarr;</a>
+        </article>
+
+        <article class="home-eco-card">
+          <span class="home-eco-num">04 / DIGITAL LMS</span>
+          <h3>Portfolio &amp; Credential Platform</h3>
+          <p>Every student project, workshop badge, and prototype milestone is documented digitally for measurable institutional impact.</p>
+          <a href="https://learn.vadivacreativelabs.com/login" class="home-eco-link">Launch Student Portal &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery & Interactive Flipbooks Preview -->
+  <section class="home-section" id="home-gallery-preview">
+    <div class="container">
+      <div class="home-head">
+        <div>
+          <span class="home-kicker">Vadiva in Action</span>
+          <h2 class="home-title">Moments, Prototypes &amp; Commemorative Flipbooks</h2>
+          <p class="home-sub">Explore highlights from our robotics arenas, international showcases in Malaysia, and hands-on student labs.</p>
+        </div>
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <a href="/gallery.html#flipbooksSection" class="btn btn-sm btn-secondary">Protospark Flipbooks</a>
+          <a href="/gallery.html" class="btn btn-sm btn-primary">Open Full Gallery &rarr;</a>
+        </div>
+      </div>
+
+      <div class="home-gallery-bento" id="homeGalleryPreviewGrid">
+        <a href="/gallery.html#flipbooksSection" class="home-media-tile">
+          <img src="/assets/flipbooks/cover-painted.jpg" alt="Protospark Malaysia Painted Edition" loading="lazy">
+          <div class="home-media-overlay">
+            <span>Interactive Flipbook</span>
+            <strong>Protospark Malaysia — Collector's Edition</strong>
+          </div>
+        </a>
+        <a href="/gallery.html" class="home-media-tile">
+          <img src="/assets/techfest/Vadiva Tech&Design Fest.jpeg" alt="Vadiva Tech & Design Fest" loading="lazy">
+          <div class="home-media-overlay">
+            <span>Tech Events</span>
+            <strong>Robotics Arena Live Matches</strong>
+          </div>
+        </a>
+        <a href="/gallery.html" class="home-media-tile">
+          <img src="/assets/protospark/Vadiva tech&design Fest 2.jpeg" alt="Protospark Pitch Arena" loading="lazy">
+          <div class="home-media-overlay">
+            <span>Competitions</span>
+            <strong>Protospark Pitch Arena Defense</strong>
+          </div>
+        </a>
+        <a href="/gallery.html" class="home-media-tile">
+          <img src="/assets/maayvanam/Drone.jpeg" alt="Camp Maayavanam Drone Lab" loading="lazy">
+          <div class="home-media-overlay">
+            <span>Student Activities</span>
+            <strong>Camp Maayavanam Aerial Telemetry</strong>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual-Track Conversion CTA -->
+  <section class="home-section home-section-alt" style="padding-block-start: 1rem;">
+    <div class="container">
+      <div class="home-cta-box">
+        <div>
+          <span class="home-kicker" style="color: #fde68a;">Ready to Build With Vadiva?</span>
+          <h2>Transform Your Campus or Enroll Your Young Innovator</h2>
+          <p>Partner with us to establish a full-scale innovation ecosystem at your school, or register your student for our upcoming camps and workshops.</p>
+        </div>
+        <div class="home-cta-actions">
+          <a href="/contact.html" class="btn btn-primary">Partner With Our Lab</a>
+          <a href="/events.html" class="btn btn-secondary" style="background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.35); color: #ffffff;">Explore Workshops</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer Section -->
   <footer class="site-footer">
     <div class="container">
@@ -387,6 +559,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <script src="/razorpay-checkout.js"></script>
   <script src="/assets/js/razorpay-checkout.js"></script>
   <script src="/main.js"></script>
+  <script>
+    (async function () {
+      const grid = document.getElementById('homeLiveEventsGrid');
+      if (!grid) return;
+      try {
+        const res = await fetch('/api/admin-api.php?action=public-events');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.success || !Array.isArray(data.events) || !data.events.length) return;
+
+        const openEvents = data.events.filter(ev => (ev.status || 'open') === 'open');
+        const list = (openEvents.length ? openEvents : data.events).slice(0, 4);
+        const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+        grid.innerHTML = list.map(ev => {
+          const isOpen = (ev.status || 'open') === 'open';
+          const fee = Number(ev.feeINR || 0);
+          const feeStr = fee > 0 ? '₹' + fee.toLocaleString('en-IN') : 'Free';
+          const poster = ev.poster && ev.poster !== '/assets/logo.png'
+            ? ev.poster
+            : '/assets/techfest/Vadiva Tech&Design Fest.jpeg';
+          const url = ev.url || ('/event.html?slug=' + encodeURIComponent(ev.slug || ev.id));
+
+          return `
+            <article class="home-event-card">
+              <img class="home-event-poster" src="${esc(poster)}" alt="${esc(ev.title)}" loading="lazy">
+              <div class="home-event-body">
+                <span class="home-event-pill ${isOpen ? 'home-pill-open' : 'home-pill-closed'}">
+                  ${isOpen ? 'Open' : 'Slots Full'} • ${esc(ev.date)}
+                </span>
+                <h3 class="home-event-title">${esc(ev.title)}</h3>
+                <div class="home-event-meta">${esc(ev.venue)} • ${esc(ev.ageGroup)}</div>
+                <p class="home-event-desc">${esc(ev.description || ev.tagline)}</p>
+                <div class="home-event-foot">
+                  <span class="home-event-fee">${esc(feeStr)}</span>
+                  <a href="${esc(url)}" class="btn btn-sm btn-primary">${isOpen ? 'Apply Now →' : 'View Details →'}</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
 
