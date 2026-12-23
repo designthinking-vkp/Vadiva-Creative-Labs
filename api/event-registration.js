@@ -175,14 +175,22 @@ module.exports = async (req, res) => {
       return res.status(400).json({ success: false, error: 'Invalid event specified.' });
     }
     if (eventInfo.id === 'shipwreck-island-2026') {
-      const allowedLocations = [
-        'The Velammal International School - Ponneri',
-        'Vadiva Creative Labs - Santhome, Chennai'
-      ];
-      if (!location || !allowedLocations.includes(location)) {
+      if (!location) {
         return res.status(400).json({
           success: false,
-          error: 'Please select a valid Workshop Location (TVIS Ponneri or Vadiva Santhome).'
+          error: 'Please select Vadiva Creative Labs - Santhome, Chennai (Ponneri slots are full).'
+        });
+      }
+      if (location.toLowerCase().includes('ponneri')) {
+        return res.status(403).json({
+          success: false,
+          error: 'Registration for The Velammal International School - Ponneri is closed (Slots full). Slots are now only available for Vadiva Creative Labs - Santhome, Chennai.'
+        });
+      }
+      if (location !== 'Vadiva Creative Labs - Santhome, Chennai') {
+        return res.status(400).json({
+          success: false,
+          error: 'Please select a valid available Workshop Location (Vadiva Creative Labs - Santhome, Chennai).'
         });
       }
     }
