@@ -200,6 +200,12 @@ module.exports = async (req, res) => {
         error: 'Registration for ProtoSpark Forge is closed (Slots full). Thank you for your interest!'
       });
     }
+    if (eventInfo.id === 'forensic-science-2027') {
+      return res.status(403).json({
+        success: false,
+        error: 'Registration for Forensic Science Workshop is closed (Slots full). Thank you for your interest!'
+      });
+    }
     if (eventInfo.id === 'kids-maker-fair-2026') {
       return res.status(403).json({
         success: false,

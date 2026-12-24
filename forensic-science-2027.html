@@ -291,12 +291,12 @@
                     </div>
                   </div>
 
-                  <div class="bg-primary-container text-on-primary rounded-xl p-3 flex items-center justify-between shadow-sm">
+                  <div class="bg-error-container text-on-error-container rounded-xl p-3 flex items-center justify-between shadow-sm">
                     <div>
-                      <span class="font-label-sm text-[10px] text-on-primary/90 block uppercase font-bold">Workshop Fee</span>
-                      <span class="font-headline-sm text-headline-sm font-extrabold leading-none">₹3,000</span>
+                      <span class="font-label-sm text-[10px] block uppercase font-bold opacity-90">Registration</span>
+                      <span class="font-headline-sm text-headline-sm font-extrabold leading-none">Slots Full</span>
                     </div>
-                    <span class="px-2 py-0.5 bg-white/90 text-primary rounded-full text-[10px] font-bold">Limited Seats</span>
+                    <span class="px-2 py-0.5 bg-white text-error rounded-full text-[10px] font-bold">Closed</span>
                   </div>
                 </div>
               </div>
@@ -412,90 +412,63 @@
 
         </div>
 
-        <!-- RIGHT COLUMN (5 COLS / 4 COLS ON XL, STICKY): REGISTRATION FORM -->
+        <!-- RIGHT COLUMN (5 COLS / 4 COLS ON XL, STICKY): REGISTRATION CLOSED (SLOTS FULL) -->
         <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20" id="register-section">
-          <div class="bg-surface-container-lowest rounded-3xl p-6 sm:p-7 shadow-[0_16px_48px_rgba(0,28,59,0.12)] border-2 border-secondary-fixed">
+          <div class="bg-surface-container-lowest rounded-3xl p-6 sm:p-7 shadow-[0_16px_48px_rgba(0,28,59,0.12)] border-2 border-error-container">
             <div class="flex items-center justify-between pb-4 mb-5 border-b border-surface-container">
               <div>
-                <span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">4–8 Jan 2027 • Grades 9 &amp; 11</span>
-                <h2 class="font-headline-md text-headline-md text-on-surface font-bold mt-0.5">Are You Ready to Solve the Case?</h2>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-[11px] uppercase font-bold tracking-wider">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">block</span>
+                  Registration Closed
+                </span>
+                <h2 class="font-headline-md text-headline-md text-on-surface font-bold mt-1.5">Slots Are Full</h2>
               </div>
-              <div class="w-12 h-12 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-sm">
-                <span class="material-symbols-outlined text-[24px]">biotech</span>
+              <div class="w-12 h-12 rounded-2xl bg-error-container text-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]">event_busy</span>
               </div>
             </div>
 
-            <form class="space-y-3.5" id="forensicRegistrationForm">
-              <div class="field-group">
-                <label class="font-label-md text-label-md text-on-surface block mb-1" for="studentName">Student Name <span class="text-primary" aria-hidden="true">*</span></label>
-                <input class="w-full h-11 px-3.5 rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all placeholder:text-on-surface-variant/50" name="studentName" id="studentName" placeholder="e.g. Aarav Sharma" autocomplete="name" required type="text" data-error="studentName-error" aria-invalid="false">
-                <span id="studentName-error" class="field-error-msg">Please enter the student's full name.</span>
+            <div class="space-y-4">
+              <div class="rounded-2xl bg-error-container/45 border border-error/25 p-4">
+                <p class="font-label-md text-label-md text-on-error-container font-bold">
+                  Forensic Science Workshop 2027 is now full
+                </p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-relaxed">
+                  All seats for the <strong>4–8 January 2027</strong> international workshop at <strong>Velammal Knowledge Park, Chennai</strong> have been filled. New registrations are closed.
+                </p>
               </div>
 
-              <div class="field-group">
-                <label class="font-label-md text-label-md text-on-surface block mb-1" for="parentName">Parent / Guardian Name <span class="text-primary" aria-hidden="true">*</span></label>
-                <input class="w-full h-11 px-3.5 rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all placeholder:text-on-surface-variant/50" name="parentName" id="parentName" placeholder="e.g. Priya Sharma" autocomplete="name" required type="text" data-error="parentName-error" aria-invalid="false">
-                <span id="parentName-error" class="field-error-msg">Please enter the parent or guardian's name.</span>
-              </div>
-
-              <div class="field-group">
-                <label class="font-label-md text-label-md text-on-surface block mb-1" for="schoolName">School Name <span class="text-primary" aria-hidden="true">*</span></label>
-                <input class="w-full h-11 px-3.5 rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all placeholder:text-on-surface-variant/50" name="schoolName" id="schoolName" placeholder="e.g. Velammal Bodhi Campus" required type="text" data-error="schoolName-error" aria-invalid="false">
-                <span id="schoolName-error" class="field-error-msg">Please enter your school name.</span>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="field-group">
-                  <label class="font-label-md text-label-md text-on-surface block mb-1" for="contactNumber">Contact Number <span class="text-primary" aria-hidden="true">*</span></label>
-                  <div class="relative flex items-center">
-                    <span class="absolute left-3.5 font-label-md text-label-md text-on-surface-variant font-medium">+91</span>
-                    <input class="w-full h-11 pl-12 pr-3.5 rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all placeholder:text-on-surface-variant/50" name="contactNumber" id="contactNumber" placeholder="72009 81134" autocomplete="tel" inputmode="tel" required type="tel" data-error="contactNumber-error" aria-invalid="false">
-                  </div>
-                  <span id="contactNumber-error" class="field-error-msg">Please enter a valid contact number.</span>
-                </div>
-
-                <div class="field-group">
-                  <label class="font-label-md text-label-md text-on-surface block mb-1" for="city">City <span class="text-primary" aria-hidden="true">*</span></label>
-                  <input class="w-full h-11 px-3.5 rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all placeholder:text-on-surface-variant/50" name="city" id="city" placeholder="e.g. Chennai" autocomplete="address-level2" required type="text" data-error="city-error" aria-invalid="false">
-                  <span id="city-error" class="field-error-msg">Please enter your city.</span>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label class="font-label-md text-label-md text-on-surface block mb-1" for="email">Email ID <span class="text-primary" aria-hidden="true">*</span></label>
-                <input class="w-full h-11 px-3.5 rounded-xl bg-surface-container text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all placeholder:text-on-surface-variant/50" name="email" id="email" placeholder="parent@example.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required type="email" data-error="email-error" aria-invalid="false">
-                <span id="email-error" class="field-error-msg">Please enter a valid email address.</span>
-              </div>
-
-              <!-- Price Breakdown -->
               <div class="p-4 rounded-2xl bg-surface-container flex flex-col gap-1.5">
                 <div class="flex items-center justify-between text-on-surface font-label-sm text-label-sm">
-                  <span>3-Day Forensic Labs (Fingerprints, Ink &amp; DNA)</span>
-                  <span class="font-semibold">Included</span>
+                  <span>Workshop Fee</span>
+                  <span class="font-bold">₹3,000</span>
                 </div>
                 <div class="flex items-center justify-between text-on-surface font-label-sm text-label-sm">
-                  <span>USA Scientist Mentorship &amp; Pongal Celebration</span>
-                  <span class="font-semibold">Included</span>
-                </div>
-                <div class="h-px bg-on-surface-variant/15 my-0.5"></div>
-                <div class="flex items-center justify-between">
-                  <div>
-                    <span class="font-label-md text-label-md font-bold text-on-surface block">Workshop Fee</span>
-                    <span class="text-[11px] text-on-surface-variant font-body-sm">Per student &bull; Limited seats</span>
-                  </div>
-                  <span class="font-headline-sm text-headline-sm text-primary font-bold">₹3,000</span>
+                  <span>Seat Availability</span>
+                  <span class="text-error font-bold uppercase">Slots Full</span>
                 </div>
               </div>
 
-              <button class="w-full h-14 rounded-2xl bg-primary-container text-on-primary font-headline-sm text-headline-sm shadow-md flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer" type="submit">
-                <span>Pay ₹3,000 &amp; Register</span>
-                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+              <button type="button" disabled aria-disabled="true" class="w-full h-14 rounded-2xl bg-surface-container-high text-on-surface-variant font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-2 cursor-not-allowed opacity-80">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">block</span>
+                <span>Slots Full — Registration Closed</span>
               </button>
 
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <a href="tel:7200981134" class="h-11 px-4 rounded-xl bg-secondary text-on-secondary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 transition-opacity">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  <span>Call 72009 81134</span>
+                </a>
+                <a href="/registration-status.html" class="h-11 px-4 rounded-xl bg-surface-container text-secondary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 hover:bg-surface-container-high transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+                  <span>Check Existing Pass</span>
+                </a>
+              </div>
+
               <p class="font-label-sm text-label-sm text-center text-on-surface-variant">
-                Instant Digital Event Card &amp; QR Pass generated right after Razorpay payment.
+                Already registered? Use <strong>Check Existing Pass</strong> to verify or download your Digital Event Card.
               </p>
-            </form>
+            </div>
           </div>
         </div>
 
@@ -506,19 +479,18 @@
     <div class="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-xl px-4 py-3 pb-safe shadow-[0_-4px_24px_rgba(0,28,59,0.08)] lg:hidden">
       <div class="max-w-md mx-auto flex items-center justify-between gap-3">
         <div>
-          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Workshop Fee</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Status</span>
           <div class="flex items-baseline gap-1">
-            <span class="font-headline-md text-headline-md text-primary font-bold">₹3,000</span>
-            <span class="font-body-sm text-[11px] text-on-surface-variant">/ student</span>
+            <span class="font-headline-md text-headline-md text-error font-bold">Slots Full</span>
           </div>
         </div>
         <div class="flex items-center gap-2">
           <a aria-label="Direct Phone Support" class="w-12 h-12 rounded-xl bg-surface-container text-secondary flex items-center justify-center shrink-0 active:scale-95 transition-transform" href="tel:7200981134">
             <span class="material-symbols-outlined text-[22px]">phone_in_talk</span>
           </a>
-          <button type="button" class="h-12 px-5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center gap-1.5 shadow-md active:scale-95 transition-transform" onclick="document.getElementById('register-section').scrollIntoView({behavior: 'smooth'})">
-            <span>Register Now</span>
-            <span class="material-symbols-outlined text-[18px]">bolt</span>
+          <button type="button" disabled aria-disabled="true" class="h-12 px-5 rounded-xl bg-surface-container-high text-on-surface-variant font-label-lg text-label-lg font-bold flex items-center gap-1.5 cursor-not-allowed opacity-80">
+            <span class="material-symbols-outlined text-[18px]">block</span>
+            <span>Registration Closed</span>
           </button>
         </div>
       </div>

@@ -220,6 +220,13 @@ if ($action === 'create-order') {
             'error' => 'Registration for ProtoSpark Forge is closed (Slots full). Thank you for your interest!'
         ));
         exit;
+    } elseif ($eventInfo['id'] === 'forensic-science-2027') {
+        http_response_code(403);
+        echo json_encode(array(
+            'success' => false,
+            'error' => 'Registration for Forensic Science Workshop is closed (Slots full). Thank you for your interest!'
+        ));
+        exit;
     } elseif ($eventInfo['id'] === 'kids-maker-fair-2026') {
         http_response_code(403);
         echo json_encode(array(
