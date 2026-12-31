@@ -113,6 +113,7 @@
 
       const parentNameInput = form.querySelector('[name="parentName"]');
       const studentNameInput = form.querySelector('[name="studentName"]');
+      const studentClassInput = form.querySelector('[name="studentClass"]');
       const schoolNameInput = form.querySelector('[name="schoolName"]');
       const contactInput = form.querySelector('[name="contactNumber"], [name="parentPhone"]');
       const emailInput = form.querySelector('[name="email"]');
@@ -125,7 +126,7 @@
       const submitBtn = form.querySelector('button[type="submit"]');
 
       // Clear previous error states
-      [parentNameInput, studentNameInput, schoolNameInput, contactInput, emailInput, cityInput].forEach(inp => {
+      [parentNameInput, studentNameInput, studentClassInput, schoolNameInput, contactInput, emailInput, cityInput].forEach(inp => {
         if (inp) inp.classList.remove('input-error');
       });
       if (locationFieldset) locationFieldset.classList.remove('has-error-fallback');
@@ -133,6 +134,7 @@
 
       const parentName = (parentNameInput ? parentNameInput.value : '').trim();
       const studentName = (studentNameInput ? studentNameInput.value : '').trim();
+      const studentClass = (studentClassInput ? studentClassInput.value : '').trim();
       const schoolName = (schoolNameInput ? schoolNameInput.value : '').trim();
       const contactNumber = (contactInput ? contactInput.value : '').trim();
       const email = (emailInput ? emailInput.value : '').trim();
@@ -171,6 +173,11 @@
           studentNameInput.classList.add('input-error');
           if (!firstInvalidEl) firstInvalidEl = studentNameInput;
         }
+      }
+      if (studentClassInput && !studentClass) {
+        errors.push('Please select a Class.');
+        studentClassInput.classList.add('input-error');
+        if (!firstInvalidEl) firstInvalidEl = studentClassInput;
       }
       if (!schoolName) {
         errors.push('School Name is required.');
@@ -224,6 +231,7 @@
           action: 'create-order',
           parentName,
           studentName,
+          studentClass,
           schoolName,
           contactNumber,
           email,
@@ -306,6 +314,7 @@
             participantUID: orderRes.participantUID,
             parentName: parentName,
             studentName: studentName,
+            studentClass: studentClass,
             schoolName: schoolName,
             contactNumber: contactNumber,
             city: city,
@@ -327,6 +336,7 @@
                 participantUID: orderRes.participantUID,
                 eventName: orderRes.event.title,
                 studentName,
+                studentClass,
                 parentName,
                 schoolName,
                 email,
@@ -383,6 +393,7 @@
                 eventName: orderRes.event.title,
                 eventSlug: eventSlug,
                 studentName: studentName,
+                studentClass: studentClass,
                 parentName: parentName,
                 schoolName: schoolName,
                 email: email,
@@ -509,6 +520,7 @@
                   </div>
 
                   <div class="event-card-name">${record.studentName}</div>
+                  ${record.studentClass ? `<div class="event-card-meta-line"><strong>Class:</strong> ${record.studentClass}</div>` : ''}
                   <div class="event-card-meta-line"><strong>Parent:</strong> ${record.parentName}</div>
                   <div class="event-card-meta-line"><strong>School:</strong> ${record.schoolName}</div>
                   <div class="event-card-meta-line"><strong>City:</strong> ${record.city}</div>

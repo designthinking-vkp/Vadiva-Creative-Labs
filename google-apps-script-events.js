@@ -52,7 +52,7 @@ var TAB_CONFIG = {
     name: "ILSA Bio Fest",
     fee: 1000,
     prefix: "ILSA27",
-    columns: ["Parent Name", "Student Name", "School Name", "Email ID", "City", "Participant UID", "Registration Status", "Payment Status", "Registration Date"]
+    columns: ["Parent Name", "Student Name", "School Name", "Email ID", "City", "Participant UID", "Registration Status", "Payment Status", "Registration Date", "Class"]
   },
   payments: {
     name: "Payments",
@@ -275,6 +275,7 @@ function registerParticipant(payload) {
 
   var parentName = (payload.parentName || "").trim();
   var studentName = (payload.studentName || "").trim();
+  var studentClass = (payload.studentClass || payload.class || "").trim();
   var schoolName = (payload.schoolName || "").trim();
   var email = (payload.email || payload.emailId || "").trim();
   var city = (payload.city || "").trim();
@@ -300,10 +301,12 @@ function registerParticipant(payload) {
     }
   }
 
-  // Row columns: Parent Name, Student Name, School Name, Email ID, City, Participant UID, Registration Status, Payment Status, Registration Date [, Workshop Location]
+  // Row columns: Parent Name, Student Name, School Name, Email ID, City, Participant UID, Registration Status, Payment Status, Registration Date [, Workshop Location | Class]
   var newRow = [parentName, studentName, schoolName, email, city, uid, regStatus, paymentStatus, dateStr];
   if (evt.name === TAB_CONFIG.shipwreckIsland.name) {
     newRow.push(location || "Vadiva Creative Labs - Santhome, Chennai");
+  } else if (evt.name === TAB_CONFIG.ilsaBioFest.name) {
+    newRow.push(studentClass);
   }
   sheet.appendRow(newRow);
 
@@ -326,6 +329,7 @@ function registerParticipant(payload) {
     amount: evt.fee,
     currency: "INR",
     studentName: studentName,
+    studentClass: studentClass,
     parentName: parentName,
     schoolName: schoolName,
     city: city,
@@ -366,6 +370,7 @@ function confirmPayment(payload) {
           eventName: tName,
           parentName: data[r][0],
           studentName: data[r][1],
+          studentClass: (tName === TAB_CONFIG.ilsaBioFest.name && data[r].length > 9) ? data[r][9] : "",
           schoolName: data[r][2],
           email: data[r][3],
           city: data[r][4],
@@ -437,7 +442,8 @@ function getRegistrationStatus(query) {
       var rowStudent = String(data[r][1] || "").trim().toLowerCase();
       
       if (rowUid === q || rowEmail === q || (q.length > 4 && rowStudent.indexOf(q) !== -1)) {
-        var rowLocation = (data[r].length > 9 && data[r][9]) ? String(data[r][9]).trim() : "";
+        var rowLocation = (item.config.name === TAB_CONFIG.shipwreckIsland.name && data[r].length > 9 && data[r][9]) ? String(data[r][9]).trim() : "";
+        var rowClass = (item.config.name === TAB_CONFIG.ilsaBioFest.name && data[r].length > 9 && data[r][9]) ? String(data[r][9]).trim() : "";
         var resolvedVenue = rowLocation || item.venue;
         var resolvedTime = (rowLocation && rowLocation.toLowerCase().indexOf("santhome") !== -1)
           ? "Day Workshop (Not a Stay-in Camp)"
@@ -446,6 +452,7 @@ function getRegistrationStatus(query) {
           eventName: item.config.name,
           parentName: data[r][0],
           studentName: data[r][1],
+          studentClass: rowClass,
           schoolName: data[r][2],
           email: data[r][3],
           city: data[r][4],

@@ -160,6 +160,7 @@ module.exports = async (req, res) => {
   if (action === 'create-order') {
     const parentName = (body.parentName || '').trim();
     const studentName = (body.studentName || '').trim();
+    const studentClass = (body.studentClass || body.class || '').trim();
     const schoolName = (body.schoolName || '').trim();
     const email = (body.email || body.emailId || '').trim();
     const city = (body.city || '').trim();
@@ -173,6 +174,9 @@ module.exports = async (req, res) => {
     const eventInfo = getEventInfo(eventSlug);
     if (!eventInfo) {
       return res.status(400).json({ success: false, error: 'Invalid event specified.' });
+    }
+    if (eventInfo.id === 'ilsa-bio-fest-2027' && !studentClass) {
+      return res.status(400).json({ success: false, error: 'Class is required.' });
     }
     if (eventInfo.id === 'shipwreck-island-2026') {
       if (!location) {
@@ -240,6 +244,7 @@ module.exports = async (req, res) => {
         participantUID,
         eventName: eventInfo.title,
         studentName,
+        studentClass,
         parentName,
         schoolName,
         city,
@@ -275,6 +280,7 @@ module.exports = async (req, res) => {
               eventSlug: eventInfo.id,
               parentName,
               studentName,
+              studentClass,
               schoolName,
               email,
               city,
@@ -310,7 +316,7 @@ module.exports = async (req, res) => {
               currency: 'INR',
               participantUID,
               event: eventResponse,
-              participant: { parentName, studentName, schoolName, email, city, location }
+              participant: { parentName, studentName, studentClass, schoolName, email, city, location }
             });
           } else {
             return res.status(apiRes.statusCode || 500).json({ success: false, error: json });

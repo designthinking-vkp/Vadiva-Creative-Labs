@@ -97,6 +97,8 @@ function syncToGoogleSheets($payload) {
                     );
                     if ($evt['id'] === 'shipwreck-island-2026') {
                         $row[] = $payload['location'] ?? 'Vadiva Creative Labs - Santhome, Chennai';
+                    } elseif ($evt['id'] === 'ilsa-bio-fest-2027') {
+                        $row[] = $payload['studentClass'] ?? '';
                     }
                     $client->appendRow(EVENT_SPREADSHEET_ID, $evt['tabName'], $row);
 
@@ -181,9 +183,10 @@ if ($action === 'create-order') {
     $input = !empty($jsonInput) ? $jsonInput : $_POST;
 
     // Strict field extraction and sanitization
-    $parentName  = trim(strip_tags($input['parentName'] ?? ''));
-    $studentName = trim(strip_tags($input['studentName'] ?? ''));
-    $schoolName  = trim(strip_tags($input['schoolName'] ?? ''));
+    $parentName   = trim(strip_tags($input['parentName'] ?? ''));
+    $studentName  = trim(strip_tags($input['studentName'] ?? ''));
+    $studentClass = trim(strip_tags($input['studentClass'] ?? $input['class'] ?? ''));
+    $schoolName   = trim(strip_tags($input['schoolName'] ?? ''));
     $email       = trim(filter_var($input['email'] ?? $input['emailId'] ?? '', FILTER_SANITIZE_EMAIL));
     $city        = trim(strip_tags($input['city'] ?? ''));
     $location    = trim(strip_tags($input['location'] ?? $input['workshopLocation'] ?? ''));
@@ -200,6 +203,8 @@ if ($action === 'create-order') {
     $eventInfo = getEventInfo($eventSlug);
     if (!$eventInfo) {
         $errors[] = 'Invalid or unrecognized event.';
+    } elseif ($eventInfo['id'] === 'ilsa-bio-fest-2027' && empty($studentClass)) {
+        $errors[] = 'Class is required.';
     } elseif ($eventInfo['id'] === 'shipwreck-island-2026') {
         if (empty($location)) {
             $errors[] = 'Please select Vadiva Creative Labs - Santhome, Chennai (Ponneri slots are full).';
@@ -288,6 +293,7 @@ if ($action === 'create-order') {
             'tabName' => $eventInfo['tabName'] ?? $eventInfo['title'],
             'parentName' => $parentName,
             'studentName' => $studentName,
+            'studentClass' => $studentClass,
             'schoolName' => $schoolName,
             'email' => $email,
             'city' => $city,
@@ -332,6 +338,7 @@ if ($action === 'create-order') {
             'participantUID' => $participantUID,
             'eventName' => $eventInfo['title'],
             'studentName' => $studentName,
+            'studentClass' => $studentClass,
             'parentName' => $parentName,
             'schoolName' => $schoolName,
             'city' => $city,
@@ -358,6 +365,7 @@ if ($action === 'create-order') {
             'eventSlug' => $eventInfo['id'],
             'parentName' => $parentName,
             'studentName' => $studentName,
+            'studentClass' => $studentClass,
             'schoolName' => $schoolName,
             'email' => $email,
             'city' => $city,
@@ -395,6 +403,7 @@ if ($action === 'create-order') {
             'participant' => array(
                 'parentName' => $parentName,
                 'studentName' => $studentName,
+                'studentClass' => $studentClass,
                 'schoolName' => $schoolName,
                 'email' => $email,
                 'city' => $city,
@@ -460,6 +469,7 @@ if ($action === 'verify-payment') {
             'participantUID' => $uid,
             'eventName' => $evtInfo ? $evtInfo['title'] : ($input['eventName'] ?? 'Vadiva Event'),
             'studentName' => $input['studentName'] ?? '',
+            'studentClass' => $input['studentClass'] ?? '',
             'parentName' => $input['parentName'] ?? '',
             'schoolName' => $input['schoolName'] ?? '',
             'email' => $input['email'] ?? '',
