@@ -84,21 +84,34 @@ function syncToGoogleSheets($payload) {
             if ($client->isConfigured()) {
                 $evt = getEventInfo($payload['eventName'] ?? $payload['event'] ?? '');
                 if ($evt) {
-                    $row = array(
-                        $payload['parentName'] ?? '',
-                        $payload['studentName'] ?? '',
-                        $payload['schoolName'] ?? '',
-                        $payload['email'] ?? $payload['emailId'] ?? '',
-                        $payload['city'] ?? '',
-                        $payload['participantUID'] ?? '',
-                        $payload['registrationStatus'] ?? 'Confirmed',
-                        $payload['paymentStatus'] ?? 'Paid',
-                        date('Y-m-d H:i:s')
-                    );
-                    if ($evt['id'] === 'shipwreck-island-2026') {
-                        $row[] = $payload['location'] ?? 'Vadiva Creative Labs - Santhome, Chennai';
-                    } elseif ($evt['id'] === 'ilsa-bio-fest-2027') {
-                        $row[] = $payload['studentClass'] ?? '';
+                    if ($evt['id'] === 'ilsa-bio-fest-2027') {
+                        $row = array(
+                            $payload['parentName'] ?? '',
+                            $payload['studentName'] ?? '',
+                            $payload['schoolName'] ?? '',
+                            $payload['studentClass'] ?? '',
+                            $payload['email'] ?? $payload['emailId'] ?? '',
+                            $payload['city'] ?? '',
+                            $payload['participantUID'] ?? '',
+                            $payload['registrationStatus'] ?? 'Confirmed',
+                            $payload['paymentStatus'] ?? 'Paid',
+                            date('Y-m-d H:i:s')
+                        );
+                    } else {
+                        $row = array(
+                            $payload['parentName'] ?? '',
+                            $payload['studentName'] ?? '',
+                            $payload['schoolName'] ?? '',
+                            $payload['email'] ?? $payload['emailId'] ?? '',
+                            $payload['city'] ?? '',
+                            $payload['participantUID'] ?? '',
+                            $payload['registrationStatus'] ?? 'Confirmed',
+                            $payload['paymentStatus'] ?? 'Paid',
+                            date('Y-m-d H:i:s')
+                        );
+                        if ($evt['id'] === 'shipwreck-island-2026') {
+                            $row[] = $payload['location'] ?? 'Vadiva Creative Labs - Santhome, Chennai';
+                        }
                     }
                     $client->appendRow(EVENT_SPREADSHEET_ID, $evt['tabName'], $row);
 

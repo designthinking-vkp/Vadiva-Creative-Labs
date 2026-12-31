@@ -52,7 +52,7 @@ var TAB_CONFIG = {
     name: "ILSA Bio Fest",
     fee: 1000,
     prefix: "ILSA27",
-    columns: ["Parent Name", "Student Name", "School Name", "Email ID", "City", "Participant UID", "Registration Status", "Payment Status", "Registration Date", "Class"]
+    columns: ["Parent Name", "Student Name", "School Name", "Class", "Email ID", "City", "Participant UID", "Registration Status", "Payment Status", "Registration Date"]
   },
   payments: {
     name: "Payments",
@@ -92,6 +92,22 @@ function setupSpreadsheet() {
     var lastCol = sheet.getLastColumn();
     var cols = tab.columns;
     
+    // Migrate ILSA Bio Fest: move Class column right after School Name (Col D) if still in old layout
+    if (tab.name === TAB_CONFIG.ilsaBioFest.name && lastRow > 0) {
+      var d1Val = String(sheet.getRange(1, 4).getValue() || "").trim();
+      if (d1Val === "Email ID") {
+        var oldClassVals = (lastRow > 1 && lastCol >= 10) ? sheet.getRange(2, 10, lastRow - 1, 1).getValues() : null;
+        sheet.insertColumnAfter(3);
+        if (oldClassVals) {
+          sheet.getRange(2, 4, lastRow - 1, 1).setValues(oldClassVals);
+        }
+        if (sheet.getLastColumn() >= 11) {
+          sheet.deleteColumn(11);
+        }
+        lastCol = sheet.getLastColumn();
+      }
+    }
+
     if (lastRow === 0) {
       sheet.appendRow(cols);
     } else {
@@ -167,7 +183,7 @@ function applyStatusConditionalFormatting(ss) {
     var sheet = ss.getSheetByName(tName);
     if (!sheet) return;
     
-    var statusCol = (tName === TAB_CONFIG.payments.name) ? 10 : 8; // Column J or Column H
+    var statusCol = (tName === TAB_CONFIG.payments.name) ? 10 : (tName === TAB_CONFIG.ilsaBioFest.name ? 9 : 8); // Column J, I, or H
     var range = sheet.getRange(2, statusCol, 999, 1);
     
     var rules = [];
@@ -283,30 +299,38 @@ function registerParticipant(payload) {
   var regStatus = payload.registrationStatus || "Pending";
   var paymentStatus = payload.paymentStatus || "Pending";
 
+  var isBioFest = (evt.name === TAB_CONFIG.ilsaBioFest.name);
+  var uidIdx = isBioFest ? 6 : 5;
+
   // Check duplicate UID
   var data = sheet.getDataRange().getValues();
   for (var r = 1; r < data.length; r++) {
-    if (data[r][5] === uid) {
+    if (data[r][uidIdx] === uid) {
       // Return existing
       return {
         success: true,
         participantUID: uid,
         eventName: evt.name,
         studentName: studentName,
-        location: data[r].length > 9 ? data[r][9] : location,
-        paymentStatus: data[r][7],
-        registrationStatus: data[r][6],
+        studentClass: isBioFest ? data[r][3] : "",
+        location: (!isBioFest && data[r].length > 9) ? data[r][9] : location,
+        paymentStatus: data[r][isBioFest ? 8 : 7],
+        registrationStatus: data[r][isBioFest ? 7 : 6],
         isExisting: true
       };
     }
   }
 
-  // Row columns: Parent Name, Student Name, School Name, Email ID, City, Participant UID, Registration Status, Payment Status, Registration Date [, Workshop Location | Class]
-  var newRow = [parentName, studentName, schoolName, email, city, uid, regStatus, paymentStatus, dateStr];
-  if (evt.name === TAB_CONFIG.shipwreckIsland.name) {
-    newRow.push(location || "Vadiva Creative Labs - Santhome, Chennai");
-  } else if (evt.name === TAB_CONFIG.ilsaBioFest.name) {
-    newRow.push(studentClass);
+  var newRow;
+  if (isBioFest) {
+    // ILSA Bio Fest columns: Parent Name, Student Name, School Name, Class, Email ID, City, Participant UID, Registration Status, Payment Status, Registration Date
+    newRow = [parentName, studentName, schoolName, studentClass, email, city, uid, regStatus, paymentStatus, dateStr];
+  } else {
+    // Standard columns: Parent Name, Student Name, School Name, Email ID, City, Participant UID, Registration Status, Payment Status, Registration Date [, Workshop Location]
+    newRow = [parentName, studentName, schoolName, email, city, uid, regStatus, paymentStatus, dateStr];
+    if (evt.name === TAB_CONFIG.shipwreckIsland.name) {
+      newRow.push(location || "Vadiva Creative Labs - Santhome, Chennai");
+    }
   }
   sheet.appendRow(newRow);
 
@@ -360,24 +384,28 @@ function confirmPayment(payload) {
   eventTabs.forEach(function(tName) {
     var sheet = ss.getSheetByName(tName);
     if (!sheet) return;
+    var isBioFest = (tName === TAB_CONFIG.ilsaBioFest.name);
+    var uidIdx = isBioFest ? 6 : 5;
+    var regCol = isBioFest ? 8 : 7;
+    var payCol = isBioFest ? 9 : 8;
     var data = sheet.getDataRange().getValues();
     for (var r = 1; r < data.length; r++) {
-      if (String(data[r][5]).trim() === uid) {
-        // Update Registration Status (Col G = 7) and Payment Status (Col H = 8)
-        sheet.getRange(r + 1, 7).setValue(regStatus);
-        sheet.getRange(r + 1, 8).setValue(paymentStatus);
+      if (String(data[r][uidIdx]).trim() === uid) {
+        // Update Registration Status and Payment Status
+        sheet.getRange(r + 1, regCol).setValue(regStatus);
+        sheet.getRange(r + 1, payCol).setValue(paymentStatus);
         foundRecord = {
           eventName: tName,
           parentName: data[r][0],
           studentName: data[r][1],
-          studentClass: (tName === TAB_CONFIG.ilsaBioFest.name && data[r].length > 9) ? data[r][9] : "",
+          studentClass: isBioFest ? data[r][3] : "",
           schoolName: data[r][2],
-          email: data[r][3],
-          city: data[r][4],
+          email: data[r][isBioFest ? 4 : 3],
+          city: data[r][isBioFest ? 5 : 4],
           participantUID: uid,
           registrationStatus: regStatus,
           paymentStatus: paymentStatus,
-          date: data[r][8]
+          date: data[r][isBioFest ? 9 : 8]
         };
         break;
       }
@@ -435,15 +463,16 @@ function getRegistrationStatus(query) {
   eventTabs.forEach(function(item) {
     var sheet = ss.getSheetByName(item.config.name);
     if (!sheet) return;
+    var isBioFest = (item.config.name === TAB_CONFIG.ilsaBioFest.name);
     var data = sheet.getDataRange().getValues();
     for (var r = 1; r < data.length; r++) {
-      var rowUid = String(data[r][5] || "").trim().toLowerCase();
-      var rowEmail = String(data[r][3] || "").trim().toLowerCase();
+      var rowUid = String(data[r][isBioFest ? 6 : 5] || "").trim().toLowerCase();
+      var rowEmail = String(data[r][isBioFest ? 4 : 3] || "").trim().toLowerCase();
       var rowStudent = String(data[r][1] || "").trim().toLowerCase();
       
       if (rowUid === q || rowEmail === q || (q.length > 4 && rowStudent.indexOf(q) !== -1)) {
         var rowLocation = (item.config.name === TAB_CONFIG.shipwreckIsland.name && data[r].length > 9 && data[r][9]) ? String(data[r][9]).trim() : "";
-        var rowClass = (item.config.name === TAB_CONFIG.ilsaBioFest.name && data[r].length > 9 && data[r][9]) ? String(data[r][9]).trim() : "";
+        var rowClass = isBioFest ? String(data[r][3] || "").trim() : "";
         var resolvedVenue = rowLocation || item.venue;
         var resolvedTime = (rowLocation && rowLocation.toLowerCase().indexOf("santhome") !== -1)
           ? "Day Workshop (Not a Stay-in Camp)"
@@ -454,12 +483,12 @@ function getRegistrationStatus(query) {
           studentName: data[r][1],
           studentClass: rowClass,
           schoolName: data[r][2],
-          email: data[r][3],
-          city: data[r][4],
-          participantUID: data[r][5],
-          registrationStatus: data[r][6],
-          paymentStatus: data[r][7],
-          registrationDate: data[r][8],
+          email: data[r][isBioFest ? 4 : 3],
+          city: data[r][isBioFest ? 5 : 4],
+          participantUID: data[r][isBioFest ? 6 : 5],
+          registrationStatus: data[r][isBioFest ? 7 : 6],
+          paymentStatus: data[r][isBioFest ? 8 : 7],
+          registrationDate: data[r][isBioFest ? 9 : 8],
           location: rowLocation,
           eventDate: item.date,
           eventTime: resolvedTime,
